@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "source": "League Tycoon season projected players CSV",
+  "required_columns": [
+    "Team",
+    "Player",
+    "Position",
+    "NFL Team"
+  ],
+  "free_agent_team_value": "FA",
+  "supported_fantasy_positions": [
+    "QB",
+    "RB",
+    "WR",
+    "TE",
+    "K",
+    "DST"
+  ],
+  "multi_position_separator": ",",
+  "projection_columns_are_optional": true,
+  "projection_columns_are_used_for_our_score": false,
+  "notes": [
+    "Rows whose Team value is FA are unrostered in League Tycoon.",
+    "All other Team values identify a fantasy roster.",
+    "A multi-position value is eligible when it contains a supported fantasy position.",
+    "Sleeper projections, not League Tycoon projections, drive Our Score."
+  ]
+}

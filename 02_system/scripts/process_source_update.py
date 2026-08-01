@@ -1,0 +1,316 @@
+"""Run one active FART source refresh and its downstream rebuilds."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+SCRIPT_DIR = PROJECT_ROOT / "02_system" / "scripts"
+STATUS_PATH = PROJECT_ROOT / "02_system" / "database" / "source_status.json"
+CURRENT_ROSTER_PATH = (
+    PROJECT_ROOT / "01_input" / "rosters" / "rk_dynasty" / "current_roster.csv"
+)
+
+SOURCE_PIPELINES = {
+    "sleeper_projections": {
+        "label": "Sleeper",
+        "updater": "update_sleeper_projections.py",
+        "validator": "validate_sleeper_import.py",
+        "row_key": "projection_rows",
+    },
+    "dynastyprocess": {
+        "label": "DynastyProcess",
+        "updater": "update_dynastyprocess_rankings.py",
+        "validator": "validate_dynastyprocess_import.py",
+        "row_key": "ranking_rows",
+    },
+    "boone": {
+        "label": "Justin Boone",
+        "updater": "update_boone_rankings.py",
+        "validator": "validate_boone_import.py",
+        "row_key": "ranking_rows",
+    },
+}
+
+
+def write_result(result: dict[str, Any], result_path: Path | None) -> None:
+    payload = json.dumps(result, indent=2)
+    if result_path is not None:
+        result_path.parent.mkdir(parents=True, exist_ok=True)
+        result_path.write_text(payload, encoding="utf-8")
+    print(payload)
+
+
+def run_python_script(script_name: str, *arguments: str) -> dict[str, Any]:
+    completed = subprocess.run(
+        [sys.executable, str(SCRIPT_DIR / script_name), *arguments],
+        cwd=PROJECT_ROOT,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        check=False,
+    )
+    return {
+        "script": script_name,
+        "return_code": completed.returncode,
+        "stdout": completed.stdout.strip(),
+        "stderr": completed.stderr.strip(),
+    }
+
+
+def status_snapshot(
+    source_key: str,
+    source_config: dict[str, Any],
+) -> dict[str, Any]:
+    if not STATUS_PATH.exists():
+        return {}
+    status = json.loads(STATUS_PATH.read_text(encoding="utf-8"))
+    source_status = status.get("sources", {}).get(source_key, {})
+    fart_status = status.get("derived_outputs", {}).get("fart_rankings", {})
+    return {
+        "data_as_of": source_status.get("data_as_of", ""),
+        "response_source": source_status.get("response_source", ""),
+        "last_success_at": source_status.get("last_success_at", ""),
+        "rows": source_status.get(source_config["row_key"], 0),
+        "fart_rows": fart_status.get("free_agent_rows", 0),
+        "snapshot_id": fart_status.get("current_snapshot_id", ""),
+        "snapshot_created": fart_status.get("snapshot_created", False),
+    }
+
+
+def process_source_update(
+    source_key: str,
+    cache_only: bool,
+) -> tuple[int, dict[str, Any]]:
+    started_at = datetime.now().isoformat(timespec="seconds")
+    source_config = SOURCE_PIPELINES.get(source_key)
+    if source_config is None:
+        return 1, {
+            "status": "error",
+            "message": f"Unknown FART source: {source_key}",
+            "processed_at": started_at,
+        }
+    if not CURRENT_ROSTER_PATH.exists():
+        return 1, {
+            "status": "error",
+            "source": source_key,
+            "source_label": source_config["label"],
+            "message": "A current league roster is required before refreshing sources.",
+            "processed_at": started_at,
+        }
+
+    updater_arguments = ("--cache-only",) if cache_only else ()
+    pipeline = [
+        (source_config["updater"], updater_arguments),
+        (source_config["validator"], ()),
+        ("import_league_tycoon_roster.py", (str(CURRENT_ROSTER_PATH),)),
+        ("build_player_source_crosswalk.py", ()),
+        ("build_fart_rankings.py", ()),
+        ("validate_fart_rankings.py", ()),
+    ]
+
+    steps = []
+    for script_name, arguments in pipeline:
+        step = run_python_script(script_name, *arguments)
+        steps.append(step)
+        if step["return_code"] != 0:
+            return 1, {
+                "status": "error",
+                "source": source_key,
+                "source_label": source_config["label"],
+                "message": (
+                    f"{source_config['label']} refresh stopped during "
+                    f"{script_name}. Last successful source data was preserved "
+                    "when the source update itself failed."
+                ),
+                "processed_at": started_at,
+                "failed_step": script_name,
+                "details": step["stdout"] or step["stderr"],
+            }
+
+    snapshot = status_snapshot(source_key, source_config)
+    mode = "cached validation" if cache_only else "live refresh"
+    return 0, {
+        "status": "success",
+        "source": source_key,
+        "source_label": source_config["label"],
+        "message": (
+            f"{source_config['label']} {mode} completed and FART was rebuilt."
+        ),
+        "processed_at": started_at,
+        "cache_only": cache_only,
+        **snapshot,
+    }
+
+
+def process_all_sources(cache_only: bool) -> tuple[int, dict[str, Any]]:
+    """Refresh every active source independently, then rebuild FART once."""
+    started_at = datetime.now().isoformat(timespec="seconds")
+    if not CURRENT_ROSTER_PATH.exists():
+        return 1, {
+            "status": "error",
+            "message": "A current league roster is required before refreshing sources.",
+            "processed_at": started_at,
+            "sources": [],
+        }
+    source_results: list[dict[str, Any]] = []
+    successful_sources = 0
+
+    for source_key, source_config in SOURCE_PIPELINES.items():
+        updater_arguments = ("--cache-only",) if cache_only else ()
+        updater_step = run_python_script(
+            source_config["updater"],
+            *updater_arguments,
+        )
+        if updater_step["return_code"] != 0:
+            source_results.append(
+                {
+                    "source": source_key,
+                    "source_label": source_config["label"],
+                    "status": "error",
+                    "failed_step": source_config["updater"],
+                    "details": updater_step["stdout"] or updater_step["stderr"],
+                }
+            )
+            continue
+
+        validator_step = run_python_script(source_config["validator"])
+        if validator_step["return_code"] != 0:
+            source_results.append(
+                {
+                    "source": source_key,
+                    "source_label": source_config["label"],
+                    "status": "error",
+                    "failed_step": source_config["validator"],
+                    "details": validator_step["stdout"] or validator_step["stderr"],
+                }
+            )
+            continue
+
+        successful_sources += 1
+        source_results.append(
+            {
+                "source": source_key,
+                "source_label": source_config["label"],
+                "status": "success",
+            }
+        )
+
+    if successful_sources == 0:
+        for result in source_results:
+            result.update(
+                status_snapshot(
+                    result["source"],
+                    SOURCE_PIPELINES[result["source"]],
+                )
+            )
+        return 1, {
+            "status": "error",
+            "message": (
+                "No source refresh succeeded. FART was not rebuilt and the last "
+                "successful canonical data remains available."
+            ),
+            "processed_at": started_at,
+            "cache_only": cache_only,
+            "sources": source_results,
+        }
+
+    downstream_pipeline = [
+        ("import_league_tycoon_roster.py", (str(CURRENT_ROSTER_PATH),)),
+        ("build_player_source_crosswalk.py", ()),
+        ("build_fart_rankings.py", ()),
+        ("validate_fart_rankings.py", ()),
+    ]
+    for script_name, arguments in downstream_pipeline:
+        step = run_python_script(script_name, *arguments)
+        if step["return_code"] != 0:
+            for result in source_results:
+                result.update(
+                    status_snapshot(
+                        result["source"],
+                        SOURCE_PIPELINES[result["source"]],
+                    )
+                )
+            return 1, {
+                "status": "error",
+                "message": (
+                    "Source refreshes completed, but the shared FART rebuild "
+                    f"stopped during {script_name}."
+                ),
+                "processed_at": started_at,
+                "cache_only": cache_only,
+                "failed_step": script_name,
+                "details": step["stdout"] or step["stderr"],
+                "sources": source_results,
+            }
+
+    for result in source_results:
+        result.update(
+            status_snapshot(
+                result["source"],
+                SOURCE_PIPELINES[result["source"]],
+            )
+        )
+
+    status = json.loads(STATUS_PATH.read_text(encoding="utf-8"))
+    fart_status = status.get("derived_outputs", {}).get("fart_rankings", {})
+    failed_sources = len(SOURCE_PIPELINES) - successful_sources
+    overall_status = "success" if failed_sources == 0 else "partial"
+    mode = "cached validation" if cache_only else "live refresh"
+    message = (
+        f"All sources completed {mode} and FART was rebuilt once."
+        if overall_status == "success"
+        else (
+            f"{successful_sources} of {len(SOURCE_PIPELINES)} sources refreshed. "
+            "Failed sources kept their last successful data, and FART was rebuilt "
+            "from the best available source set."
+        )
+    )
+    return (0 if overall_status == "success" else 2), {
+        "status": overall_status,
+        "message": message,
+        "processed_at": started_at,
+        "cache_only": cache_only,
+        "successful_sources": successful_sources,
+        "failed_sources": failed_sources,
+        "sources": source_results,
+        "fart_rows": fart_status.get("free_agent_rows", 0),
+        "snapshot_id": fart_status.get("current_snapshot_id", ""),
+        "snapshot_created": fart_status.get("snapshot_created", False),
+    }
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Refresh one or all active sources and rebuild canonical FART outputs."
+    )
+    parser.add_argument("source", choices=[*sorted(SOURCE_PIPELINES), "all"])
+    parser.add_argument(
+        "--cache-only",
+        action="store_true",
+        help="Use the existing source cache without making a live request.",
+    )
+    parser.add_argument("--result-json", type=Path)
+    return parser.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+    if args.source == "all":
+        return_code, result = process_all_sources(args.cache_only)
+    else:
+        return_code, result = process_source_update(args.source, args.cache_only)
+    write_result(result, args.result_json)
+    return return_code
+
+
+if __name__ == "__main__":
+    sys.exit(main())

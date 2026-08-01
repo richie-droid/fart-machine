@@ -1,0 +1,979 @@
+"""Read-only Streamlit dashboard for the Free Agent Rankings Table."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from typing import Any
+
+import pandas as pd
+import streamlit as st
+from st_aggrid import AgGrid, GridOptionsBuilder
+
+from scoring_detail import build_scoring_detail
+
+
+ROOT = Path(__file__).resolve().parent
+FART_CONFIG_PATH = ROOT / "00_admin" / "fart_config.json"
+SOURCE_STATUS_PATH = ROOT / "02_system" / "database" / "source_status.json"
+ROSTER_PROCESSOR_PATH = (
+    ROOT / "02_system" / "scripts" / "process_roster_upload.py"
+)
+SOURCE_PROCESSOR_PATH = (
+    ROOT / "02_system" / "scripts" / "process_source_update.py"
+)
+ROSTER_PATH = ROOT / "02_system" / "database" / "rk_dynasty_roster.csv"
+SCORED_PROJECTIONS_PATH = (
+    ROOT / "02_system" / "database" / "rk_current_scored_projections.csv"
+)
+
+LEAGUES = {
+    "Raymond Key LoF": {
+        "league_id": "rk_dynasty",
+        "season": 2026,
+        "format": "12-team contract dynasty · Half PPR · Superflex",
+        "data_path": ROOT / "02_system" / "database" / "rk_fart_rankings.csv",
+    }
+}
+
+DISPLAY_COLUMN_MAP = {
+    "name": "Name",
+    "position": "Position",
+    "nfl_team": "NFL Team",
+    "estimated_auction_value": "Estimated Auction Value",
+    "overall_rank": "Overall Rank",
+    "position_rank": "Position Rank",
+    "dynasty_ecr": "Dynasty ECR",
+    "boone_rank": "Boone Rank",
+    "our_rank_vs_dynasty_ecr": "Our Rank vs Dynasty ECR",
+    "change_since_prior_refresh": "Change Since Prior Refresh",
+    "seven_day_change": "7-Day Change",
+    "preseason_change": "Preseason Change",
+    "bye_week": "Bye Week",
+    "age": "Age",
+    "experience": "Experience",
+}
+
+OPTIONAL_COLUMN_MAP = {
+    "our_score": "Our Score",
+    "score_complete": "Score Complete",
+    "score_warning": "Score Warning",
+    "is_rookie": "Rookie",
+    "ranking_status": "Ranking Status",
+}
+
+NUMERIC_COLUMNS = {
+    "estimated_auction_value",
+    "our_score",
+    "overall_rank",
+    "position_rank",
+    "dynasty_ecr",
+    "boone_rank",
+    "our_rank_vs_dynasty_ecr",
+    "change_since_prior_refresh",
+    "seven_day_change",
+    "preseason_change",
+    "bye_week",
+    "age",
+    "experience",
+}
+
+POSITION_ORDER = ["QB", "RB", "WR", "TE", "K", "DST"]
+
+
+@st.cache_data(show_spinner=False)
+def load_json(path_string: str, modified_at: float) -> dict[str, Any]:
+    """Load a JSON file; modified_at is part of the cache key."""
+    del modified_at
+    with Path(path_string).open(encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+@st.cache_data(show_spinner=False)
+def load_rankings(path_string: str, modified_at: float) -> pd.DataFrame:
+    """Load and normalize the canonical FART CSV."""
+    del modified_at
+    frame = pd.read_csv(path_string, dtype={"nfl_team": "string"})
+
+    for column in NUMERIC_COLUMNS.intersection(frame.columns):
+        frame[column] = pd.to_numeric(frame[column], errors="coerce")
+
+    for column in ("score_complete", "is_rookie"):
+        if column in frame.columns:
+            frame[column] = (
+                frame[column]
+                .astype("string")
+                .str.strip()
+                .str.lower()
+                .map({"true": True, "false": False})
+                .astype("boolean")
+            )
+
+    return frame
+
+
+@st.cache_data(show_spinner=False)
+def load_scored_projections(path_string: str, modified_at: float) -> pd.DataFrame:
+    """Load the canonical component-level scoring dataset."""
+    del modified_at
+    return pd.read_csv(path_string, dtype=str).fillna("")
+
+
+def apply_position_limits(
+    frame: pd.DataFrame,
+    selected_positions: list[str],
+    position_limits: dict[str, int],
+    show_all: bool,
+) -> pd.DataFrame:
+    """Filter positions and keep the best N available players at each position."""
+    filtered = frame[frame["position"].isin(selected_positions)].copy()
+
+    if not show_all:
+        position_frames: list[pd.DataFrame] = []
+        for position in selected_positions:
+            limit = int(position_limits.get(position, len(filtered)))
+            at_position = filtered[filtered["position"] == position].copy()
+            at_position = at_position.sort_values(
+                ["position_rank", "our_score", "name"],
+                ascending=[True, False, True],
+                na_position="last",
+            )
+            position_frames.append(at_position.head(limit))
+        filtered = (
+            pd.concat(position_frames, ignore_index=True)
+            if position_frames
+            else filtered.iloc[0:0]
+        )
+
+    position_sort = {position: index for index, position in enumerate(POSITION_ORDER)}
+    filtered["_position_sort"] = filtered["position"].map(position_sort)
+    filtered["_overall_sort"] = filtered["overall_rank"].fillna(float("inf"))
+    filtered = filtered.sort_values(
+        ["_overall_sort", "_position_sort", "position_rank", "name"],
+        ascending=[True, True, True, True],
+        na_position="last",
+    )
+    return filtered.drop(columns=["_position_sort", "_overall_sort"])
+
+
+def format_timestamp(value: Any) -> str:
+    if value is None or str(value).strip() == "":
+        return "Not available"
+    parsed = pd.to_datetime(value, errors="coerce", utc=True)
+    if pd.isna(parsed):
+        return str(value)
+    formatted = parsed.strftime("%b %d, %Y · %I:%M %p UTC")
+    return formatted.replace(" 0", " ")
+
+
+def process_source_update(source_key: str) -> dict[str, Any]:
+    """Run one live source update through the shared safe pipeline."""
+    with tempfile.TemporaryDirectory(prefix="fart-source-update-") as temp_directory:
+        result_path = Path(temp_directory) / "result.json"
+        completed = subprocess.run(
+            [
+                sys.executable,
+                str(SOURCE_PROCESSOR_PATH),
+                source_key,
+                "--result-json",
+                str(result_path),
+            ],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=300,
+            check=False,
+        )
+        if result_path.exists():
+            return json.loads(result_path.read_text(encoding="utf-8"))
+        return {
+            "status": "error",
+            "source": source_key,
+            "message": "The source update ended without a readable result.",
+            "details": completed.stdout.strip() or completed.stderr.strip(),
+        }
+
+
+def render_source_result() -> None:
+    result = st.session_state.pop("source_update_result", None)
+    if not result:
+        return
+    is_all_update = bool(result.get("sources"))
+    if result.get("status") == "success":
+        st.success(result.get("message", "The source update completed."))
+    elif result.get("status") == "partial":
+        st.warning(result.get("message", "The source update partially completed."))
+    else:
+        st.error(
+            result.get(
+                "message",
+                "The source update failed. Existing successful data was preserved.",
+            )
+        )
+
+    if is_all_update:
+        source_columns = st.columns(3)
+        for column, source_result in zip(source_columns, result["sources"]):
+            with column:
+                succeeded = source_result.get("status") == "success"
+                st.markdown(
+                    f"**{source_result.get('source_label', 'Source')}**  \n"
+                    f"{'Updated' if succeeded else 'Preserved previous data'}"
+                )
+                st.caption(
+                    f"{source_result.get('rows', 0):,} rows · "
+                    f"As of {source_result.get('data_as_of', 'unknown')}"
+                )
+        result_metrics = st.columns(2)
+        result_metrics[0].metric("FART rows", f"{result.get('fart_rows', 0):,}")
+        result_metrics[1].metric(
+            "New rank state",
+            "Yes" if result.get("snapshot_created") else "No",
+        )
+        failed_details = [
+            source_result
+            for source_result in result["sources"]
+            if source_result.get("status") != "success"
+            and source_result.get("details")
+        ]
+        if result.get("details") or failed_details:
+            with st.expander("Update All details"):
+                if result.get("details"):
+                    st.code(result["details"], language="text")
+                for source_result in failed_details:
+                    st.markdown(f"**{source_result['source_label']}**")
+                    st.code(source_result["details"], language="text")
+        return
+
+    if result.get("status") == "success":
+        result_columns = st.columns(4)
+        result_columns[0].metric("Source rows", f"{result.get('rows', 0):,}")
+        result_columns[1].metric("FART rows", f"{result.get('fart_rows', 0):,}")
+        result_columns[2].metric("Data as of", result.get("data_as_of", "—"))
+        result_columns[3].metric(
+            "New rank state",
+            "Yes" if result.get("snapshot_created") else "No",
+        )
+    else:
+        if result.get("details"):
+            with st.expander("Source update details"):
+                st.code(result["details"], language="text")
+
+
+def render_source_status(source_status: dict[str, Any]) -> None:
+    source_labels = {
+        "sleeper_projections": (
+            "Sleeper",
+            "Projections",
+            "Makes one live projection request.",
+        ),
+        "dynastyprocess": (
+            "DynastyProcess",
+            "Dynasty ECR",
+            "Downloads the current weekly rankings file.",
+        ),
+        "boone": (
+            "Justin Boone",
+            "Trade values",
+            "Discovers and reads four Yahoo position pages.",
+        ),
+    }
+
+    source_header, update_all_column = st.columns([4, 1])
+    with source_header:
+        st.markdown(
+            '<div class="section-label">DATA SOURCES</div>',
+            unsafe_allow_html=True,
+        )
+    with update_all_column:
+        update_all_clicked = st.button(
+            "Update All",
+            type="primary",
+            help=(
+                "Refreshes Sleeper, DynastyProcess, and Boone sequentially, "
+                "then rebuilds FART once. A full live run makes up to six page requests."
+            ),
+            width="stretch",
+        )
+    render_source_result()
+    columns = st.columns(3)
+    clicked_source = "all" if update_all_clicked else None
+    for column, (source_key, (label, role, button_help)) in zip(
+        columns, source_labels.items()
+    ):
+        status = source_status.get("sources", {}).get(source_key, {})
+        healthy = status.get("last_attempt_status") == "success"
+        row_count = status.get("projection_rows", status.get("ranking_rows", "—"))
+        with column:
+            st.markdown(
+                f"""
+                <div class="source-card">
+                    <div class="source-card-top">
+                        <span class="status-dot {'healthy' if healthy else 'error'}"></span>
+                        <span class="source-name">{label}</span>
+                    </div>
+                    <div class="source-role">{role}</div>
+                    <div class="source-meta">
+                        <span>{row_count} rows</span>
+                        <span>As of {status.get('data_as_of', 'unknown')}</span>
+                    </div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+            st.caption(
+                "Last successful refresh: "
+                f"{format_timestamp(status.get('last_success_at'))}"
+            )
+            if st.button(
+                f"Update {label}",
+                key=f"update_{source_key}",
+                help=button_help,
+                width="stretch",
+            ):
+                clicked_source = source_key
+
+    if clicked_source:
+        source_label = (
+            "all sources"
+            if clicked_source == "all"
+            else source_labels[clicked_source][0]
+        )
+        with st.spinner(f"Updating {source_label} and rebuilding FART…"):
+            try:
+                result = process_source_update(clicked_source)
+            except subprocess.TimeoutExpired:
+                result = {
+                    "status": "error",
+                    "source": clicked_source,
+                    "message": (
+                        f"{source_label} processing exceeded five minutes. "
+                        "Review source status before trying again."
+                    ),
+                }
+            except (OSError, ValueError, json.JSONDecodeError) as exc:
+                result = {
+                    "status": "error",
+                    "source": clicked_source,
+                    "message": (
+                        f"{source_label} could not be updated. "
+                        "Existing successful data was preserved."
+                    ),
+                    "details": str(exc),
+                }
+        st.session_state["source_update_result"] = result
+        st.cache_data.clear()
+        st.rerun()
+
+
+def process_roster_upload(uploaded_bytes: bytes, league_id: str) -> dict[str, Any]:
+    """Run the validated single-current-roster workflow in a child process."""
+    with tempfile.TemporaryDirectory(prefix="fart-dashboard-upload-") as temp_directory:
+        temp_root = Path(temp_directory)
+        upload_path = temp_root / "league_tycoon_upload.csv"
+        result_path = temp_root / "result.json"
+        upload_path.write_bytes(uploaded_bytes)
+
+        completed = subprocess.run(
+            [
+                sys.executable,
+                str(ROSTER_PROCESSOR_PATH),
+                str(upload_path),
+                "--league-id",
+                league_id,
+                "--result-json",
+                str(result_path),
+            ],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=180,
+            check=False,
+        )
+
+        if result_path.exists():
+            return json.loads(result_path.read_text(encoding="utf-8"))
+        return {
+            "status": "error",
+            "message": "The roster process ended without a readable result.",
+            "details": completed.stdout.strip() or completed.stderr.strip(),
+        }
+
+
+def current_roster_caption() -> str:
+    if not ROSTER_PATH.exists():
+        return "No current roster has been processed."
+    roster = pd.read_csv(ROSTER_PATH, dtype=str).fillna("")
+    rostered = int(len(roster))
+    teams = int(roster["fantasy_team"].nunique()) if not roster.empty else 0
+    imported_at = (
+        roster["imported_at"].iloc[0]
+        if "imported_at" in roster.columns and not roster.empty
+        else ""
+    )
+    return (
+        f"Current roster: {rostered:,} players across {teams} teams"
+        + (f" · Imported {format_timestamp(imported_at)}" if imported_at else "")
+    )
+
+
+def render_roster_management(league: dict[str, Any]) -> None:
+    result = st.session_state.pop("roster_upload_result", None)
+    if result:
+        if result.get("status") == "success":
+            st.success(result.get("message", "The current roster was updated."))
+            result_columns = st.columns(5)
+            result_columns[0].metric("Rostered", f"{result.get('rostered_rows', 0):,}")
+            result_columns[1].metric("Matched", f"{result.get('matched_rows', 0):,}")
+            result_columns[2].metric("Exceptions", f"{result.get('match_exceptions', 0):,}")
+            result_columns[3].metric("Fantasy teams", f"{result.get('fantasy_teams', 0):,}")
+            result_columns[4].metric("Free agents", f"{result.get('free_agents', 0):,}")
+        else:
+            st.error(
+                result.get(
+                    "message",
+                    "The roster upload could not be processed. The current roster was preserved.",
+                )
+            )
+            if result.get("details"):
+                with st.expander("Roster validation details"):
+                    st.code(result["details"], language="text")
+
+    with st.expander("Replace current League Tycoon roster"):
+        st.markdown(
+            """
+            Upload League Tycoon's **season projected players CSV**. FART validates
+            the complete file before replacing the current roster, then rebuilds
+            availability and rankings. Failed uploads leave the current roster
+            untouched; successful uploads retain no roster history.
+            """
+        )
+        st.caption(current_roster_caption())
+        uploaded_file = st.file_uploader(
+            "League Tycoon roster CSV",
+            type=["csv"],
+            accept_multiple_files=False,
+            help="Required columns: Team, Player, Position, and NFL Team.",
+        )
+        process_clicked = st.button(
+            "Validate and replace current roster",
+            type="primary",
+            disabled=uploaded_file is None,
+            width="content",
+        )
+        if process_clicked and uploaded_file is not None:
+            if uploaded_file.size > 10 * 1024 * 1024:
+                st.error("The selected file exceeds the 10 MB safety limit.")
+                return
+            with st.spinner("Validating roster and rebuilding FART…"):
+                try:
+                    upload_result = process_roster_upload(
+                        uploaded_file.getvalue(),
+                        str(league["league_id"]),
+                    )
+                except subprocess.TimeoutExpired:
+                    upload_result = {
+                        "status": "error",
+                        "message": (
+                            "Roster processing exceeded three minutes. "
+                            "The current roster was preserved."
+                        ),
+                    }
+                except (OSError, ValueError, json.JSONDecodeError) as exc:
+                    upload_result = {
+                        "status": "error",
+                        "message": (
+                            "The roster could not be processed. "
+                            "The current roster was preserved."
+                        ),
+                        "details": str(exc),
+                    }
+            st.session_state["roster_upload_result"] = upload_result
+            st.cache_data.clear()
+            st.rerun()
+
+
+def build_grid(frame: pd.DataFrame, default_columns: list[str]) -> None:
+    available_display = {
+        source: label
+        for source, label in DISPLAY_COLUMN_MAP.items()
+        if source in frame.columns and label in default_columns
+    }
+    available_optional = {
+        source: label
+        for source, label in OPTIONAL_COLUMN_MAP.items()
+        if source in frame.columns
+    }
+
+    grid_frame = frame[
+        list(available_display.keys()) + list(available_optional.keys())
+    ].rename(columns={**available_display, **available_optional})
+
+    builder = GridOptionsBuilder.from_dataframe(grid_frame)
+    builder.configure_default_column(
+        sortable=True,
+        filter=True,
+        resizable=True,
+        minWidth=105,
+    )
+    builder.configure_column("Name", pinned="left", minWidth=190)
+    builder.configure_column("Position", pinned="left", width=105)
+    builder.configure_column("NFL Team", width=110)
+    builder.configure_column("Estimated Auction Value", header_name="EAV", width=95)
+    builder.configure_column("Overall Rank", width=125, sort="asc")
+    builder.configure_column("Position Rank", width=125)
+    builder.configure_column("Dynasty ECR", width=120, type=["numericColumn"])
+    builder.configure_column("Boone Rank", width=115)
+    builder.configure_column("Our Rank vs Dynasty ECR", header_name="Our vs ECR", width=120)
+    builder.configure_column(
+        "Change Since Prior Refresh", header_name="Prior Δ", width=105
+    )
+    builder.configure_column("7-Day Change", header_name="7-Day Δ", width=105)
+    builder.configure_column("Preseason Change", header_name="Preseason Δ", width=125)
+    builder.configure_column("Bye Week", width=105)
+    builder.configure_column("Age", width=85, precision=1)
+    builder.configure_column("Experience", header_name="Exp.", width=85)
+
+    for optional_label in available_optional.values():
+        builder.configure_column(optional_label, hide=True)
+
+    grid_options = builder.build()
+    grid_options["sideBar"] = {
+        "toolPanels": [
+            {
+                "id": "columns",
+                "labelDefault": "Columns",
+                "iconKey": "columns",
+                "toolPanel": "agColumnsToolPanel",
+            },
+            {
+                "id": "filters",
+                "labelDefault": "Filters",
+                "iconKey": "filter",
+                "toolPanel": "agFiltersToolPanel",
+            },
+        ],
+        "defaultToolPanel": "",
+    }
+    grid_options["animateRows"] = False
+    grid_options["suppressCellFocus"] = False
+
+    AgGrid(
+        grid_frame,
+        gridOptions=grid_options,
+        height=min(760, max(430, 37 * (len(grid_frame) + 1))),
+        theme="streamlit",
+        fit_columns_on_grid_load=False,
+        allow_unsafe_jscode=False,
+        enable_enterprise_modules=False,
+    )
+
+
+def render_methodology(
+    source_status: dict[str, Any],
+    fart_status: dict[str, Any],
+) -> None:
+    with st.expander("How these rankings work"):
+        left, right = st.columns(2)
+        with left:
+            st.markdown(
+                """
+                **Our Score**
+
+                Sleeper's season projection scored under Raymond Key LoF rules.
+                It does not include age, positional scarcity, ECR, Boone values,
+                market adjustments, or auction value.
+
+                **Ranking scope**
+
+                QB, RB, WR, and TE Overall Ranks are calculated across every
+                projected player before rostered players are removed. K and DST
+                receive Position Ranks only.
+                """
+            )
+        with right:
+            st.markdown(
+                """
+                **Market references**
+
+                Dynasty ECR is the mean of DynastyProcess 1QB and 2QB ECR.
+                Boone Rank compares positional trade values across the player
+                pool; QB value is the mean of his 1QB and 2QB values.
+
+                **Movement**
+
+                Positive movement means improvement. Prior and 7-day movement
+                remain blank until qualifying distinct snapshots exist.
+                """
+            )
+
+        st.caption(
+            "Current ranking snapshot: "
+            f"{fart_status.get('current_snapshot_id', 'not available')} · "
+            "Ranking build: "
+            f"{format_timestamp(fart_status.get('last_success_at'))} · "
+            "Sleeper source success: "
+            f"{format_timestamp(source_status.get('sources', {}).get('sleeper_projections', {}).get('last_success_at'))}"
+        )
+
+
+def render_scoring_validation(
+    visible_rankings: pd.DataFrame,
+    league_config: dict[str, Any],
+    fart_config: dict[str, Any],
+) -> None:
+    st.markdown(
+        '<div class="section-label">OUR SCORE VALIDATION</div>',
+        unsafe_allow_html=True,
+    )
+
+    scored = load_scored_projections(
+        str(SCORED_PROJECTIONS_PATH),
+        SCORED_PROJECTIONS_PATH.stat().st_mtime,
+    )
+    eligible = visible_rankings[visible_rankings["our_score"].notna()].copy()
+    if eligible.empty:
+        st.info("No projected player is available in the current view.")
+        return
+
+    eligible = eligible.drop_duplicates("player_id").set_index("player_id")
+    scored_lookup = scored.drop_duplicates("player_id").set_index("player_id")
+    player_ids = [
+        player_id
+        for player_id in eligible.index
+        if player_id in scored_lookup.index
+    ]
+    if not player_ids:
+        st.info("No scoring detail is available for the current view.")
+        return
+
+    def player_label(player_id: str) -> str:
+        player = eligible.loc[player_id]
+        team = str(player.get("nfl_team", "")).strip() or "FA"
+        return (
+            f"{player['name']} · {player['position']} · {team} · "
+            f"Our Score {float(player['our_score']):.2f}"
+        )
+
+    with st.expander("Inspect a player’s Our Score", expanded=False):
+        selected_player_id = st.selectbox(
+            "Player",
+            options=player_ids,
+            format_func=player_label,
+            help="Search by typing a player's name.",
+        )
+        detail = build_scoring_detail(
+            scored_lookup.loc[selected_player_id],
+            league_config,
+            fart_config,
+        )
+
+        status_text = "Complete" if detail["score_complete"] else "Provisional"
+        metric_columns = st.columns(4)
+        metric_columns[0].metric("Our Score", f"{detail['our_score']:.2f}")
+        metric_columns[1].metric(
+            "Sleeper half-PPR",
+            f"{detail['source_points_half_ppr']:.2f}",
+            help=(
+                "Sleeper's generic half-PPR total is shown only as source context. "
+                "It is not used in Our Score."
+            ),
+        )
+        metric_columns[2].metric("Score status", status_text)
+        metric_columns[3].metric(
+            "Math check",
+            "Passed" if detail["math_matches"] else "Review",
+        )
+
+        if detail["score_warning"]:
+            st.warning(detail["score_warning"])
+        elif detail["math_matches"]:
+            st.success(
+                "The displayed components independently sum to the canonical Our Score."
+            )
+        else:
+            st.error(
+                "The displayed component math does not match the canonical Our Score."
+            )
+
+        component_frame = pd.DataFrame(detail["components"]).drop(
+            columns=["component_matches"]
+        )
+        st.dataframe(
+            component_frame,
+            hide_index=True,
+            width="stretch",
+            column_config={
+                "Sleeper Projection": st.column_config.NumberColumn(
+                    format="%.2f"
+                ),
+                "Points": st.column_config.NumberColumn(format="%.2f"),
+            },
+        )
+        st.markdown(
+            f"**Component total:** `{detail['component_total']:.2f}` "
+            f"→ **Our Score:** `{detail['our_score']:.2f}`"
+        )
+        st.caption(
+            f"Projection source: Sleeper · Source data: "
+            f"{format_timestamp(detail['source_updated_at'])}"
+        )
+
+        if detail["limitations"]:
+            st.markdown("**Excluded or approximated for this position**")
+            for limitation in detail["limitations"]:
+                st.markdown(f"- {limitation}")
+
+
+def main() -> None:
+    st.set_page_config(
+        page_title="FART · Free Agent Rankings",
+        page_icon="F",
+        layout="wide",
+        initial_sidebar_state="collapsed",
+    )
+
+    st.markdown(
+        """
+        <style>
+            .stApp {
+                background:
+                    radial-gradient(circle at 8% 0%, rgba(224, 167, 70, .12), transparent 26rem),
+                    #0f171d;
+            }
+            .block-container {
+                max-width: 1540px;
+                padding-top: 2.25rem;
+                padding-bottom: 3rem;
+            }
+            #MainMenu, footer { visibility: hidden; }
+            [data-testid="stHeader"] { background: transparent; }
+            .brand-row {
+                display: flex;
+                align-items: center;
+                gap: .85rem;
+                margin-bottom: .4rem;
+            }
+            .brand-mark {
+                display: inline-grid;
+                place-items: center;
+                width: 2.25rem;
+                height: 2.25rem;
+                border: 1px solid #e0a746;
+                color: #e0a746;
+                font-weight: 800;
+                letter-spacing: -.05em;
+            }
+            .eyebrow, .section-label {
+                color: #e0a746;
+                font-size: .72rem;
+                font-weight: 750;
+                letter-spacing: .16em;
+            }
+            .dashboard-title {
+                color: #f4f0e7;
+                font-size: clamp(2rem, 5vw, 4rem);
+                line-height: .98;
+                letter-spacing: -.055em;
+                font-weight: 790;
+                margin: .45rem 0 .7rem;
+            }
+            .dashboard-subtitle {
+                color: #9eacb5;
+                max-width: 48rem;
+                font-size: 1.02rem;
+                line-height: 1.55;
+                margin-bottom: 1.65rem;
+            }
+            .league-context {
+                color: #9eacb5;
+                font-size: .82rem;
+                margin-top: -.7rem;
+                margin-bottom: .75rem;
+            }
+            .source-card {
+                border: 1px solid #2b3942;
+                background: rgba(22, 34, 42, .78);
+                padding: 1rem 1.05rem;
+                min-height: 7.1rem;
+                margin-top: .5rem;
+            }
+            .source-card-top {
+                display: flex;
+                align-items: center;
+                gap: .55rem;
+            }
+            .status-dot {
+                width: .5rem;
+                height: .5rem;
+                border-radius: 50%;
+                display: inline-block;
+            }
+            .status-dot.healthy { background: #63c49b; box-shadow: 0 0 0 4px rgba(99, 196, 155, .1); }
+            .status-dot.error { background: #f17967; box-shadow: 0 0 0 4px rgba(241, 121, 103, .1); }
+            .source-name { color: #f4f0e7; font-weight: 700; }
+            .source-role { color: #82929c; font-size: .78rem; margin: .35rem 0 1rem 1.05rem; }
+            .source-meta {
+                display: flex;
+                justify-content: space-between;
+                gap: 1rem;
+                border-top: 1px solid #29363f;
+                padding-top: .65rem;
+                color: #a9b5bc;
+                font-size: .72rem;
+            }
+            .section-label { margin-top: 1.65rem; }
+            div[data-testid="stMetric"] {
+                border-left: 2px solid #d59f43;
+                padding: .2rem 0 .2rem .8rem;
+            }
+            div[data-testid="stMetricLabel"] { color: #8d9ca6; }
+            div[data-testid="stMetricValue"] { color: #f4f0e7; letter-spacing: -.035em; }
+            div[data-testid="stAlert"] { border-radius: 0; }
+            div[data-baseweb="select"] > div { border-radius: 0; }
+            button { border-radius: 0 !important; }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    st.markdown(
+        """
+        <div class="brand-row">
+            <span class="brand-mark">F</span>
+            <span class="eyebrow">FREE AGENT RANKINGS TABLE</span>
+        </div>
+        <div class="dashboard-title">Find the value<br>the room misses.</div>
+        <div class="dashboard-subtitle">
+            League-scored projections, dynasty market context, and movement
+            tracking—focused strictly on the players still available.
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    selector_column, spacer = st.columns([1.7, 3.3])
+    with selector_column:
+        selected_league_name = st.selectbox(
+            "Select league",
+            options=list(LEAGUES),
+            index=0,
+        )
+    del spacer
+
+    league = LEAGUES[selected_league_name]
+    st.markdown(
+        f'<div class="league-context">{league["season"]} · {league["format"]}</div>',
+        unsafe_allow_html=True,
+    )
+
+    data_path = league["data_path"]
+    league_config_path = (
+        ROOT / "00_admin" / "leagues" / f"{league['league_id']}.json"
+    )
+    required_paths = [
+        data_path,
+        FART_CONFIG_PATH,
+        SOURCE_STATUS_PATH,
+        SCORED_PROJECTIONS_PATH,
+        league_config_path,
+    ]
+    missing_paths = [path for path in required_paths if not path.exists()]
+    if missing_paths:
+        st.error(
+            "The dashboard cannot load because a canonical project file is missing: "
+            + ", ".join(path.name for path in missing_paths)
+        )
+        st.stop()
+
+    fart_config = load_json(str(FART_CONFIG_PATH), FART_CONFIG_PATH.stat().st_mtime)
+    league_config = load_json(
+        str(league_config_path),
+        league_config_path.stat().st_mtime,
+    )
+    source_status = load_json(
+        str(SOURCE_STATUS_PATH), SOURCE_STATUS_PATH.stat().st_mtime
+    )
+    rankings = load_rankings(str(data_path), data_path.stat().st_mtime)
+
+    fart_status = source_status.get("derived_outputs", {}).get("fart_rankings", {})
+    kicker_incomplete = (
+        source_status.get("sources", {})
+        .get("sleeper_projections", {})
+        .get("incomplete_kicker_scores", 0)
+    )
+
+    render_source_status(source_status)
+    render_roster_management(league)
+
+    st.markdown('<div class="section-label">RANKING BOARD</div>', unsafe_allow_html=True)
+    filter_column, all_column, context_column = st.columns([2.2, 1, 1.8])
+    with filter_column:
+        selected_positions = st.multiselect(
+            "Positions",
+            options=POSITION_ORDER,
+            default=POSITION_ORDER,
+        )
+    with all_column:
+        show_all = st.toggle("Show every free agent", value=False)
+    with context_column:
+        st.caption(
+            "Default view keeps the highest-ranked available players at each "
+            "position. Use the grid's Columns and Filters panels for deeper cuts."
+        )
+
+    visible_rankings = apply_position_limits(
+        rankings,
+        selected_positions,
+        fart_config["default_position_limits"],
+        show_all,
+    )
+
+    projected_count = int(visible_rankings["our_score"].notna().sum())
+    rookie_count = (
+        int(visible_rankings["is_rookie"].fillna(False).sum())
+        if "is_rookie" in visible_rankings
+        else 0
+    )
+    metrics = st.columns(4)
+    metrics[0].metric("Free agents shown", f"{len(visible_rankings):,}")
+    metrics[1].metric("With projections", f"{projected_count:,}")
+    metrics[2].metric("Rookies shown", f"{rookie_count:,}")
+    metrics[3].metric(
+        "Last ranking build",
+        format_timestamp(fart_status.get("last_success_at")).split(" · ")[0],
+    )
+
+    if kicker_incomplete:
+        st.warning(
+            f"Kicker projections are provisional for all {kicker_incomplete} "
+            "projected kickers. Sleeper does not break field-goal attempts out by "
+            "distance, so the current model awards 3 points per projected make."
+        )
+
+    if not selected_positions:
+        st.info("Select at least one position to populate the ranking board.")
+    else:
+        build_grid(visible_rankings, fart_config["default_columns"])
+
+    render_scoring_validation(
+        visible_rankings,
+        league_config,
+        fart_config,
+    )
+    render_methodology(source_status, fart_status)
+    st.caption(
+        "EAV is intentionally blank in this phase. Rankings are informational "
+        "and do not yet include league strategy or auction recommendations."
+    )
+
+
+if __name__ == "__main__":
+    main()

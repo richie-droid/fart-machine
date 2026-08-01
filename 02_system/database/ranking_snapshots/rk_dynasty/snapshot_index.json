@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "league_id": "rk_dynasty",
+  "preseason_baseline_snapshot_id": "20260730T174156907086Z",
+  "snapshots": [
+    {
+      "snapshot_id": "20260730T174156907086Z",
+      "snapshot_at": "2026-07-30T17:41:56Z",
+      "path": "02_system\\database\\ranking_snapshots\\rk_dynasty\\20260730T174156907086Z.csv",
+      "rank_fingerprint": "46084d899b3b2810f01d4df651f7044e390a55d93d1d60728fb42e4e74a58d86",
+      "complete": true,
+      "player_rows": 818,
+      "ranked_rows": 635,
+      "source_data_as_of": {
+        "sleeper_projections": "2026-07-30T07:50:33Z",
+        "dynastyprocess": "2026-07-24",
+        "boone": "Wed, Jul 15, 2026"
+      },
+      "preseason_baseline": true
+    }
+  ]
+}

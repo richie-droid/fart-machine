@@ -1,0 +1,9 @@
+pandas
+openpyxl
+rapidfuzz
+pydantic
+python-dateutil
+requests
+python-dotenv
+streamlit
+streamlit-aggrid

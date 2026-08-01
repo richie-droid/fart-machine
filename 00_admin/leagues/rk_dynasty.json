@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "league_id": "rk_dynasty",
+  "league_name": "Raymond Key LoF",
+  "platform": "League Tycoon",
+  "season": 2026,
+  "league_type": "contract_dynasty",
+  "teams": 12,
+  "scoring_format": "half_ppr",
+  "roster": {
+    "starters": {
+      "QB": 1,
+      "RB": 2,
+      "WR": 2,
+      "TE": 1,
+      "FLEX": 1,
+      "SUPERFLEX": 1,
+      "DST": 1,
+      "K": 1
+    },
+    "flex_eligibility": [
+      "RB",
+      "WR",
+      "TE"
+    ],
+    "superflex_eligibility": [
+      "QB",
+      "RB",
+      "WR",
+      "TE"
+    ],
+    "bench": 15,
+    "ir": 15,
+    "dual_position_eligibility": false
+  },
+  "salary_cap": {
+    "cap": 250,
+    "minimum_salary": 1,
+    "holdback": 0,
+    "maximum_rollover": 0,
+    "cash_trades": {
+      "allowed": true,
+      "current_season_only": true,
+      "maximum_limited_to_available_cap": true
+    }
+  },
+  "contracts": {
+    "minimum_years": 1,
+    "maximum_years": 5,
+    "contract_inventory_limits_apply": false,
+    "salary_increase_percent_per_year": 0,
+    "owner_assigns_length_after_auction": true,
+    "renegotiation_allowed": false,
+    "traded_contract_assumed_by_new_team": true,
+    "extensions": {
+      "allowed": true,
+      "maximum_per_team": 2,
+      "maximum_years_added": 2,
+      "must_be_applied_before_final_contract_year": true,
+      "maximum_extensions_per_player": 1,
+      "salary_remains_flat": true
+    },
+    "franchise_tag": {
+      "allowed": true,
+      "maximum_per_team": 1,
+      "contract_years": 1,
+      "salary_method": "average_top_5_end_of_season_salaries_at_position"
+    },
+    "cuts": {
+      "allowed_any_time": true,
+      "dead_cap_applied_for_years": 1,
+      "current_year_salary_percent": 100,
+      "future_year_salary_percent_per_remaining_year": 25
+    }
+  },
+  "rookie_draft": {
+    "rounds": 3,
+    "future_picks_tradeable_years": 2,
+    "rookie_pay_scale_start_percent_of_cap": 4.5,
+    "rookie_contract_years": 3,
+    "rookie_option": {
+      "allowed": true,
+      "maximum_options_per_team": 10,
+      "years_added": 1,
+      "salary_percent_of_position_franchise_tag": 70
+    }
+  },
+  "auction": {
+    "annual_veteran_auction": true,
+    "player_pool": "all_remaining_free_agents",
+    "minimum_bid": 1,
+    "minimum_bid_increment": 1,
+    "winning_bid_becomes_annual_salary": true,
+    "team_may_spend_full_remaining_cap": true
+  },
+  "free_agency": {
+    "budget_source": "remaining_salary_cap",
+    "minimum_salary": 1,
+    "preseason_contract_max_years": 5,
+    "in_season_contract_years": 1,
+    "dropped_player_waiver_period_days": 2
+  },
+  "ir": {
+    "mode": "any_player_full_season",
+    "salary_cap_percent": 30,
+    "player_locked_for_remainder_of_season": true
+  },
+  "season_structure": {
+    "weekly_matchup": true,
+    "weekly_median_matchup": true,
+    "games_per_team_per_week": 2,
+    "trade_deadline_week": 11,
+    "lineup_lock": "player_kickoff",
+    "playoffs": {
+      "teams": 6,
+      "start_week": 15,
+      "rounds": 3,
+      "weeks_per_round": 1,
+      "first_round_byes": 2,
+      "championship_week": 17
+    }
+  },
+  "scoring": {
+    "passing": {
+      "yards_per_point": 50,
+      "touchdown": 4,
+      "interception": -2,
+      "two_point_conversion": 2,
+      "completions_per_point": 20,
+      "bonus_300_to_399_yards": 3,
+      "bonus_400_plus_yards": 3
+    },
+    "rushing": {
+      "yards_per_point": 10,
+      "touchdown": 8,
+      "two_point_conversion": 2,
+      "bonus_200_plus_yards": 7
+    },
+    "receiving": {
+      "reception": 0.5,
+      "yards_per_point": 10,
+      "touchdown": 8,
+      "two_point_conversion": 2,
+      "bonus_200_plus_yards": 7
+    },
+    "misc": {
+      "fumble_lost": -2,
+      "kick_return_touchdown": 8,
+      "punt_return_touchdown": 8,
+      "fumble_return_touchdown": 8,
+      "interception_return_touchdown": 8,
+      "field_goal_return_touchdown": 8,
+      "blocked_kick_return_touchdown": 8,
+      "two_point_return": 2
+    },
+    "kicking": {
+      "extra_point_made": 1.5,
+      "field_goal_0_to_19": 3,
+      "field_goal_20_to_29": 3,
+      "field_goal_30_to_39": 3,
+      "field_goal_40_to_49": 4,
+      "field_goal_50_to_59": 5,
+      "field_goal_60_plus": 6
+    },
+    "dst": {
+      "points_allowed_0": 8,
+      "points_allowed_1_to_6": 6,
+      "points_allowed_7_to_13": 4,
+      "points_allowed_14_to_17": 2,
+      "sack": 1,
+      "forced_fumble": 1,
+      "fumble_recovery": 2,
+      "interception": 2,
+      "safety": 2,
+      "fumble_return_touchdown": 8,
+      "interception_return_touchdown": 8,
+      "punt_return_touchdown": 8,
+      "kick_return_touchdown": 8,
+      "blocked_punt_or_field_goal_touchdown": 8,
+      "blocked_kick": 2,
+      "punt_return_yards_per_point": 25,
+      "kick_return_yards_per_point": 25,
+      "two_point_return": 2
+    }
+  }
+}

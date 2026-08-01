@@ -1,0 +1,66 @@
+@echo off
+setlocal
+cd /d "%~dp0"
+
+set "PYTHON=%LOCALAPPDATA%\venvs\fantasy-helper\Scripts\python.exe"
+
+if not exist "%PYTHON%" (
+    echo Python environment not found.
+    echo Run INSTALL.cmd first.
+    pause
+    exit /b 1
+)
+
+echo Updating Sleeper projections and RK Our Score...
+"%PYTHON%" 02_system\scripts\update_sleeper_projections.py
+
+if errorlevel 1 (
+    echo.
+    echo Sleeper update failed. Last successful data was preserved.
+    pause
+    exit /b 1
+)
+
+echo Refreshing roster availability against the expanded player master...
+"%PYTHON%" 02_system\scripts\import_league_tycoon_roster.py
+
+if errorlevel 1 (
+    echo.
+    echo Projection update succeeded, but roster availability refresh failed.
+    pause
+    exit /b 1
+)
+
+echo Rebuilding player source crosswalk...
+"%PYTHON%" 02_system\scripts\build_player_source_crosswalk.py
+
+if errorlevel 1 (
+    echo.
+    echo Projection update succeeded, but crosswalk validation failed.
+    pause
+    exit /b 1
+)
+
+echo Building RK FART rankings...
+"%PYTHON%" 02_system\scripts\build_fart_rankings.py
+
+if errorlevel 1 (
+    echo.
+    echo Projection update succeeded, but FART ranking build failed.
+    pause
+    exit /b 1
+)
+
+echo Validating RK FART rankings...
+"%PYTHON%" 02_system\scripts\validate_fart_rankings.py
+
+if errorlevel 1 (
+    echo.
+    echo FART ranking validation failed.
+    pause
+    exit /b 1
+)
+
+echo.
+echo Sleeper projections, RK scores, crosswalk, and FART rankings updated successfully.
+pause

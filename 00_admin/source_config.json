@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "season": 2026,
+  "update_trigger": "dashboard_button",
+  "update_policy": {
+    "update_sources_independently": true,
+    "preserve_last_successful_data_on_failure": true,
+    "show_in_app_notification": true,
+    "show_last_successful_refresh": true
+  },
+  "required_sources": {
+    "sleeper_projections": {
+      "enabled": true,
+      "authentication_required": false,
+      "endpoint_documented_by_sleeper": false,
+      "cache_required": true,
+      "preserve_last_successful_data": true,
+      "positions": [
+        "QB",
+        "RB",
+        "WR",
+        "TE",
+        "K",
+        "DST"
+      ],
+      "known_limitations": [
+        "The projection endpoint is not included in Sleeper's official API documentation.",
+        "Projected short field-goal makes are not exposed, so RK kicker Our Score is incomplete."
+      ]
+    },
+    "dynastyprocess": {
+      "enabled": true,
+      "status": "active",
+      "ranking_type": "dynasty",
+      "update_frequency": "weekly",
+      "source_url": "https://raw.githubusercontent.com/DynastyProcess/data/master/files/values-players.csv",
+      "license": "GPL-3.0",
+      "authentication_required": false,
+      "cache_required": true,
+      "preserve_last_successful_data": true,
+      "positions": [
+        "QB",
+        "RB",
+        "WR",
+        "TE"
+      ],
+      "ecr_method": "mean_1qb_and_2qb"
+    },
+    "boone": {
+      "enabled": true,
+      "status": "active",
+      "publisher": "Yahoo Sports",
+      "ranking_type": "dynasty",
+      "update_frequency": "monthly",
+      "discovery_method": "positional_links_from_current_article",
+      "discovery_seed_url": "https://sports.yahoo.com/fantasy/article/fantasy-football-dynasty-rankings-2026-trade-value-charts-justin-boone-qb-quarterback-182445797.html",
+      "cache_required": true,
+      "preserve_last_successful_data": true,
+      "positions": [
+        "QB",
+        "RB",
+        "WR",
+        "TE"
+      ],
+      "overall_rank_method": "descending_trade_value",
+      "tie_method": "shared_rank",
+      "qb_trade_value_method": "mean_1qb_and_2qb",
+      "rb_trade_value_column": "PPR",
+      "wr_trade_value_column": "PPR",
+      "te_trade_value_column": "PPR",
+      "authentication_required": false,
+      "minimum_position_rows": {
+        "QB": 50,
+        "RB": 70,
+        "WR": 90,
+        "TE": 60
+      }
+    }
+  }
+}

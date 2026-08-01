@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "display_name": "Free Agent Rankings Table",
+  "short_name": "FART",
+  "include_rookies": true,
+  "player_pool": "players_not_present_in_uploaded_league_roster",
+  "roster_refresh_method": "manual_csv_upload",
+  "estimated_auction_value": {
+    "enabled": false,
+    "show_empty_column": true
+  },
+  "our_score": {
+    "definition": "projected_points_under_selected_league_scoring",
+    "include_age_adjustment": false,
+    "include_positional_scarcity": false,
+    "include_external_rankings": false,
+    "include_market_data": false,
+    "rk_initial_approximations": {
+      "passing_yardage_bonuses": "excluded",
+      "rushing_yardage_bonuses": "excluded",
+      "receiving_yardage_bonuses": "excluded",
+      "two_point_conversions": "excluded",
+      "individual_return_production": "excluded",
+      "field_goal_points_per_make": 3,
+      "dst_points_allowed_bands": "excluded",
+      "unsupported_dst_events": "excluded"
+    }
+  },
+  "ranking_rules": {
+    "rank_scope": "all_players_with_our_score",
+    "display_pool": "league_free_agents",
+    "tie_method": "shared_min_rank",
+    "overall_positions": [
+      "QB",
+      "RB",
+      "WR",
+      "TE"
+    ],
+    "position_rank_positions": [
+      "QB",
+      "RB",
+      "WR",
+      "TE",
+      "K",
+      "DST"
+    ]
+  },
+  "default_position_limits": {
+    "QB": 36,
+    "RB": 70,
+    "WR": 70,
+    "TE": 36,
+    "K": 32,
+    "DST": 32
+  },
+  "default_columns": [
+    "Name",
+    "Position",
+    "NFL Team",
+    "Estimated Auction Value",
+    "Overall Rank",
+    "Position Rank",
+    "Dynasty ECR",
+    "Boone Rank",
+    "Our Rank vs Dynasty ECR",
+    "Change Since Prior Refresh",
+    "7-Day Change",
+    "Preseason Change",
+    "Bye Week",
+    "Age",
+    "Experience"
+  ],
+  "rank_movement": {
+    "prior_refresh": true,
+    "seven_day": true,
+    "preseason_baseline": true,
+    "offense_basis": "overall_rank",
+    "k_dst_basis": "position_rank",
+    "change_direction": "reference_rank_minus_current_rank",
+    "deduplicate_identical_rank_states": true
+  },
+  "validation_detail": {
+    "enabled": true,
+    "show_projection_inputs": true,
+    "show_scoring_components": true,
+    "show_exclusions": true,
+    "show_source_freshness": true
+  }
+}

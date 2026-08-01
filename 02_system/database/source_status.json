@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "sources": {
+    "sleeper_projections": {
+      "enabled": true,
+      "last_attempt_at": "2026-07-30T13:54:12",
+      "last_attempt_status": "success",
+      "last_success_at": "2026-07-30T13:54:12",
+      "last_error": "",
+      "data_as_of": "2026-07-30T07:50:33Z",
+      "response_source": "cache",
+      "projection_rows": 635,
+      "position_counts": {
+        "QB": 77,
+        "RB": 137,
+        "WR": 218,
+        "TE": 127,
+        "K": 44,
+        "DST": 32
+      },
+      "new_player_identities": 0,
+      "incomplete_kicker_scores": 44,
+      "canonical_projection_path": "02_system\\database\\sleeper_current_projections.csv",
+      "canonical_score_path": "02_system\\database\\rk_current_scored_projections.csv"
+    },
+    "dynastyprocess": {
+      "enabled": true,
+      "last_attempt_at": "2026-07-30T13:54:16",
+      "last_attempt_status": "success",
+      "last_success_at": "2026-07-30T13:54:16",
+      "last_error": "",
+      "data_as_of": "2026-07-24",
+      "response_source": "cache",
+      "ranking_rows": 646,
+      "position_counts": {
+        "QB": 95,
+        "RB": 182,
+        "WR": 240,
+        "TE": 129
+      },
+      "new_player_identities": 0,
+      "ecr_method": "mean_1qb_and_2qb",
+      "source_url": "https://raw.githubusercontent.com/DynastyProcess/data/master/files/values-players.csv",
+      "canonical_ranking_path": "02_system\\database\\dynastyprocess_current_rankings.csv",
+      "raw_cache_path": "02_system\\raw\\dynastyprocess\\values-players.csv"
+    },
+    "boone": {
+      "enabled": true,
+      "last_attempt_at": "2026-07-30T13:54:20",
+      "last_attempt_status": "success",
+      "last_success_at": "2026-07-30T13:54:20",
+      "last_error": "",
+      "data_as_of": "Wed, Jul 15, 2026",
+      "response_source": "cache",
+      "request_count": 0,
+      "ranking_rows": 410,
+      "position_counts": {
+        "QB": 85,
+        "RB": 100,
+        "WR": 130,
+        "TE": 95
+      },
+      "new_player_identities": 0,
+      "discovery_seed_url": "https://sports.yahoo.com/fantasy/article/fantasy-football-dynasty-rankings-2026-trade-value-charts-justin-boone-qb-quarterback-182445797.html",
+      "canonical_ranking_path": "02_system\\database\\boone_dynasty_rankings.csv",
+      "raw_cache_path": "02_system\\raw\\yahoo\\boone_dynasty_tables.json",
+      "page_urls": {
+        "QB": "https://sports.yahoo.com/fantasy/article/fantasy-football-dynasty-rankings-2026-trade-value-charts-justin-boone-qb-quarterback-182445797.html",
+        "RB": "https://sports.yahoo.com/fantasy/article/fantasy-football-dynasty-rankings-2026-trade-value-charts-justin-boone-rb-running-back-183116441.html",
+        "WR": "https://sports.yahoo.com/fantasy/article/fantasy-football-dynasty-rankings-2026-trade-value-charts-justin-boone-wr-wide-receiver-182932306.html",
+        "TE": "https://sports.yahoo.com/fantasy/article/fantasy-football-dynasty-rankings-2026-trade-value-charts-justin-boone-te-tight-end-182938854.html"
+      }
+    }
+  },
+  "derived_outputs": {
+    "fart_rankings": {
+      "last_attempt_at": "2026-08-01T11:01:54",
+      "last_attempt_status": "success",
+      "last_success_at": "2026-08-01T11:01:54",
+      "last_error": "",
+      "league_id": "rk_dynasty",
+      "rank_scope": "all_players_with_our_score",
+      "display_pool": "league_free_agents",
+      "tie_method": "shared_min_rank",
+      "all_player_rows": 818,
+      "free_agent_rows": 637,
+      "scored_rows": 635,
+      "overall_ranked_rows": 559,
+      "position_ranked_rows": 635,
+      "ecr_comparison_rows": 511,
+      "current_snapshot_id": "20260730T174156907086Z",
+      "current_snapshot_at": "2026-07-30T17:41:56Z",
+      "snapshot_created": false,
+      "snapshot_count": 1,
+      "prior_snapshot_id": "",
+      "seven_day_snapshot_id": "",
+      "preseason_baseline_snapshot_id": "20260730T174156907086Z",
+      "all_player_path": "02_system\\database\\rk_all_player_rankings.csv",
+      "fart_path": "02_system\\database\\rk_fart_rankings.csv"
+    }
+  }
+}
