@@ -154,7 +154,7 @@ def load_index(league_id: str) -> tuple[Path, dict[str, Any]]:
 def load_snapshot(entry: dict[str, Any] | None) -> pd.DataFrame | None:
     if not entry:
         return None
-    path = PROJECT_ROOT / entry["path"]
+    path = PROJECT_ROOT / entry["path"].replace("\\", "/")
     if not path.exists():
         raise FileNotFoundError(f"ranking snapshot is missing: {path}")
     return pd.read_csv(path, dtype=str).fillna("")
@@ -228,7 +228,7 @@ def prepare_snapshot_plan(
         current_entry = {
             "snapshot_id": snapshot_id,
             "snapshot_at": iso_utc(now),
-            "path": str(snapshot_path.relative_to(PROJECT_ROOT)),
+            "path": snapshot_path.relative_to(PROJECT_ROOT).as_posix(),
             "rank_fingerprint": fingerprint,
             "complete": complete,
             "player_rows": len(current),
@@ -246,7 +246,7 @@ def prepare_snapshot_plan(
     else:
         current_entry = entries[-1]
         snapshot_id = current_entry["snapshot_id"]
-        snapshot_path = PROJECT_ROOT / current_entry["path"]
+        snapshot_path = PROJECT_ROOT / current_entry["path"].replace("\\", "/")
         prior_entry = entries[-2] if len(entries) > 1 else None
 
     current_time = parse_timestamp(current_entry["snapshot_at"])

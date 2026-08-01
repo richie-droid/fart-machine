@@ -571,10 +571,10 @@ def main() -> int:
             "position_counts": position_counts,
             "new_player_identities": new_identity_count,
             "discovery_seed_url": clean_text(settings["discovery_seed_url"]),
-            "canonical_ranking_path": str(
-                RANKINGS_PATH.relative_to(PROJECT_ROOT)
-            ),
-            "raw_cache_path": str(RAW_CACHE_PATH.relative_to(PROJECT_ROOT)),
+            "canonical_ranking_path": RANKINGS_PATH.relative_to(
+                PROJECT_ROOT
+            ).as_posix(),
+            "raw_cache_path": RAW_CACHE_PATH.relative_to(PROJECT_ROOT).as_posix(),
             "page_urls": {
                 position: clean_text(payload["pages"][position]["url"])
                 for position in POSITIONS

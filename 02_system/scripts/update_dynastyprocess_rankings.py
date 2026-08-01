@@ -418,10 +418,10 @@ def main() -> int:
             "new_player_identities": new_identity_count,
             "ecr_method": "mean_1qb_and_2qb",
             "source_url": source_url,
-            "canonical_ranking_path": str(
-                RANKINGS_PATH.relative_to(PROJECT_ROOT)
-            ),
-            "raw_cache_path": str(RAW_CACHE_PATH.relative_to(PROJECT_ROOT)),
+            "canonical_ranking_path": RANKINGS_PATH.relative_to(
+                PROJECT_ROOT
+            ).as_posix(),
+            "raw_cache_path": RAW_CACHE_PATH.relative_to(PROJECT_ROOT).as_posix(),
         }
         atomic_write_json(status, STATUS_PATH)
 

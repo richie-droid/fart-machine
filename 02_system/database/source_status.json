@@ -20,8 +20,8 @@
       },
       "new_player_identities": 0,
       "incomplete_kicker_scores": 44,
-      "canonical_projection_path": "02_system\\database\\sleeper_current_projections.csv",
-      "canonical_score_path": "02_system\\database\\rk_current_scored_projections.csv"
+      "canonical_projection_path": "02_system/database/sleeper_current_projections.csv",
+      "canonical_score_path": "02_system/database/rk_current_scored_projections.csv"
     },
     "dynastyprocess": {
       "enabled": true,
@@ -41,8 +41,8 @@
       "new_player_identities": 0,
       "ecr_method": "mean_1qb_and_2qb",
       "source_url": "https://raw.githubusercontent.com/DynastyProcess/data/master/files/values-players.csv",
-      "canonical_ranking_path": "02_system\\database\\dynastyprocess_current_rankings.csv",
-      "raw_cache_path": "02_system\\raw\\dynastyprocess\\values-players.csv"
+      "canonical_ranking_path": "02_system/database/dynastyprocess_current_rankings.csv",
+      "raw_cache_path": "02_system/raw/dynastyprocess/values-players.csv"
     },
     "boone": {
       "enabled": true,
@@ -62,8 +62,8 @@
       },
       "new_player_identities": 0,
       "discovery_seed_url": "https://sports.yahoo.com/fantasy/article/fantasy-football-dynasty-rankings-2026-trade-value-charts-justin-boone-qb-quarterback-182445797.html",
-      "canonical_ranking_path": "02_system\\database\\boone_dynasty_rankings.csv",
-      "raw_cache_path": "02_system\\raw\\yahoo\\boone_dynasty_tables.json",
+      "canonical_ranking_path": "02_system/database/boone_dynasty_rankings.csv",
+      "raw_cache_path": "02_system/raw/yahoo/boone_dynasty_tables.json",
       "page_urls": {
         "QB": "https://sports.yahoo.com/fantasy/article/fantasy-football-dynasty-rankings-2026-trade-value-charts-justin-boone-qb-quarterback-182445797.html",
         "RB": "https://sports.yahoo.com/fantasy/article/fantasy-football-dynasty-rankings-2026-trade-value-charts-justin-boone-rb-running-back-183116441.html",
@@ -74,9 +74,9 @@
   },
   "derived_outputs": {
     "fart_rankings": {
-      "last_attempt_at": "2026-08-01T11:01:54",
+      "last_attempt_at": "2026-08-01T11:32:37",
       "last_attempt_status": "success",
-      "last_success_at": "2026-08-01T11:01:54",
+      "last_success_at": "2026-08-01T11:32:37",
       "last_error": "",
       "league_id": "rk_dynasty",
       "rank_scope": "all_players_with_our_score",
@@ -95,8 +95,8 @@
       "prior_snapshot_id": "",
       "seven_day_snapshot_id": "",
       "preseason_baseline_snapshot_id": "20260730T174156907086Z",
-      "all_player_path": "02_system\\database\\rk_all_player_rankings.csv",
-      "fart_path": "02_system\\database\\rk_fart_rankings.csv"
+      "all_player_path": "02_system/database/rk_all_player_rankings.csv",
+      "fart_path": "02_system/database/rk_fart_rankings.csv"
     }
   }
 }

@@ -490,10 +490,10 @@ def main() -> int:
             "preseason_baseline_snapshot_id": snapshot_index[
                 "preseason_baseline_snapshot_id"
             ],
-            "all_player_path": str(
-                ALL_RANKINGS_PATH.relative_to(PROJECT_ROOT)
-            ),
-            "fart_path": str(FART_RANKINGS_PATH.relative_to(PROJECT_ROOT)),
+            "all_player_path": ALL_RANKINGS_PATH.relative_to(
+                PROJECT_ROOT
+            ).as_posix(),
+            "fart_path": FART_RANKINGS_PATH.relative_to(PROJECT_ROOT).as_posix(),
         }
         atomic_write_json(status, STATUS_PATH)
 

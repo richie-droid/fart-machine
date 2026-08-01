@@ -6,7 +6,7 @@
     {
       "snapshot_id": "20260730T174156907086Z",
       "snapshot_at": "2026-07-30T17:41:56Z",
-      "path": "02_system\\database\\ranking_snapshots\\rk_dynasty\\20260730T174156907086Z.csv",
+      "path": "02_system/database/ranking_snapshots/rk_dynasty/20260730T174156907086Z.csv",
       "rank_fingerprint": "46084d899b3b2810f01d4df651f7044e390a55d93d1d60728fb42e4e74a58d86",
       "complete": true,
       "player_rows": 818,

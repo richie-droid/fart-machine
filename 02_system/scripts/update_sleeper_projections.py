@@ -336,8 +336,8 @@ def main() -> int:
                     & scored["score_complete"].eq(False)
                 ).sum()
             ),
-            "canonical_projection_path": str(PROJECTIONS_PATH.relative_to(PROJECT_ROOT)),
-            "canonical_score_path": str(SCORED_PATH.relative_to(PROJECT_ROOT)),
+            "canonical_projection_path": PROJECTIONS_PATH.relative_to(PROJECT_ROOT).as_posix(),
+            "canonical_score_path": SCORED_PATH.relative_to(PROJECT_ROOT).as_posix(),
         }
         atomic_write_json(status, STATUS_PATH)
 
