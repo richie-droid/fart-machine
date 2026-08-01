@@ -19,6 +19,9 @@
   "multi_position_separator": ",",
   "projection_columns_are_optional": true,
   "projection_columns_are_used_for_our_score": false,
+  "optional_columns": {
+    "Real Salary": "Player's current contract salary. Used for League Analysis remaining-cap calculations only; absent or unparseable values are stored blank and excluded from salary totals."
+  },
   "notes": [
     "Rows whose Team value is FA are unrostered in League Tycoon.",
     "All other Team values identify a fantasy roster.",

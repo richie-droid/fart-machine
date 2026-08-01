@@ -3,18 +3,22 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 from typing import Any
 
+import anthropic
 import pandas as pd
 import streamlit as st
+from dotenv import load_dotenv
 from st_aggrid import AgGrid, GridOptionsBuilder
 
 from scoring_detail import build_scoring_detail
 
+load_dotenv()
 
 ROOT = Path(__file__).resolve().parent
 FART_CONFIG_PATH = ROOT / "00_admin" / "fart_config.json"
@@ -29,6 +33,7 @@ ROSTER_PATH = ROOT / "02_system" / "database" / "rk_dynasty_roster.csv"
 SCORED_PROJECTIONS_PATH = (
     ROOT / "02_system" / "database" / "rk_current_scored_projections.csv"
 )
+LEAGUE_ANALYSIS_PATH = ROOT / "02_system" / "database" / "league_analysis.csv"
 
 LEAGUES = {
     "Raymond Key LoF": {
@@ -120,6 +125,32 @@ def load_scored_projections(path_string: str, modified_at: float) -> pd.DataFram
     """Load the canonical component-level scoring dataset."""
     del modified_at
     return pd.read_csv(path_string, dtype=str).fillna("")
+
+
+LEAGUE_ANALYSIS_NUMERIC_COLUMNS = [
+    "power_rank",
+    "power_score",
+    "qb_starters",
+    "rb_starters",
+    "wr_starters",
+    "te_starters",
+    "starters_filled",
+    "roster_size",
+    "total_salary",
+    "remaining_cap",
+    "cap_used_pct",
+]
+
+
+@st.cache_data(show_spinner=False)
+def load_league_analysis(path_string: str, modified_at: float) -> pd.DataFrame:
+    """Load the canonical per-team power rank and budget summary."""
+    del modified_at
+    frame = pd.read_csv(path_string, dtype=str).fillna("")
+    for column in LEAGUE_ANALYSIS_NUMERIC_COLUMNS:
+        if column in frame.columns:
+            frame[column] = pd.to_numeric(frame[column], errors="coerce")
+    return frame.sort_values("power_rank")
 
 
 def apply_position_limits(
@@ -498,6 +529,177 @@ def render_roster_management(league: dict[str, Any]) -> None:
             st.session_state["roster_upload_result"] = upload_result
             st.cache_data.clear()
             st.rerun()
+
+
+STRATEGY_LABELS = ("All-in", "Balanced", "Complete Rebuild")
+
+
+def generate_strategy_analysis(
+    user_team: str,
+    league_table: pd.DataFrame,
+    cap: float,
+) -> dict[str, Any]:
+    """Ask Claude for an All-in / Balanced / Complete Rebuild read on one team."""
+    api_key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+    if not api_key:
+        return {
+            "status": "error",
+            "message": (
+                "ANTHROPIC_API_KEY is not set. Add it to .env locally or as a "
+                "Railway variable to enable strategy analysis."
+            ),
+        }
+
+    user_row = league_table[league_table["fantasy_team"].eq(user_team)]
+    if user_row.empty:
+        return {
+            "status": "error",
+            "message": f"{user_team} was not found in the league analysis table.",
+        }
+    row = user_row.iloc[0]
+
+    league_context = league_table[
+        ["power_rank", "fantasy_team", "power_score", "remaining_cap"]
+    ].to_dict("records")
+
+    prompt = f"""You are a fantasy football dynasty league strategy advisor.
+
+League: 12-team contract dynasty, half PPR, superflex, ${cap:.0f} salary cap per team.
+Power Score is each team's optimal starting QB/RB/WR/TE lineup (including FLEX/
+SUPERFLEX) by projected points this season. Remaining cap is unspent salary-cap
+space available to spend on free agents or trades.
+
+Full league standings (power rank, team, power score, remaining cap):
+{json.dumps(league_context, indent=2)}
+
+The user's team is "{user_team}", currently ranked {int(row['power_rank'])} of \
+{len(league_table)} with a power score of {row['power_score']:.1f} and \
+${row['remaining_cap']:.0f} remaining cap space.
+
+Classify the user's team into exactly one of these three strategies for the
+upcoming season:
+- "All-in": team should aggressively trade future assets for immediate contention
+- "Balanced": team should make measured moves, neither buying nor selling aggressively
+- "Complete Rebuild": team should sell veteran/win-now assets for future draft capital and youth
+
+Respond with ONLY a JSON object, no other text, in this exact shape:
+{{"label": "All-in" | "Balanced" | "Complete Rebuild", "rationale": "2-3 sentence explanation referencing the team's rank, score, and cap position relative to the league"}}
+"""
+
+    try:
+        client = anthropic.Anthropic(api_key=api_key)
+        response = client.messages.create(
+            model="claude-sonnet-5",
+            max_tokens=400,
+            messages=[{"role": "user", "content": prompt}],
+        )
+        raw_text = "".join(
+            block.text for block in response.content if block.type == "text"
+        ).strip()
+        if raw_text.startswith("```"):
+            raw_text = raw_text.strip("`")
+            raw_text = raw_text.split("\n", 1)[1] if "\n" in raw_text else raw_text
+        parsed = json.loads(raw_text)
+        label = str(parsed.get("label", "")).strip()
+        rationale = str(parsed.get("rationale", "")).strip()
+        if label not in STRATEGY_LABELS or not rationale:
+            return {
+                "status": "error",
+                "message": "Claude returned an unexpected response format.",
+                "details": raw_text,
+            }
+        return {"status": "success", "label": label, "rationale": rationale}
+    except anthropic.AnthropicError as exc:
+        return {
+            "status": "error",
+            "message": "Strategy analysis request failed.",
+            "details": str(exc),
+        }
+    except (json.JSONDecodeError, KeyError, AttributeError, ValueError) as exc:
+        return {
+            "status": "error",
+            "message": "Claude returned a response that could not be parsed.",
+            "details": str(exc),
+        }
+
+
+def render_league_analysis(league_config: dict[str, Any]) -> None:
+    st.markdown('<div class="section-label">LEAGUE ANALYSIS</div>', unsafe_allow_html=True)
+
+    if not LEAGUE_ANALYSIS_PATH.exists():
+        st.info(
+            "League analysis has not been built yet. Run an Update from the "
+            "Free Agent Rankings tab to generate it."
+        )
+        return
+
+    table = load_league_analysis(
+        str(LEAGUE_ANALYSIS_PATH), LEAGUE_ANALYSIS_PATH.stat().st_mtime
+    )
+
+    st.caption(
+        "Power Score is each team's optimal QB/RB/WR/TE starting lineup "
+        "(including FLEX/SUPERFLEX) by Our Score. K/DST are excluded. "
+        "Positional counts reflect that same optimal lineup, so a team's FLEX "
+        "or SUPERFLEX pick can push a count above its base roster requirement."
+    )
+
+    display_columns = {
+        "power_rank": "Power Rank",
+        "fantasy_team": "Team",
+        "power_score": "Power Score",
+        "qb_starters": "QB",
+        "rb_starters": "RB",
+        "wr_starters": "WR",
+        "te_starters": "TE",
+        "total_salary": "Salary Used",
+        "remaining_cap": "Cap Remaining",
+        "cap_used_pct": "Cap Used %",
+    }
+    display = table[list(display_columns)].rename(columns=display_columns)
+    st.dataframe(display, hide_index=True, width="stretch")
+
+    user_team = str(league_config.get("user_fantasy_team", ""))
+    user_row = table[table["fantasy_team"].eq(user_team)]
+    if not user_team or user_row.empty:
+        return
+
+    row = user_row.iloc[0]
+    st.markdown(
+        f'<div class="section-label">{user_team.upper()} STRATEGY</div>',
+        unsafe_allow_html=True,
+    )
+    metric_columns = st.columns(3)
+    metric_columns[0].metric("Power Rank", f"{int(row['power_rank'])} of {len(table)}")
+    metric_columns[1].metric("Power Score", f"{row['power_score']:.1f}")
+    metric_columns[2].metric("Cap Remaining", f"${row['remaining_cap']:.0f}")
+
+    generate_clicked = st.button(
+        "Generate Strategy Analysis",
+        type="primary",
+        help=(
+            "Sends this team's power rank, score, and cap position, plus the "
+            "full league table for context, to Claude for an All-in / "
+            "Balanced / Complete Rebuild read."
+        ),
+    )
+    if generate_clicked:
+        cap = float(league_config.get("salary_cap", {}).get("cap", 0))
+        with st.spinner("Asking Claude for a strategy read…"):
+            st.session_state["strategy_result"] = generate_strategy_analysis(
+                user_team, table, cap
+            )
+
+    strategy_result = st.session_state.get("strategy_result")
+    if strategy_result:
+        if strategy_result.get("status") == "success":
+            st.success(strategy_result["label"])
+            st.write(strategy_result["rationale"])
+        else:
+            st.error(strategy_result.get("message", "Strategy analysis failed."))
+            if strategy_result.get("details"):
+                with st.expander("Details"):
+                    st.code(strategy_result["details"], language="text")
 
 
 def build_grid(frame: pd.DataFrame, default_columns: list[str]) -> None:
@@ -913,66 +1115,76 @@ def main() -> None:
     render_source_status(source_status)
     render_roster_management(league)
 
-    st.markdown('<div class="section-label">RANKING BOARD</div>', unsafe_allow_html=True)
-    filter_column, all_column, context_column = st.columns([2.2, 1, 1.8])
-    with filter_column:
-        selected_positions = st.multiselect(
-            "Positions",
-            options=POSITION_ORDER,
-            default=POSITION_ORDER,
+    rankings_tab, league_analysis_tab = st.tabs(
+        ["Free Agent Rankings", "League Analysis"]
+    )
+
+    with rankings_tab:
+        st.markdown(
+            '<div class="section-label">RANKING BOARD</div>', unsafe_allow_html=True
         )
-    with all_column:
-        show_all = st.toggle("Show every free agent", value=False)
-    with context_column:
+        filter_column, all_column, context_column = st.columns([2.2, 1, 1.8])
+        with filter_column:
+            selected_positions = st.multiselect(
+                "Positions",
+                options=POSITION_ORDER,
+                default=POSITION_ORDER,
+            )
+        with all_column:
+            show_all = st.toggle("Show every free agent", value=False)
+        with context_column:
+            st.caption(
+                "Default view keeps the highest-ranked available players at each "
+                "position. Use the grid's Columns and Filters panels for deeper cuts."
+            )
+
+        visible_rankings = apply_position_limits(
+            rankings,
+            selected_positions,
+            fart_config["default_position_limits"],
+            show_all,
+        )
+
+        projected_count = int(visible_rankings["our_score"].notna().sum())
+        rookie_count = (
+            int(visible_rankings["is_rookie"].fillna(False).sum())
+            if "is_rookie" in visible_rankings
+            else 0
+        )
+        metrics = st.columns(4)
+        metrics[0].metric("Free agents shown", f"{len(visible_rankings):,}")
+        metrics[1].metric("With projections", f"{projected_count:,}")
+        metrics[2].metric("Rookies shown", f"{rookie_count:,}")
+        metrics[3].metric(
+            "Last ranking build",
+            format_timestamp(fart_status.get("last_success_at")).split(" · ")[0],
+        )
+
+        if kicker_incomplete:
+            st.warning(
+                f"Kicker projections are provisional for all {kicker_incomplete} "
+                "projected kickers. Sleeper does not break field-goal attempts out by "
+                "distance, so the current model awards 3 points per projected make."
+            )
+
+        if not selected_positions:
+            st.info("Select at least one position to populate the ranking board.")
+        else:
+            build_grid(visible_rankings, fart_config["default_columns"])
+
+        render_scoring_validation(
+            visible_rankings,
+            league_config,
+            fart_config,
+        )
+        render_methodology(source_status, fart_status)
         st.caption(
-            "Default view keeps the highest-ranked available players at each "
-            "position. Use the grid's Columns and Filters panels for deeper cuts."
+            "EAV is intentionally blank in this phase. Rankings are informational "
+            "and do not yet include league strategy or auction recommendations."
         )
 
-    visible_rankings = apply_position_limits(
-        rankings,
-        selected_positions,
-        fart_config["default_position_limits"],
-        show_all,
-    )
-
-    projected_count = int(visible_rankings["our_score"].notna().sum())
-    rookie_count = (
-        int(visible_rankings["is_rookie"].fillna(False).sum())
-        if "is_rookie" in visible_rankings
-        else 0
-    )
-    metrics = st.columns(4)
-    metrics[0].metric("Free agents shown", f"{len(visible_rankings):,}")
-    metrics[1].metric("With projections", f"{projected_count:,}")
-    metrics[2].metric("Rookies shown", f"{rookie_count:,}")
-    metrics[3].metric(
-        "Last ranking build",
-        format_timestamp(fart_status.get("last_success_at")).split(" · ")[0],
-    )
-
-    if kicker_incomplete:
-        st.warning(
-            f"Kicker projections are provisional for all {kicker_incomplete} "
-            "projected kickers. Sleeper does not break field-goal attempts out by "
-            "distance, so the current model awards 3 points per projected make."
-        )
-
-    if not selected_positions:
-        st.info("Select at least one position to populate the ranking board.")
-    else:
-        build_grid(visible_rankings, fart_config["default_columns"])
-
-    render_scoring_validation(
-        visible_rankings,
-        league_config,
-        fart_config,
-    )
-    render_methodology(source_status, fart_status)
-    st.caption(
-        "EAV is intentionally blank in this phase. Rankings are informational "
-        "and do not yet include league strategy or auction recommendations."
-    )
+    with league_analysis_tab:
+        render_league_analysis(league_config)
 
 
 if __name__ == "__main__":

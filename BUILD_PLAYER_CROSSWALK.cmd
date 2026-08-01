@@ -64,6 +64,16 @@ if errorlevel 1 (
     exit /b 1
 )
 
+echo Building league analysis...
+"%PYTHON%" 02_system\scripts\build_league_analysis.py
+
+if errorlevel 1 (
+    echo.
+    echo League analysis build failed.
+    pause
+    exit /b 1
+)
+
 echo.
 echo Player crosswalk and FART rankings completed successfully.
 pause

@@ -116,13 +116,20 @@ work.
 7. The single current roster can be uploaded/replaced with validation-before-
    replacement.
 
-**Hosted first deliverable (not yet implemented):**
+**Hosted first deliverable (implemented 2026-08-01):**
 
 1. The same local workflows work from any of the user's computers via a hosted
-   deployment.
+   deployment: Railway, deployed from the `richie-droid/fart-machine` GitHub
+   repo with auto-redeploy on push to `main`.
 2. Uploaded roster state and canonical source data survive across sessions and
-   machines without relying on one local disk path.
-3. Hosting provider and durable storage choices are settled and documented.
+   machines: a persistent Railway volume (`fart-machine-data`, mounted at
+   `/data`) backs `02_system/database` and `01_input/rosters` via symlinks set
+   up by `start.sh` on container boot, seeded from the committed repo state on
+   first boot only.
+3. Hosting provider and durable storage choices are settled: Railway + one
+   persistent volume, as above. `00_admin/player_aliases.csv` is intentionally
+   not on the volume and resets to its committed version on each redeploy —
+   a known, low-impact, self-healing gap, not an oversight.
 
 The visual design is not considered the difficult or defining part of this
 deliverable. Functional correctness, source reliability, and transparent scoring
@@ -806,16 +813,98 @@ The last known complete validation passed for:
 - Boone import
 - FART rankings
 
+### Implemented since (2026-08-01)
+
+- Hosted deployment on Railway, auto-redeploying from GitHub
+- Durable storage for hosted roster and canonical data via a persistent volume
+- League Analysis first pass: per-team power rank, positional starter counts,
+  and salary-cap budget, plus an on-demand Claude-driven strategy label for
+  the user's own team
+
 ### Not yet implemented
 
-- Hosted deployment
-- Multi-computer access / durable storage for hosted roster and canonical data
 - EAV
-- League Analysis/Strategy
+- League Analysis/Strategy refinement that weighs free-agent availability at
+  a team's position of need (deferred until EAV/draft-history work happens)
 
 Do not describe any of these as completed merely because their requirements are
 documented. The local dashboard and pipeline above are completed; do not rebuild
 them.
+
+## League Analysis (first pass, 2026-08-01)
+
+Settled scope for the first version. Treat anything not listed here as still
+open, per the user's own framing: "we will dial it in once we are able to
+determine the EAV."
+
+### Data
+
+- `02_system/scripts/build_league_analysis.py` produces
+  `02_system/database/league_analysis.csv`, one row per fantasy team.
+- Wired into the same pipelines as FART: `process_source_update.py` (single
+  source and "all"), `process_roster_upload.py`, and all local `.cmd`
+  build/update launchers. It recomputes automatically whenever FART data or
+  the roster refreshes — no separate trigger.
+- Per-player salary comes from an optional `Real Salary` column in the League
+  Tycoon roster export (`00_admin/schemas/league_tycoon_player_export.json`).
+  Absent or unparseable values are treated as blank/zero, not an error.
+
+### Power rank
+
+- For each team, fills QB(1)/RB(2)/WR(2)/TE(1) base slots by Our Score, then
+  fills SUPERFLEX from the single best leftover QB/RB/WR/TE, then FLEX from
+  the best remaining RB/WR/TE leftover. This greedy is exact for this slot
+  structure because SUPERFLEX's eligible set is a superset of FLEX's.
+- 8 offensive slots evaluated per team (6 base + FLEX + SUPERFLEX). K and DST
+  are excluded from the power score entirely — kicker Our Score is explicitly
+  provisional and would distort comparisons; DST was excluded for symmetry
+  and simplicity in this first pass.
+- Positional starter counts shown per team are read directly off that solved
+  lineup, so a team's SUPERFLEX or FLEX pick can push a position's count
+  above its base roster requirement (e.g., 2 "starting" QBs if SUPERFLEX went
+  to a QB). This is intentional, not a bug.
+- A team unable to fill all 8 slots from its current roster is a real,
+  informative condition (roster thinness), not a data error — it produces a
+  non-blocking warning in the build report, not a failed build.
+
+### Budget
+
+- Total salary per team (sum of `Real Salary` across their roster) subtracted
+  from the league's cap (`salary_cap.cap` in `00_admin/leagues/rk_dynasty.json`,
+  currently 250) gives remaining cap.
+- Full 12-team power-rank + budget table is visible to anyone viewing the
+  dashboard; there is no per-user access restriction (matches the "personal
+  tool, no authentication" stance elsewhere in this document).
+
+### Strategy label
+
+- Displayed only for the league config's `user_fantasy_team`
+  (`SquishyCommishy`), not computed or shown for other teams, to keep API
+  cost and scope minimal in this first pass.
+- Triggered on-demand via a "Generate Strategy Analysis" button — never
+  automatic — so viewing the tab or running Update All never fires an API
+  call on its own.
+- Calls the Anthropic API directly from `app.py` (not a subprocess), sending
+  the user's team's power rank/score/remaining cap plus the full 12-team
+  context, and asking for exactly one of "All-in" / "Balanced" / "Complete
+  Rebuild" plus a short rationale. Requires `ANTHROPIC_API_KEY` as an
+  environment variable (in `.env` locally, as a Railway variable when
+  hosted); the key value is user-managed and was never sent to or stored by
+  the assistant that built this.
+- The label is intentionally Claude's judgment call over the two objective
+  numbers (power rank tier and budget), not a hardcoded rank-position rule
+  (e.g., strictly top-4/middle-4/bottom-4). The user explicitly wants this to
+  be an analysis step, not a lookup table.
+
+### Explicitly deferred
+
+- Weighing free-agent availability at a team's position of need in the
+  strategy call — needs EAV/draft-history work first, per the user.
+- Bench depth beyond the 8 starting slots.
+- Contract `Years` remaining (present in the export, not yet surfaced).
+- Any rule that lets budget shift a team's tier/label on its own; for now
+  Claude sees both numbers together and reasons freely, but there is no
+  separate hardcoded interaction rule between them.
 
 ## Repository map
 
@@ -1019,4 +1108,9 @@ Use this as a regression checklist:
 - Kicker scores remain explicitly provisional.
 - Refresh failures preserve last successful data.
 - Local dashboard, roster upload, source refreshes, Update All, and full
-  scoring-validation detail exist; hosted multi-computer deployment remains.
+  scoring-validation detail exist. Hosted deployment (Railway, GitHub
+  auto-redeploy, persistent volume) is also implemented as of 2026-08-01.
+- League Analysis first pass exists: power rank via optimal-lineup solver
+  (K/DST excluded), salary-cap budget from an optional roster export column,
+  and an on-demand Claude-driven strategy label for `user_fantasy_team` only.
+  EAV-aware refinement remains deferred.

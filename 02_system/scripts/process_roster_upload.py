@@ -26,6 +26,7 @@ PIPELINE_SCRIPTS = [
     "build_player_source_crosswalk.py",
     "build_fart_rankings.py",
     "validate_fart_rankings.py",
+    "build_league_analysis.py",
 ]
 
 

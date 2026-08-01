@@ -89,6 +89,16 @@ def normalize_name(value: object) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def parse_salary(value: object) -> str:
+    text = clean_text(value)
+    if not text:
+        return ""
+    try:
+        return f"{float(text):.2f}"
+    except ValueError:
+        return ""
+
+
 def canonical_position(value: object) -> str:
     tokens = [
         token
@@ -214,6 +224,11 @@ def main() -> int:
             "position_raw": export["Position"].map(clean_text),
             "position": export["Position"].map(canonical_position),
             "nfl_team": export["NFL Team"].map(clean_text),
+            "real_salary": (
+                export["Real Salary"].map(parse_salary)
+                if "Real Salary" in export.columns
+                else ""
+            ),
             "source": "League Tycoon",
             "source_file": input_path.name,
             "imported_at": imported_at,

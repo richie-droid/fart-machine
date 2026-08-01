@@ -74,9 +74,9 @@
   },
   "derived_outputs": {
     "fart_rankings": {
-      "last_attempt_at": "2026-08-01T11:32:37",
+      "last_attempt_at": "2026-08-01T12:47:26",
       "last_attempt_status": "success",
-      "last_success_at": "2026-08-01T11:32:37",
+      "last_success_at": "2026-08-01T12:47:26",
       "last_error": "",
       "league_id": "rk_dynasty",
       "rank_scope": "all_players_with_our_score",
@@ -97,6 +97,18 @@
       "preseason_baseline_snapshot_id": "20260730T174156907086Z",
       "all_player_path": "02_system/database/rk_all_player_rankings.csv",
       "fart_path": "02_system/database/rk_fart_rankings.csv"
+    },
+    "league_analysis": {
+      "last_attempt_at": "2026-08-01T12:47:28",
+      "last_attempt_status": "success",
+      "last_success_at": "2026-08-01T12:47:28",
+      "last_error": "",
+      "league_id": "rk_dynasty",
+      "team_count": 12,
+      "salary_cap": 250.0,
+      "offensive_slots_evaluated": 8,
+      "teams_with_underfilled_starters": 3,
+      "league_analysis_path": "02_system/database/league_analysis.csv"
     }
   }
 }

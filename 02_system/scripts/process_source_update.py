@@ -115,6 +115,7 @@ def process_source_update(
         ("build_player_source_crosswalk.py", ()),
         ("build_fart_rankings.py", ()),
         ("validate_fart_rankings.py", ()),
+        ("build_league_analysis.py", ()),
     ]
 
     steps = []
@@ -228,6 +229,7 @@ def process_all_sources(cache_only: bool) -> tuple[int, dict[str, Any]]:
         ("build_player_source_crosswalk.py", ()),
         ("build_fart_rankings.py", ()),
         ("validate_fart_rankings.py", ()),
+        ("build_league_analysis.py", ()),
     ]
     for script_name, arguments in downstream_pipeline:
         step = run_python_script(script_name, *arguments)
