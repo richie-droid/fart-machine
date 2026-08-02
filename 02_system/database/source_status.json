@@ -3,9 +3,9 @@
   "sources": {
     "sleeper_projections": {
       "enabled": true,
-      "last_attempt_at": "2026-07-30T13:54:12",
+      "last_attempt_at": "2026-08-02T15:17:13",
       "last_attempt_status": "success",
-      "last_success_at": "2026-07-30T13:54:12",
+      "last_success_at": "2026-08-02T15:17:13",
       "last_error": "",
       "data_as_of": "2026-07-30T07:50:33Z",
       "response_source": "cache",
@@ -21,7 +21,7 @@
       "new_player_identities": 0,
       "incomplete_kicker_scores": 44,
       "canonical_projection_path": "02_system/database/sleeper_current_projections.csv",
-      "canonical_score_path": "02_system/database/rk_current_scored_projections.csv"
+      "canonical_score_path": "02_system/database/test_league_2/scored_projections.csv"
     },
     "dynastyprocess": {
       "enabled": true,
@@ -73,194 +73,196 @@
     }
   },
   "derived_outputs": {
-    "fart_rankings": {
-      "last_attempt_at": "2026-08-02T07:44:05",
-      "last_attempt_status": "success",
-      "last_success_at": "2026-08-02T07:44:05",
-      "last_error": "",
-      "league_id": "rk_dynasty",
-      "rank_scope": "all_players_with_our_score",
-      "display_pool": "league_free_agents",
-      "tie_method": "shared_min_rank",
-      "all_player_rows": 818,
-      "free_agent_rows": 637,
-      "scored_rows": 635,
-      "overall_ranked_rows": 559,
-      "position_ranked_rows": 635,
-      "ecr_comparison_rows": 511,
-      "current_snapshot_id": "20260730T174156907086Z",
-      "current_snapshot_at": "2026-07-30T17:41:56Z",
-      "snapshot_created": false,
-      "snapshot_count": 1,
-      "prior_snapshot_id": "",
-      "seven_day_snapshot_id": "",
-      "preseason_baseline_snapshot_id": "20260730T174156907086Z",
-      "all_player_path": "02_system/database/rk_all_player_rankings.csv",
-      "fart_path": "02_system/database/rk_fart_rankings.csv"
-    },
-    "league_analysis": {
-      "last_attempt_at": "2026-08-02T07:44:07",
-      "last_attempt_status": "success",
-      "last_success_at": "2026-08-02T07:44:07",
-      "last_error": "",
-      "league_id": "rk_dynasty",
-      "team_count": 12,
-      "salary_cap": 250.0,
-      "offensive_slots_evaluated": 8,
-      "teams_with_underfilled_starters": 3,
-      "league_analysis_path": "02_system/database/league_analysis.csv"
-    },
-    "eav": {
-      "last_attempt_at": "2026-08-02T10:31:23",
-      "last_attempt_status": "success",
-      "last_success_at": "2026-08-02T10:31:23",
-      "last_error": "",
-      "methodology": "composite_rank_decay_v6",
-      "composite_rank_os_weight": 0.78,
-      "decay_rate": {
-        "QB": 0.253,
-        "RB": 0.195,
-        "WR": 0.178,
-        "TE": 0.209
+    "rk_dynasty": {
+      "fart_rankings": {
+        "last_attempt_at": "2026-08-02T15:15:43",
+        "last_attempt_status": "success",
+        "last_success_at": "2026-08-02T15:15:43",
+        "last_error": "",
+        "league_id": "rk_dynasty",
+        "rank_scope": "all_players_with_our_score",
+        "display_pool": "league_free_agents",
+        "tie_method": "shared_min_rank",
+        "all_player_rows": 818,
+        "free_agent_rows": 637,
+        "scored_rows": 635,
+        "overall_ranked_rows": 559,
+        "position_ranked_rows": 635,
+        "ecr_comparison_rows": 511,
+        "current_snapshot_id": "20260730T174156907086Z",
+        "current_snapshot_at": "2026-07-30T17:41:56Z",
+        "snapshot_created": false,
+        "snapshot_count": 1,
+        "prior_snapshot_id": "",
+        "seven_day_snapshot_id": "",
+        "preseason_baseline_snapshot_id": "20260730T174156907086Z",
+        "all_player_path": "02_system/database/rk_dynasty/all_player_rankings.csv",
+        "fart_path": "02_system/database/rk_dynasty/fart_rankings.csv"
       },
-      "assigned_total": 1354,
-      "players_valued": 569,
-      "position_stats": {
-        "QB": {
-          "rostered_count": 23,
-          "highest_rostered_salary": 67.0,
-          "ceiling": 52.33,
-          "decay_rate": 0.253,
-          "free_agent_count": 83,
-          "top_values": [
-            {
-              "player_id": "lamar_jackson_qb",
-              "composite_rank": 1.0,
-              "value": 50
-            },
-            {
-              "player_id": "justin_herbert_qb",
-              "composite_rank": 2.0,
-              "value": 40
-            },
-            {
-              "player_id": "dak_prescott_qb",
-              "composite_rank": 3.78,
-              "value": 25
-            },
-            {
-              "player_id": "malik_willis_qb",
-              "composite_rank": 4.1,
-              "value": 25
-            },
-            {
-              "player_id": "jared_goff_qb",
-              "composite_rank": 4.78,
-              "value": 20
-            }
-          ]
+      "league_analysis": {
+        "last_attempt_at": "2026-08-02T15:15:45",
+        "last_attempt_status": "success",
+        "last_success_at": "2026-08-02T15:15:45",
+        "last_error": "",
+        "league_id": "rk_dynasty",
+        "team_count": 12,
+        "salary_cap": 250.0,
+        "offensive_slots_evaluated": 8,
+        "teams_with_underfilled_starters": 3,
+        "league_analysis_path": "02_system/database/rk_dynasty/league_analysis.csv"
+      },
+      "eav": {
+        "last_attempt_at": "2026-08-02T15:15:46",
+        "last_attempt_status": "success",
+        "last_success_at": "2026-08-02T15:15:46",
+        "last_error": "",
+        "methodology": "composite_rank_decay_v6",
+        "composite_rank_os_weight": 0.78,
+        "decay_rate": {
+          "QB": 0.253,
+          "RB": 0.195,
+          "WR": 0.178,
+          "TE": 0.209
         },
-        "RB": {
-          "rostered_count": 56,
-          "highest_rostered_salary": 61.0,
-          "ceiling": 57.33,
-          "decay_rate": 0.195,
-          "free_agent_count": 150,
-          "top_values": [
-            {
-              "player_id": "derrick_henry_rb",
-              "composite_rank": 1.88,
-              "value": 55
-            },
-            {
-              "player_id": "saquon_barkley_rb",
-              "composite_rank": 2.0,
-              "value": 55
-            },
-            {
-              "player_id": "jeremiyah_love_rb",
-              "composite_rank": 2.56,
-              "value": 50
-            },
-            {
-              "player_id": "javonte_williams_rb",
-              "composite_rank": 3.78,
-              "value": 40
-            },
-            {
-              "player_id": "josh_jacobs_rb",
-              "composite_rank": 5.22,
-              "value": 30
-            }
-          ]
-        },
-        "WR": {
-          "rostered_count": 71,
-          "highest_rostered_salary": 40.0,
-          "ceiling": 35.67,
-          "decay_rate": 0.178,
-          "free_agent_count": 201,
-          "top_values": [
-            {
-              "player_id": "devonta_smith_wr",
-              "composite_rank": 1.22,
-              "value": 35
-            },
-            {
-              "player_id": "christian_watson_wr",
-              "composite_rank": 3.66,
-              "value": 25
-            },
-            {
-              "player_id": "mike_evans_wr",
-              "composite_rank": 4.2,
-              "value": 20
-            },
-            {
-              "player_id": "davante_adams_wr",
-              "composite_rank": 5.54,
-              "value": 15
-            },
-            {
-              "player_id": "alec_pierce_wr",
-              "composite_rank": 5.66,
-              "value": 15
-            }
-          ]
-        },
-        "TE": {
-          "rostered_count": 20,
-          "highest_rostered_salary": 27.0,
-          "ceiling": 16.33,
-          "decay_rate": 0.209,
-          "free_agent_count": 135,
-          "top_values": [
-            {
-              "player_id": "kyle_pitts_te",
-              "composite_rank": 1.0,
-              "value": 15
-            },
-            {
-              "player_id": "travis_kelce_te",
-              "composite_rank": 3.98,
-              "value": 9
-            },
-            {
-              "player_id": "mark_andrews_te",
-              "composite_rank": 4.1,
-              "value": 9
-            },
-            {
-              "player_id": "brenton_strange_te",
-              "composite_rank": 4.44,
-              "value": 8
-            },
-            {
-              "player_id": "jake_ferguson_te",
-              "composite_rank": 5.0,
-              "value": 7
-            }
-          ]
+        "assigned_total": 1354,
+        "players_valued": 569,
+        "position_stats": {
+          "QB": {
+            "rostered_count": 23,
+            "highest_rostered_salary": 67.0,
+            "ceiling": 52.33,
+            "decay_rate": 0.253,
+            "free_agent_count": 83,
+            "top_values": [
+              {
+                "player_id": "lamar_jackson_qb",
+                "composite_rank": 1.0,
+                "value": 50
+              },
+              {
+                "player_id": "justin_herbert_qb",
+                "composite_rank": 2.0,
+                "value": 40
+              },
+              {
+                "player_id": "dak_prescott_qb",
+                "composite_rank": 3.78,
+                "value": 25
+              },
+              {
+                "player_id": "malik_willis_qb",
+                "composite_rank": 4.1,
+                "value": 25
+              },
+              {
+                "player_id": "jared_goff_qb",
+                "composite_rank": 4.78,
+                "value": 20
+              }
+            ]
+          },
+          "RB": {
+            "rostered_count": 56,
+            "highest_rostered_salary": 61.0,
+            "ceiling": 57.33,
+            "decay_rate": 0.195,
+            "free_agent_count": 150,
+            "top_values": [
+              {
+                "player_id": "derrick_henry_rb",
+                "composite_rank": 1.88,
+                "value": 55
+              },
+              {
+                "player_id": "saquon_barkley_rb",
+                "composite_rank": 2.0,
+                "value": 55
+              },
+              {
+                "player_id": "jeremiyah_love_rb",
+                "composite_rank": 2.56,
+                "value": 50
+              },
+              {
+                "player_id": "javonte_williams_rb",
+                "composite_rank": 3.78,
+                "value": 40
+              },
+              {
+                "player_id": "josh_jacobs_rb",
+                "composite_rank": 5.22,
+                "value": 30
+              }
+            ]
+          },
+          "WR": {
+            "rostered_count": 71,
+            "highest_rostered_salary": 40.0,
+            "ceiling": 35.67,
+            "decay_rate": 0.178,
+            "free_agent_count": 201,
+            "top_values": [
+              {
+                "player_id": "devonta_smith_wr",
+                "composite_rank": 1.22,
+                "value": 35
+              },
+              {
+                "player_id": "christian_watson_wr",
+                "composite_rank": 3.66,
+                "value": 25
+              },
+              {
+                "player_id": "mike_evans_wr",
+                "composite_rank": 4.2,
+                "value": 20
+              },
+              {
+                "player_id": "davante_adams_wr",
+                "composite_rank": 5.54,
+                "value": 15
+              },
+              {
+                "player_id": "alec_pierce_wr",
+                "composite_rank": 5.66,
+                "value": 15
+              }
+            ]
+          },
+          "TE": {
+            "rostered_count": 20,
+            "highest_rostered_salary": 27.0,
+            "ceiling": 16.33,
+            "decay_rate": 0.209,
+            "free_agent_count": 135,
+            "top_values": [
+              {
+                "player_id": "kyle_pitts_te",
+                "composite_rank": 1.0,
+                "value": 15
+              },
+              {
+                "player_id": "travis_kelce_te",
+                "composite_rank": 3.98,
+                "value": 9
+              },
+              {
+                "player_id": "mark_andrews_te",
+                "composite_rank": 4.1,
+                "value": 9
+              },
+              {
+                "player_id": "brenton_strange_te",
+                "composite_rank": 4.44,
+                "value": 8
+              },
+              {
+                "player_id": "jake_ferguson_te",
+                "composite_rank": 5.0,
+                "value": 7
+              }
+            ]
+          }
         }
       }
     }

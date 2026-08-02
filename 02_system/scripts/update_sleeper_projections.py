@@ -12,10 +12,9 @@ from typing import Any
 
 import pandas as pd
 
+import league_paths
 from sleeper_projections_poc import (
     FART_POSITIONS,
-    FART_CONFIG_PATH,
-    LEAGUE_CONFIG_PATH,
     OUTPUT_DIR as POC_OUTPUT_DIR,
     fetch_or_read_cache,
     match_registry,
@@ -26,19 +25,16 @@ from sleeper_projections_poc import (
 )
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-ADMIN_DIR = PROJECT_ROOT / "00_admin"
-DATABASE_DIR = PROJECT_ROOT / "02_system" / "database"
-LOG_DIR = PROJECT_ROOT / "logs"
+PROJECT_ROOT = league_paths.PROJECT_ROOT
+FART_CONFIG_PATH = league_paths.FART_CONFIG_PATH
 
-PLAYER_MASTER_PATH = DATABASE_DIR / "player_master.csv"
-REGISTRY_PATH = DATABASE_DIR / "player_registry.csv"
-PROJECTIONS_PATH = DATABASE_DIR / "sleeper_current_projections.csv"
-SCORED_PATH = DATABASE_DIR / "rk_current_scored_projections.csv"
-STATUS_PATH = DATABASE_DIR / "source_status.json"
-EXCEPTIONS_PATH = LOG_DIR / "sleeper_projection_match_exceptions.csv"
-REPORT_PATH = LOG_DIR / "sleeper_projection_validation.txt"
-ALIAS_OVERRIDES_PATH = ADMIN_DIR / "player_alias_overrides.csv"
+PLAYER_MASTER_PATH = league_paths.PLAYER_MASTER_PATH
+REGISTRY_PATH = league_paths.PLAYER_REGISTRY_PATH
+PROJECTIONS_PATH = league_paths.SLEEPER_PROJECTIONS_PATH
+STATUS_PATH = league_paths.SOURCE_STATUS_PATH
+EXCEPTIONS_PATH = league_paths.LOG_DIR / "sleeper_projection_match_exceptions.csv"
+REPORT_PATH = league_paths.LOG_DIR / "sleeper_projection_validation.txt"
+ALIAS_OVERRIDES_PATH = league_paths.ALIAS_OVERRIDES_PATH
 
 MINIMUM_POSITION_COUNTS = {
     "QB": 50,
@@ -62,6 +58,15 @@ def parse_args() -> argparse.Namespace:
         "--cache-only",
         action="store_true",
         help="Promote the existing cached response without a live request.",
+    )
+    parser.add_argument(
+        "--league",
+        required=True,
+        help=(
+            "league_id to score projections under, e.g. rk_dynasty. Raw "
+            "Sleeper projections are global; only Our Score depends on "
+            "this league's scoring rules."
+        ),
     )
     return parser.parse_args()
 
@@ -271,9 +276,11 @@ def validate_outputs(
 def main() -> int:
     args = parse_args()
     attempted_at = datetime.now().isoformat(timespec="seconds")
+    league_id = args.league
+    scored_path = league_paths.league_db_path(league_id, "scored_projections.csv")
 
     try:
-        league = read_json(LEAGUE_CONFIG_PATH)
+        league = league_paths.load_league_config(league_id)
         fart = read_json(FART_CONFIG_PATH)
         cache_path = POC_OUTPUT_DIR / f"sleeper_{args.season}_projections.json"
         if args.cache_only and not cache_path.exists():
@@ -314,7 +321,7 @@ def main() -> int:
         }
 
         atomic_write_csv(projections, PROJECTIONS_PATH)
-        atomic_write_csv(scored, SCORED_PATH)
+        atomic_write_csv(scored, scored_path)
         atomic_write_csv(master, PLAYER_MASTER_PATH)
         atomic_write_csv(exceptions, EXCEPTIONS_PATH)
 
@@ -337,7 +344,7 @@ def main() -> int:
                 ).sum()
             ),
             "canonical_projection_path": PROJECTIONS_PATH.relative_to(PROJECT_ROOT).as_posix(),
-            "canonical_score_path": SCORED_PATH.relative_to(PROJECT_ROOT).as_posix(),
+            "canonical_score_path": scored_path.relative_to(PROJECT_ROOT).as_posix(),
         }
         atomic_write_json(status, STATUS_PATH)
 
@@ -372,7 +379,7 @@ def main() -> int:
         print(f"New player identities: {new_identity_count:,}")
         print(f"Unmatched rows: {len(exceptions):,}")
         print(f"Canonical projections: {PROJECTIONS_PATH}")
-        print(f"Canonical scores: {SCORED_PATH}")
+        print(f"Canonical scores: {scored_path}")
         print(f"Source status: {STATUS_PATH}")
         return 0
     except Exception as exc:

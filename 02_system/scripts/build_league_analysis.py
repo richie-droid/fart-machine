@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import sys
@@ -12,19 +13,10 @@ from typing import Any
 
 import pandas as pd
 
+import league_paths
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-ADMIN_DIR = PROJECT_ROOT / "00_admin"
-DATABASE_DIR = PROJECT_ROOT / "02_system" / "database"
-LOG_DIR = PROJECT_ROOT / "logs"
-
-LEAGUE_CONFIG_PATH = ADMIN_DIR / "leagues" / "rk_dynasty.json"
-ALL_RANKINGS_PATH = DATABASE_DIR / "rk_all_player_rankings.csv"
-ROSTER_PATH = DATABASE_DIR / "rk_dynasty_roster.csv"
-STATUS_PATH = DATABASE_DIR / "source_status.json"
-
-LEAGUE_ANALYSIS_PATH = DATABASE_DIR / "league_analysis.csv"
-REPORT_PATH = LOG_DIR / "league_analysis_build.txt"
+PROJECT_ROOT = league_paths.PROJECT_ROOT
+STATUS_PATH = league_paths.SOURCE_STATUS_PATH
 
 OFFENSE_POSITIONS = ("QB", "RB", "WR", "TE")
 
@@ -102,9 +94,10 @@ def load_status() -> dict[str, Any]:
     return value
 
 
-def update_failure_status(attempted_at: str, error: str) -> None:
+def update_failure_status(attempted_at: str, error: str, league_id: str) -> None:
     status = load_status()
-    prior = status["derived_outputs"].get("league_analysis", {})
+    league_outputs = status["derived_outputs"].setdefault(league_id, {})
+    prior = league_outputs.get("league_analysis", {})
     prior.update(
         {
             "last_attempt_at": attempted_at,
@@ -113,7 +106,7 @@ def update_failure_status(attempted_at: str, error: str) -> None:
             "last_success_at": prior.get("last_success_at", ""),
         }
     )
-    status["derived_outputs"]["league_analysis"] = prior
+    league_outputs["league_analysis"] = prior
     atomic_write_json(status, STATUS_PATH)
 
 
@@ -169,20 +162,39 @@ def optimal_lineup(
     return starters, total_score
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Build one league's power rank, starters, and cap summary."
+    )
+    parser.add_argument("--league", required=True, help="league_id, e.g. rk_dynasty")
+    return parser.parse_args()
+
+
 def main() -> int:
     started_at = datetime.now().isoformat(timespec="seconds")
+    args = parse_args()
+    league_id = args.league
+    league_config_path = league_paths.league_config_path(league_id)
+    ALL_RANKINGS_PATH = league_paths.league_db_path(
+        league_id, "all_player_rankings.csv"
+    )
+    ROSTER_PATH = league_paths.league_db_path(league_id, "roster.csv")
+    LEAGUE_ANALYSIS_PATH = league_paths.league_db_path(
+        league_id, "league_analysis.csv"
+    )
+    REPORT_PATH = league_paths.league_log_path(league_id, "league_analysis_build.txt")
 
-    required_paths = [LEAGUE_CONFIG_PATH, ALL_RANKINGS_PATH, ROSTER_PATH]
+    required_paths = [league_config_path, ALL_RANKINGS_PATH, ROSTER_PATH]
     missing_paths = [path for path in required_paths if not path.exists()]
     if missing_paths:
         error = "League analysis build is missing required files: " + ", ".join(
             str(path) for path in missing_paths
         )
         print(error)
-        update_failure_status(started_at, error)
+        update_failure_status(started_at, error, league_id)
         return 1
 
-    league_config = json.loads(LEAGUE_CONFIG_PATH.read_text(encoding="utf-8"))
+    league_config = league_paths.load_league_config(league_id)
     rankings = pd.read_csv(ALL_RANKINGS_PATH, dtype=str).fillna("")
     roster = pd.read_csv(ROSTER_PATH, dtype=str).fillna("")
 
@@ -320,7 +332,7 @@ def main() -> int:
         print("League analysis validation requires attention:")
         for failure in failures:
             print(f"  - {failure}")
-        update_failure_status(started_at, "; ".join(failures))
+        update_failure_status(started_at, "; ".join(failures), league_id)
         return 1
 
     if warnings:
@@ -331,7 +343,7 @@ def main() -> int:
     atomic_write_csv(table, LEAGUE_ANALYSIS_PATH)
 
     status = load_status()
-    status["derived_outputs"]["league_analysis"] = {
+    status["derived_outputs"].setdefault(league_id, {})["league_analysis"] = {
         "last_attempt_at": started_at,
         "last_attempt_status": "success",
         "last_success_at": started_at,

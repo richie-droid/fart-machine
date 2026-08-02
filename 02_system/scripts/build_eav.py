@@ -61,6 +61,7 @@ functions as a scarce dynasty asset in the way QB/RB/WR/TE do.
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import sys
@@ -72,18 +73,10 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+import league_paths
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-ADMIN_DIR = PROJECT_ROOT / "00_admin"
-DATABASE_DIR = PROJECT_ROOT / "02_system" / "database"
-LOG_DIR = PROJECT_ROOT / "logs"
-
-LEAGUE_CONFIG_PATH = ADMIN_DIR / "leagues" / "rk_dynasty.json"
-ALL_RANKINGS_PATH = DATABASE_DIR / "rk_all_player_rankings.csv"
-FART_RANKINGS_PATH = DATABASE_DIR / "rk_fart_rankings.csv"
-ROSTER_PATH = DATABASE_DIR / "rk_dynasty_roster.csv"
-STATUS_PATH = DATABASE_DIR / "source_status.json"
-REPORT_PATH = LOG_DIR / "eav_build.txt"
+PROJECT_ROOT = league_paths.PROJECT_ROOT
+STATUS_PATH = league_paths.SOURCE_STATUS_PATH
 
 EAV_POSITIONS = ("QB", "RB", "WR", "TE")
 
@@ -184,9 +177,10 @@ def load_status() -> dict[str, Any]:
     return value
 
 
-def update_failure_status(attempted_at: str, error: str) -> None:
+def update_failure_status(attempted_at: str, error: str, league_id: str) -> None:
     status = load_status()
-    prior = status["derived_outputs"].get("eav", {})
+    league_outputs = status["derived_outputs"].setdefault(league_id, {})
+    prior = league_outputs.get("eav", {})
     prior.update(
         {
             "last_attempt_at": attempted_at,
@@ -195,7 +189,7 @@ def update_failure_status(attempted_at: str, error: str) -> None:
             "last_success_at": prior.get("last_success_at", ""),
         }
     )
-    status["derived_outputs"]["eav"] = prior
+    league_outputs["eav"] = prior
     atomic_write_json(status, STATUS_PATH)
 
 
@@ -210,11 +204,28 @@ def round_to_auction_increment(value: float) -> float:
     return round(value / 5) * 5
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Build one league's estimated auction values."
+    )
+    parser.add_argument("--league", required=True, help="league_id, e.g. rk_dynasty")
+    return parser.parse_args()
+
+
 def main() -> int:
     started_at = datetime.now().isoformat(timespec="seconds")
+    args = parse_args()
+    league_id = args.league
+    league_config_path = league_paths.league_config_path(league_id)
+    ALL_RANKINGS_PATH = league_paths.league_db_path(
+        league_id, "all_player_rankings.csv"
+    )
+    FART_RANKINGS_PATH = league_paths.league_db_path(league_id, "fart_rankings.csv")
+    ROSTER_PATH = league_paths.league_db_path(league_id, "roster.csv")
+    REPORT_PATH = league_paths.league_log_path(league_id, "eav_build.txt")
 
     required_paths = [
-        LEAGUE_CONFIG_PATH,
+        league_config_path,
         ALL_RANKINGS_PATH,
         FART_RANKINGS_PATH,
         ROSTER_PATH,
@@ -225,10 +236,10 @@ def main() -> int:
             str(path) for path in missing_paths
         )
         print(error)
-        update_failure_status(started_at, error)
+        update_failure_status(started_at, error, league_id)
         return 1
 
-    league_config = json.loads(LEAGUE_CONFIG_PATH.read_text(encoding="utf-8"))
+    league_config = league_paths.load_league_config(league_id)
     minimum_bid = float(league_config["auction"]["minimum_bid"])
     all_players = pd.read_csv(ALL_RANKINGS_PATH, dtype=str).fillna("")
     roster = pd.read_csv(ROSTER_PATH, dtype=str).fillna("")
@@ -346,7 +357,7 @@ def main() -> int:
     if not all_values:
         error = "No free agents found at QB/RB/WR/TE."
         print(error)
-        update_failure_status(started_at, error)
+        update_failure_status(started_at, error, league_id)
         return 1
 
     combined = pd.concat(all_values, ignore_index=True)
@@ -406,7 +417,7 @@ def main() -> int:
     atomic_write_csv(updated_fart_rankings, FART_RANKINGS_PATH)
 
     status = load_status()
-    status["derived_outputs"]["eav"] = {
+    status["derived_outputs"].setdefault(league_id, {})["eav"] = {
         "last_attempt_at": started_at,
         "last_attempt_status": "success",
         "last_success_at": started_at,

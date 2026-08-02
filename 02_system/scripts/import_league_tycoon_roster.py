@@ -12,21 +12,10 @@ from pathlib import Path
 
 import pandas as pd
 
+import league_paths
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-ADMIN_DIR = PROJECT_ROOT / "00_admin"
-DATABASE_DIR = PROJECT_ROOT / "02_system" / "database"
-LOG_DIR = PROJECT_ROOT / "logs"
-ROSTER_INPUT_DIR = PROJECT_ROOT / "01_input" / "rosters"
-
-LEAGUE_CONFIG_PATH = ADMIN_DIR / "leagues" / "rk_dynasty.json"
-SCHEMA_PATH = ADMIN_DIR / "schemas" / "league_tycoon_player_export.json"
-PLAYER_MASTER_PATH = DATABASE_DIR / "player_master.csv"
-
-ROSTER_OUTPUT_PATH = DATABASE_DIR / "rk_dynasty_roster.csv"
-AVAILABILITY_OUTPUT_PATH = DATABASE_DIR / "rk_dynasty_player_availability.csv"
-EXCEPTIONS_OUTPUT_PATH = LOG_DIR / "rk_dynasty_roster_match_exceptions.csv"
-REPORT_OUTPUT_PATH = LOG_DIR / "rk_dynasty_roster_validation.txt"
+SCHEMA_PATH = league_paths.LEAGUE_TYCOON_SCHEMA_PATH
+PLAYER_MASTER_PATH = league_paths.PLAYER_MASTER_PATH
 
 SUPPORTED_POSITIONS = ("QB", "RB", "WR", "TE", "K", "DST")
 
@@ -111,8 +100,8 @@ def canonical_position(value: object) -> str:
     return ""
 
 
-def latest_roster_file() -> Path | None:
-    files = list(ROSTER_INPUT_DIR.rglob("*.csv"))
+def latest_roster_file(league_roster_dir: Path) -> Path | None:
+    files = list(league_roster_dir.glob("*.csv"))
     if not files:
         return None
     return max(files, key=lambda path: path.stat().st_mtime)
@@ -120,14 +109,15 @@ def latest_roster_file() -> Path | None:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Import a League Tycoon player export and derive RK availability."
+        description="Import a League Tycoon player export and derive that league's availability."
     )
     parser.add_argument(
         "input_csv",
         nargs="?",
         type=Path,
-        help="League Tycoon CSV path. Defaults to the newest roster input CSV.",
+        help="League Tycoon CSV path. Defaults to the newest CSV for --league.",
     )
+    parser.add_argument("--league", required=True, help="league_id, e.g. rk_dynasty")
     return parser.parse_args()
 
 
@@ -182,10 +172,24 @@ def match_roster_to_master(
 
 def main() -> int:
     args = parse_args()
-    input_path = args.input_csv or latest_roster_file()
+    league_id = args.league
+    league_roster_dir = league_paths.league_roster_dir(league_id)
+    league_config_path = league_paths.league_config_path(league_id)
+    ROSTER_OUTPUT_PATH = league_paths.league_db_path(league_id, "roster.csv")
+    AVAILABILITY_OUTPUT_PATH = league_paths.league_db_path(
+        league_id, "player_availability.csv"
+    )
+    EXCEPTIONS_OUTPUT_PATH = league_paths.league_log_path(
+        league_id, "roster_match_exceptions.csv"
+    )
+    REPORT_OUTPUT_PATH = league_paths.league_log_path(
+        league_id, "roster_validation.txt"
+    )
+
+    input_path = args.input_csv or latest_roster_file(league_roster_dir)
 
     if input_path is None:
-        print(f"No roster CSV found under: {ROSTER_INPUT_DIR}")
+        print(f"No roster CSV found under: {league_roster_dir}")
         return 1
 
     input_path = input_path.resolve()
@@ -193,7 +197,7 @@ def main() -> int:
         print(f"Roster CSV not found: {input_path}")
         return 1
 
-    required_files = [LEAGUE_CONFIG_PATH, SCHEMA_PATH, PLAYER_MASTER_PATH]
+    required_files = [league_config_path, SCHEMA_PATH, PLAYER_MASTER_PATH]
     missing_files = [path for path in required_files if not path.exists()]
     if missing_files:
         print("Required project files are missing:")
@@ -201,7 +205,7 @@ def main() -> int:
             print(f"  - {path}")
         return 1
 
-    league_config = load_json(LEAGUE_CONFIG_PATH)
+    league_config = league_paths.load_league_config(league_id)
     schema = load_json(SCHEMA_PATH)
     export = pd.read_csv(input_path, dtype=str, encoding_errors="replace").fillna("")
     export.columns = [clean_text(column) for column in export.columns]

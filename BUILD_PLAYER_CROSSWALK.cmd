@@ -3,6 +3,8 @@ setlocal
 cd /d "%~dp0"
 
 set "PYTHON=%LOCALAPPDATA%\venvs\fantasy-helper\Scripts\python.exe"
+set "LEAGUE_ID=%~1"
+if "%LEAGUE_ID%"=="" set "LEAGUE_ID=rk_dynasty"
 
 if not exist "%PYTHON%" (
     echo Python environment not found.
@@ -22,8 +24,8 @@ if errorlevel 1 (
 )
 
 echo.
-echo Refreshing roster availability against the current player master...
-"%PYTHON%" 02_system\scripts\import_league_tycoon_roster.py
+echo Refreshing roster availability for %LEAGUE_ID% against the current player master...
+"%PYTHON%" 02_system\scripts\import_league_tycoon_roster.py --league %LEAGUE_ID%
 
 if errorlevel 1 (
     echo.
@@ -33,8 +35,8 @@ if errorlevel 1 (
 )
 
 echo.
-echo Building the player source crosswalk...
-"%PYTHON%" 02_system\scripts\build_player_source_crosswalk.py
+echo Building the player source crosswalk for %LEAGUE_ID%...
+"%PYTHON%" 02_system\scripts\build_player_source_crosswalk.py --league %LEAGUE_ID%
 
 if errorlevel 1 (
     echo.
@@ -44,8 +46,8 @@ if errorlevel 1 (
 )
 
 echo.
-echo Building RK FART rankings...
-"%PYTHON%" 02_system\scripts\build_fart_rankings.py
+echo Building FART rankings for %LEAGUE_ID%...
+"%PYTHON%" 02_system\scripts\build_fart_rankings.py --league %LEAGUE_ID%
 
 if errorlevel 1 (
     echo.
@@ -54,8 +56,8 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo Validating RK FART rankings...
-"%PYTHON%" 02_system\scripts\validate_fart_rankings.py
+echo Validating FART rankings for %LEAGUE_ID%...
+"%PYTHON%" 02_system\scripts\validate_fart_rankings.py --league %LEAGUE_ID%
 
 if errorlevel 1 (
     echo.
@@ -65,7 +67,7 @@ if errorlevel 1 (
 )
 
 echo Building league analysis...
-"%PYTHON%" 02_system\scripts\build_league_analysis.py
+"%PYTHON%" 02_system\scripts\build_league_analysis.py --league %LEAGUE_ID%
 
 if errorlevel 1 (
     echo.
@@ -75,7 +77,7 @@ if errorlevel 1 (
 )
 
 echo Building estimated auction values...
-"%PYTHON%" 02_system\scripts\build_eav.py
+"%PYTHON%" 02_system\scripts\build_eav.py --league %LEAGUE_ID%
 
 if errorlevel 1 (
     echo.

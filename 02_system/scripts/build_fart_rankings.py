@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import sys
@@ -10,27 +11,17 @@ from typing import Any
 
 import pandas as pd
 
+import league_paths
 from ranking_snapshots import (
     commit_snapshot_plan,
     prepare_snapshot_plan,
 )
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-ADMIN_DIR = PROJECT_ROOT / "00_admin"
-DATABASE_DIR = PROJECT_ROOT / "02_system" / "database"
-LOG_DIR = PROJECT_ROOT / "logs"
-
-FART_CONFIG_PATH = ADMIN_DIR / "fart_config.json"
-LEAGUE_CONFIG_PATH = ADMIN_DIR / "leagues" / "rk_dynasty.json"
-MASTER_PATH = DATABASE_DIR / "player_master.csv"
-SCORED_PATH = DATABASE_DIR / "rk_current_scored_projections.csv"
-CROSSWALK_PATH = DATABASE_DIR / "player_source_crosswalk.csv"
-STATUS_PATH = DATABASE_DIR / "source_status.json"
-
-ALL_RANKINGS_PATH = DATABASE_DIR / "rk_all_player_rankings.csv"
-FART_RANKINGS_PATH = DATABASE_DIR / "rk_fart_rankings.csv"
-REPORT_PATH = LOG_DIR / "rk_fart_ranking_build.txt"
+PROJECT_ROOT = league_paths.PROJECT_ROOT
+FART_CONFIG_PATH = league_paths.FART_CONFIG_PATH
+MASTER_PATH = league_paths.PLAYER_MASTER_PATH
+STATUS_PATH = league_paths.SOURCE_STATUS_PATH
 
 
 def clean_text(value: object) -> str:
@@ -92,9 +83,10 @@ def load_status() -> dict[str, Any]:
     return value
 
 
-def update_failure_status(attempted_at: str, error: str) -> None:
+def update_failure_status(attempted_at: str, error: str, league_id: str) -> None:
     status = load_status()
-    prior = status["derived_outputs"].get("fart_rankings", {})
+    league_outputs = status["derived_outputs"].setdefault(league_id, {})
+    prior = league_outputs.get("fart_rankings", {})
     prior.update(
         {
             "last_attempt_at": attempted_at,
@@ -103,7 +95,7 @@ def update_failure_status(attempted_at: str, error: str) -> None:
             "last_success_at": prior.get("last_success_at", ""),
         }
     )
-    status["derived_outputs"]["fart_rankings"] = prior
+    league_outputs["fart_rankings"] = prior
     atomic_write_json(status, STATUS_PATH)
 
 
@@ -396,12 +388,33 @@ def validate_outputs(
     return errors
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Build one league's all-player and FART free-agent rankings."
+    )
+    parser.add_argument("--league", required=True, help="league_id, e.g. rk_dynasty")
+    return parser.parse_args()
+
+
 def main() -> int:
     attempted_at = datetime.now().isoformat(timespec="seconds")
+    args = parse_args()
+    league_id = args.league
+    league_config_path = league_paths.league_config_path(league_id)
+    SCORED_PATH = league_paths.league_db_path(league_id, "scored_projections.csv")
+    CROSSWALK_PATH = league_paths.league_db_path(
+        league_id, "player_source_crosswalk.csv"
+    )
+    ALL_RANKINGS_PATH = league_paths.league_db_path(
+        league_id, "all_player_rankings.csv"
+    )
+    FART_RANKINGS_PATH = league_paths.league_db_path(league_id, "fart_rankings.csv")
+    REPORT_PATH = league_paths.league_log_path(league_id, "fart_ranking_build.txt")
+
     try:
         required = [
             FART_CONFIG_PATH,
-            LEAGUE_CONFIG_PATH,
+            league_config_path,
             MASTER_PATH,
             SCORED_PATH,
             CROSSWALK_PATH,
@@ -415,9 +428,7 @@ def main() -> int:
             )
 
         fart_config = json.loads(FART_CONFIG_PATH.read_text(encoding="utf-8"))
-        league_config = json.loads(
-            LEAGUE_CONFIG_PATH.read_text(encoding="utf-8")
-        )
+        league_config = league_paths.load_league_config(league_id)
         master = pd.read_csv(MASTER_PATH, dtype=str).fillna("")
         scored = pd.read_csv(SCORED_PATH, dtype=str).fillna("")
         crosswalk = pd.read_csv(CROSSWALK_PATH, dtype=str).fillna("")
@@ -456,7 +467,7 @@ def main() -> int:
 
         snapshot_entry = snapshot_plan["current_entry"]
         snapshot_index = snapshot_plan["index"]
-        status["derived_outputs"]["fart_rankings"] = {
+        status["derived_outputs"].setdefault(league_id, {})["fart_rankings"] = {
             "last_attempt_at": attempted_at,
             "last_attempt_status": "success",
             "last_success_at": attempted_at,
@@ -501,8 +512,9 @@ def main() -> int:
             fart_rankings.groupby("position").size().sort_index().to_dict()
         )
         report_lines = [
-            "RK FART RANKING BUILD",
+            "FART RANKING BUILD",
             "",
+            f"League: {league_id}",
             f"Built at: {attempted_at}",
             f"All player rows: {len(rankings)}",
             f"Free-agent FART rows: {len(fart_rankings)}",
@@ -534,7 +546,7 @@ def main() -> int:
         REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
         REPORT_PATH.write_text("\n".join(report_lines), encoding="utf-8")
 
-        print("RK FART ranking build passed.")
+        print(f"FART ranking build passed for {league_id}.")
         print(f"All player rows: {len(rankings):,}")
         print(f"Free-agent FART rows: {len(fart_rankings):,}")
         print(f"Rows with Our Score: {rankings['our_score'].notna().sum():,}")
@@ -555,10 +567,10 @@ def main() -> int:
     except Exception as exc:
         message = f"{type(exc).__name__}: {exc}"
         try:
-            update_failure_status(attempted_at, message)
+            update_failure_status(attempted_at, message, league_id)
         except Exception as status_exc:
             print(f"Could not update ranking failure status: {status_exc}")
-        print("RK FART ranking build failed safely.")
+        print(f"FART ranking build failed safely for {league_id}.")
         print(message)
         print("Last successful ranking outputs were preserved.")
         return 1

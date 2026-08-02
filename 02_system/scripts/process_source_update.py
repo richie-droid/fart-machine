@@ -10,32 +10,39 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+import league_paths
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = league_paths.PROJECT_ROOT
 SCRIPT_DIR = PROJECT_ROOT / "02_system" / "scripts"
-STATUS_PATH = PROJECT_ROOT / "02_system" / "database" / "source_status.json"
-CURRENT_ROSTER_PATH = (
-    PROJECT_ROOT / "01_input" / "rosters" / "rk_dynasty" / "current_roster.csv"
-)
+STATUS_PATH = league_paths.SOURCE_STATUS_PATH
 
 SOURCE_PIPELINES = {
+    # Sleeper's raw projections are global, but Our Score depends on the
+    # selected league's scoring rules, so its updater needs --league too.
+    # DynastyProcess/Boone updaters write pure global market data and don't.
+    # All three validators need --league regardless: each cross-checks
+    # coverage against that league's copy of player_source_crosswalk.csv
+    # (crosswalk is duplicated per league -- see league_paths.py).
     "sleeper_projections": {
         "label": "Sleeper",
         "updater": "update_sleeper_projections.py",
         "validator": "validate_sleeper_import.py",
         "row_key": "projection_rows",
+        "updater_league_scoped": True,
     },
     "dynastyprocess": {
         "label": "DynastyProcess",
         "updater": "update_dynastyprocess_rankings.py",
         "validator": "validate_dynastyprocess_import.py",
         "row_key": "ranking_rows",
+        "updater_league_scoped": False,
     },
     "boone": {
         "label": "Justin Boone",
         "updater": "update_boone_rankings.py",
         "validator": "validate_boone_import.py",
         "row_key": "ranking_rows",
+        "updater_league_scoped": False,
     },
 }
 
@@ -69,12 +76,15 @@ def run_python_script(script_name: str, *arguments: str) -> dict[str, Any]:
 def status_snapshot(
     source_key: str,
     source_config: dict[str, Any],
+    league_id: str,
 ) -> dict[str, Any]:
     if not STATUS_PATH.exists():
         return {}
     status = json.loads(STATUS_PATH.read_text(encoding="utf-8"))
     source_status = status.get("sources", {}).get(source_key, {})
-    fart_status = status.get("derived_outputs", {}).get("fart_rankings", {})
+    fart_status = (
+        status.get("derived_outputs", {}).get(league_id, {}).get("fart_rankings", {})
+    )
     return {
         "data_as_of": source_status.get("data_as_of", ""),
         "response_source": source_status.get("response_source", ""),
@@ -89,6 +99,7 @@ def status_snapshot(
 def process_source_update(
     source_key: str,
     cache_only: bool,
+    league_id: str,
 ) -> tuple[int, dict[str, Any]]:
     started_at = datetime.now().isoformat(timespec="seconds")
     source_config = SOURCE_PIPELINES.get(source_key)
@@ -98,7 +109,8 @@ def process_source_update(
             "message": f"Unknown FART source: {source_key}",
             "processed_at": started_at,
         }
-    if not CURRENT_ROSTER_PATH.exists():
+    current_roster_path = league_paths.league_roster_dir(league_id) / "current_roster.csv"
+    if not current_roster_path.exists():
         return 1, {
             "status": "error",
             "source": source_key,
@@ -107,16 +119,25 @@ def process_source_update(
             "processed_at": started_at,
         }
 
-    updater_arguments = ("--cache-only",) if cache_only else ()
+    league_args = ("--league", league_id)
+    updater_league_args = (
+        league_args if source_config["updater_league_scoped"] else ()
+    )
+    updater_arguments = (
+        (("--cache-only",) if cache_only else ()) + updater_league_args
+    )
     pipeline = [
         (source_config["updater"], updater_arguments),
-        (source_config["validator"], ()),
-        ("import_league_tycoon_roster.py", (str(CURRENT_ROSTER_PATH),)),
-        ("build_player_source_crosswalk.py", ()),
-        ("build_fart_rankings.py", ()),
-        ("validate_fart_rankings.py", ()),
-        ("build_league_analysis.py", ()),
-        ("build_eav.py", ()),
+        (source_config["validator"], league_args),
+        (
+            "import_league_tycoon_roster.py",
+            (str(current_roster_path), "--league", league_id),
+        ),
+        ("build_player_source_crosswalk.py", ("--league", league_id)),
+        ("build_fart_rankings.py", ("--league", league_id)),
+        ("validate_fart_rankings.py", ("--league", league_id)),
+        ("build_league_analysis.py", ("--league", league_id)),
+        ("build_eav.py", ("--league", league_id)),
     ]
 
     steps = []
@@ -138,7 +159,7 @@ def process_source_update(
                 "details": step["stdout"] or step["stderr"],
             }
 
-    snapshot = status_snapshot(source_key, source_config)
+    snapshot = status_snapshot(source_key, source_config, league_id)
     mode = "cached validation" if cache_only else "live refresh"
     return 0, {
         "status": "success",
@@ -153,10 +174,13 @@ def process_source_update(
     }
 
 
-def process_all_sources(cache_only: bool) -> tuple[int, dict[str, Any]]:
+def process_all_sources(
+    cache_only: bool, league_id: str
+) -> tuple[int, dict[str, Any]]:
     """Refresh every active source independently, then rebuild FART once."""
     started_at = datetime.now().isoformat(timespec="seconds")
-    if not CURRENT_ROSTER_PATH.exists():
+    current_roster_path = league_paths.league_roster_dir(league_id) / "current_roster.csv"
+    if not current_roster_path.exists():
         return 1, {
             "status": "error",
             "message": "A current league roster is required before refreshing sources.",
@@ -167,7 +191,13 @@ def process_all_sources(cache_only: bool) -> tuple[int, dict[str, Any]]:
     successful_sources = 0
 
     for source_key, source_config in SOURCE_PIPELINES.items():
-        updater_arguments = ("--cache-only",) if cache_only else ()
+        league_args = ("--league", league_id)
+        updater_league_args = (
+            league_args if source_config["updater_league_scoped"] else ()
+        )
+        updater_arguments = (
+            (("--cache-only",) if cache_only else ()) + updater_league_args
+        )
         updater_step = run_python_script(
             source_config["updater"],
             *updater_arguments,
@@ -184,7 +214,7 @@ def process_all_sources(cache_only: bool) -> tuple[int, dict[str, Any]]:
             )
             continue
 
-        validator_step = run_python_script(source_config["validator"])
+        validator_step = run_python_script(source_config["validator"], *league_args)
         if validator_step["return_code"] != 0:
             source_results.append(
                 {
@@ -212,6 +242,7 @@ def process_all_sources(cache_only: bool) -> tuple[int, dict[str, Any]]:
                 status_snapshot(
                     result["source"],
                     SOURCE_PIPELINES[result["source"]],
+                    league_id,
                 )
             )
         return 1, {
@@ -226,12 +257,15 @@ def process_all_sources(cache_only: bool) -> tuple[int, dict[str, Any]]:
         }
 
     downstream_pipeline = [
-        ("import_league_tycoon_roster.py", (str(CURRENT_ROSTER_PATH),)),
-        ("build_player_source_crosswalk.py", ()),
-        ("build_fart_rankings.py", ()),
-        ("validate_fart_rankings.py", ()),
-        ("build_league_analysis.py", ()),
-        ("build_eav.py", ()),
+        (
+            "import_league_tycoon_roster.py",
+            (str(current_roster_path), "--league", league_id),
+        ),
+        ("build_player_source_crosswalk.py", ("--league", league_id)),
+        ("build_fart_rankings.py", ("--league", league_id)),
+        ("validate_fart_rankings.py", ("--league", league_id)),
+        ("build_league_analysis.py", ("--league", league_id)),
+        ("build_eav.py", ("--league", league_id)),
     ]
     for script_name, arguments in downstream_pipeline:
         step = run_python_script(script_name, *arguments)
@@ -241,6 +275,7 @@ def process_all_sources(cache_only: bool) -> tuple[int, dict[str, Any]]:
                     status_snapshot(
                         result["source"],
                         SOURCE_PIPELINES[result["source"]],
+                        league_id,
                     )
                 )
             return 1, {
@@ -261,11 +296,14 @@ def process_all_sources(cache_only: bool) -> tuple[int, dict[str, Any]]:
             status_snapshot(
                 result["source"],
                 SOURCE_PIPELINES[result["source"]],
+                league_id,
             )
         )
 
     status = json.loads(STATUS_PATH.read_text(encoding="utf-8"))
-    fart_status = status.get("derived_outputs", {}).get("fart_rankings", {})
+    fart_status = status.get("derived_outputs", {}).get(league_id, {}).get(
+        "fart_rankings", {}
+    )
     failed_sources = len(SOURCE_PIPELINES) - successful_sources
     overall_status = "success" if failed_sources == 0 else "partial"
     mode = "cached validation" if cache_only else "live refresh"
@@ -302,6 +340,7 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Use the existing source cache without making a live request.",
     )
+    parser.add_argument("--league", required=True, help="league_id, e.g. rk_dynasty")
     parser.add_argument("--result-json", type=Path)
     return parser.parse_args()
 
@@ -309,9 +348,11 @@ def parse_args() -> argparse.Namespace:
 def main() -> int:
     args = parse_args()
     if args.source == "all":
-        return_code, result = process_all_sources(args.cache_only)
+        return_code, result = process_all_sources(args.cache_only, args.league)
     else:
-        return_code, result = process_source_update(args.source, args.cache_only)
+        return_code, result = process_source_update(
+            args.source, args.cache_only, args.league
+        )
     write_result(result, args.result_json)
     return return_code
 

@@ -1,23 +1,17 @@
 from __future__ import annotations
 
+import argparse
 import json
 import sys
-from pathlib import Path
 
 import pandas as pd
 
+import league_paths
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DATABASE_DIR = PROJECT_ROOT / "02_system" / "database"
-LOG_DIR = PROJECT_ROOT / "logs"
-
-PROJECTIONS_PATH = DATABASE_DIR / "sleeper_current_projections.csv"
-SCORED_PATH = DATABASE_DIR / "rk_current_scored_projections.csv"
-MASTER_PATH = DATABASE_DIR / "player_master.csv"
-REGISTRY_PATH = DATABASE_DIR / "player_registry.csv"
-CROSSWALK_PATH = DATABASE_DIR / "player_source_crosswalk.csv"
-STATUS_PATH = DATABASE_DIR / "source_status.json"
-REPORT_PATH = LOG_DIR / "sleeper_canonical_validation.txt"
+PROJECTIONS_PATH = league_paths.SLEEPER_PROJECTIONS_PATH
+MASTER_PATH = league_paths.PLAYER_MASTER_PATH
+REGISTRY_PATH = league_paths.PLAYER_REGISTRY_PATH
+STATUS_PATH = league_paths.SOURCE_STATUS_PATH
 
 MINIMUM_COUNTS = {
     "QB": 50,
@@ -29,7 +23,25 @@ MINIMUM_COUNTS = {
 }
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Validate global Sleeper data and one league's scored projections."
+    )
+    parser.add_argument("--league", required=True, help="league_id, e.g. rk_dynasty")
+    return parser.parse_args()
+
+
 def main() -> int:
+    args = parse_args()
+    league_id = args.league
+    SCORED_PATH = league_paths.league_db_path(league_id, "scored_projections.csv")
+    CROSSWALK_PATH = league_paths.league_db_path(
+        league_id, "player_source_crosswalk.csv"
+    )
+    REPORT_PATH = league_paths.league_log_path(
+        league_id, "sleeper_canonical_validation.txt"
+    )
+
     required = [
         PROJECTIONS_PATH,
         SCORED_PATH,

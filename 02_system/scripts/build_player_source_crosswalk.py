@@ -1,34 +1,23 @@
 from __future__ import annotations
 
+import argparse
 import re
 import sys
 from difflib import SequenceMatcher
 from datetime import datetime
-from pathlib import Path
 
 import pandas as pd
 
+import league_paths
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-ADMIN_DIR = PROJECT_ROOT / "00_admin"
-DATABASE_DIR = PROJECT_ROOT / "02_system" / "database"
-LOG_DIR = PROJECT_ROOT / "logs"
-
-PLAYER_MASTER_PATH = DATABASE_DIR / "player_master.csv"
-SLEEPER_PROJECTIONS_PATH = DATABASE_DIR / "sleeper_current_projections.csv"
-DYNASTYPROCESS_PATH = DATABASE_DIR / "dynastyprocess_current_rankings.csv"
-ESPN_PATH = DATABASE_DIR / "espn_player_directory.csv"
-BOONE_PATH = DATABASE_DIR / "boone_dynasty_rankings.csv"
-ROSTER_PATH = DATABASE_DIR / "rk_dynasty_roster.csv"
-AVAILABILITY_PATH = DATABASE_DIR / "rk_dynasty_player_availability.csv"
-ALIASES_PATH = ADMIN_DIR / "player_aliases.csv"
-ALIAS_OVERRIDES_PATH = ADMIN_DIR / "player_alias_overrides.csv"
-
-REGISTRY_PATH = DATABASE_DIR / "player_registry.csv"
-CROSSWALK_PATH = DATABASE_DIR / "player_source_crosswalk.csv"
-EXCEPTIONS_PATH = LOG_DIR / "player_source_crosswalk_exceptions.csv"
-TEAM_MISMATCHES_PATH = LOG_DIR / "player_source_team_mismatches.csv"
-REPORT_PATH = LOG_DIR / "player_source_crosswalk_validation.txt"
+PLAYER_MASTER_PATH = league_paths.PLAYER_MASTER_PATH
+SLEEPER_PROJECTIONS_PATH = league_paths.SLEEPER_PROJECTIONS_PATH
+DYNASTYPROCESS_PATH = league_paths.DYNASTYPROCESS_PATH
+ESPN_PATH = league_paths.ESPN_PATH
+BOONE_PATH = league_paths.BOONE_PATH
+ALIASES_PATH = league_paths.ALIASES_PATH
+ALIAS_OVERRIDES_PATH = league_paths.ALIAS_OVERRIDES_PATH
+REGISTRY_PATH = league_paths.PLAYER_REGISTRY_PATH
 
 SUPPORTED_POSITIONS = {"QB", "RB", "WR", "TE", "K", "DST"}
 TEAM_ALIASES = {
@@ -380,7 +369,34 @@ def team_mismatch_rows(
     return rows
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Build the global player registry and one league's source crosswalk."
+    )
+    parser.add_argument("--league", required=True, help="league_id, e.g. rk_dynasty")
+    return parser.parse_args()
+
+
 def main() -> int:
+    args = parse_args()
+    league_id = args.league
+    ROSTER_PATH = league_paths.league_db_path(league_id, "roster.csv")
+    AVAILABILITY_PATH = league_paths.league_db_path(
+        league_id, "player_availability.csv"
+    )
+    CROSSWALK_PATH = league_paths.league_db_path(
+        league_id, "player_source_crosswalk.csv"
+    )
+    EXCEPTIONS_PATH = league_paths.league_log_path(
+        league_id, "player_source_crosswalk_exceptions.csv"
+    )
+    TEAM_MISMATCHES_PATH = league_paths.league_log_path(
+        league_id, "player_source_team_mismatches.csv"
+    )
+    REPORT_PATH = league_paths.league_log_path(
+        league_id, "player_source_crosswalk_validation.txt"
+    )
+
     built_at = datetime.now().isoformat(timespec="seconds")
     required_paths = [
         PLAYER_MASTER_PATH,
@@ -771,8 +787,8 @@ def main() -> int:
         master_id_map,
     )
 
-    DATABASE_DIR.mkdir(parents=True, exist_ok=True)
-    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    CROSSWALK_PATH.parent.mkdir(parents=True, exist_ok=True)
+    EXCEPTIONS_PATH.parent.mkdir(parents=True, exist_ok=True)
     registry.to_csv(REGISTRY_PATH, index=False)
     crosswalk.to_csv(CROSSWALK_PATH, index=False)
     exceptions.to_csv(EXCEPTIONS_PATH, index=False)

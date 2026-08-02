@@ -15,11 +15,10 @@ from typing import Any
 
 import pandas as pd
 
+import league_paths
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = league_paths.PROJECT_ROOT
 SCRIPT_DIR = PROJECT_ROOT / "02_system" / "scripts"
-DATABASE_DIR = PROJECT_ROOT / "02_system" / "database"
-ROSTER_DIR = PROJECT_ROOT / "01_input" / "rosters"
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 PIPELINE_SCRIPTS = [
@@ -86,15 +85,17 @@ def previous_roster_path(league_roster_dir: Path, current_path: Path) -> Path | 
     return max(candidates, key=lambda path: path.stat().st_mtime)
 
 
-def summarize_current_roster(input_path: Path) -> dict[str, Any]:
+def summarize_current_roster(input_path: Path, league_id: str) -> dict[str, Any]:
     export = pd.read_csv(input_path, dtype=str, encoding_errors="replace").fillna("")
     roster = pd.read_csv(
-        DATABASE_DIR / "rk_dynasty_roster.csv", dtype=str
+        league_paths.league_db_path(league_id, "roster.csv"), dtype=str
     ).fillna("")
     availability = pd.read_csv(
-        DATABASE_DIR / "rk_dynasty_player_availability.csv", dtype=str
+        league_paths.league_db_path(league_id, "player_availability.csv"), dtype=str
     ).fillna("")
-    exceptions_path = PROJECT_ROOT / "logs" / "rk_dynasty_roster_match_exceptions.csv"
+    exceptions_path = league_paths.league_log_path(
+        league_id, "roster_match_exceptions.csv"
+    )
     exceptions = (
         pd.read_csv(exceptions_path, dtype=str).fillna("")
         if exceptions_path.exists()
@@ -118,17 +119,24 @@ def summarize_current_roster(input_path: Path) -> dict[str, Any]:
     }
 
 
-def restore_previous_roster(previous_path: Path | None) -> list[dict[str, Any]]:
+def restore_previous_roster(
+    previous_path: Path | None, league_id: str
+) -> list[dict[str, Any]]:
     if previous_path is None or not previous_path.exists():
         return []
 
     steps = [
-        run_python_script("import_league_tycoon_roster.py", str(previous_path))
+        run_python_script(
+            "import_league_tycoon_roster.py",
+            str(previous_path),
+            "--league",
+            league_id,
+        )
     ]
     if steps[-1]["return_code"] != 0:
         return steps
     for script_name in PIPELINE_SCRIPTS:
-        step = run_python_script(script_name)
+        step = run_python_script(script_name, "--league", league_id)
         steps.append(step)
         if step["return_code"] != 0:
             break
@@ -137,10 +145,12 @@ def restore_previous_roster(previous_path: Path | None) -> list[dict[str, Any]]:
 
 def process_upload(input_path: Path, league_id: str) -> tuple[int, dict[str, Any]]:
     started_at = datetime.now().isoformat(timespec="seconds")
-    if league_id != "rk_dynasty":
+    try:
+        league_paths.load_league_config(league_id)
+    except FileNotFoundError:
         return 1, {
             "status": "error",
-            "message": f"Roster uploads are not configured for league: {league_id}",
+            "message": f"No league config found for: {league_id}",
             "processed_at": started_at,
         }
     if not input_path.exists() or not input_path.is_file():
@@ -162,7 +172,7 @@ def process_upload(input_path: Path, league_id: str) -> tuple[int, dict[str, Any
             "processed_at": started_at,
         }
 
-    league_roster_dir = ROSTER_DIR / league_id
+    league_roster_dir = league_paths.league_roster_dir(league_id)
     current_path = league_roster_dir / "current_roster.csv"
     previous_path = previous_roster_path(league_roster_dir, current_path)
 
@@ -171,7 +181,12 @@ def process_upload(input_path: Path, league_id: str) -> tuple[int, dict[str, Any
         shutil.copyfile(input_path, staged_path)
 
         steps = [
-            run_python_script("import_league_tycoon_roster.py", str(staged_path))
+            run_python_script(
+                "import_league_tycoon_roster.py",
+                str(staged_path),
+                "--league",
+                league_id,
+            )
         ]
         if steps[-1]["return_code"] != 0:
             return 1, {
@@ -183,10 +198,10 @@ def process_upload(input_path: Path, league_id: str) -> tuple[int, dict[str, Any
             }
 
         for script_name in PIPELINE_SCRIPTS:
-            step = run_python_script(script_name)
+            step = run_python_script(script_name, "--league", league_id)
             steps.append(step)
             if step["return_code"] != 0:
-                rollback_steps = restore_previous_roster(previous_path)
+                rollback_steps = restore_previous_roster(previous_path, league_id)
                 rollback_ok = bool(rollback_steps) and all(
                     rollback_step["return_code"] == 0
                     for rollback_step in rollback_steps
@@ -208,7 +223,7 @@ def process_upload(input_path: Path, league_id: str) -> tuple[int, dict[str, Any
                     "rollback_ok": rollback_ok,
                 }
 
-        summary = summarize_current_roster(staged_path)
+        summary = summarize_current_roster(staged_path, league_id)
         atomic_copy(staged_path, current_path)
 
     removed_files = []

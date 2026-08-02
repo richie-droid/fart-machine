@@ -3,6 +3,8 @@ setlocal
 cd /d "%~dp0"
 
 set "PYTHON=%LOCALAPPDATA%\venvs\fantasy-helper\Scripts\python.exe"
+set "LEAGUE_ID=%~1"
+if "%LEAGUE_ID%"=="" set "LEAGUE_ID=rk_dynasty"
 
 if not exist "%PYTHON%" (
     echo Python environment not found.
@@ -11,7 +13,7 @@ if not exist "%PYTHON%" (
     exit /b 1
 )
 
-echo Validating project configuration...
+echo Validating project configuration (all leagues)...
 "%PYTHON%" 02_system\scripts\validate_project_config.py
 
 if errorlevel 1 (
@@ -22,8 +24,8 @@ if errorlevel 1 (
 )
 
 echo.
-echo Validating current Sleeper projections and RK scores...
-"%PYTHON%" 02_system\scripts\validate_sleeper_import.py
+echo Validating current Sleeper projections and %LEAGUE_ID% scores...
+"%PYTHON%" 02_system\scripts\validate_sleeper_import.py --league %LEAGUE_ID%
 
 if errorlevel 1 (
     echo.
@@ -34,7 +36,7 @@ if errorlevel 1 (
 
 echo.
 echo Validating current DynastyProcess dynasty rankings...
-"%PYTHON%" 02_system\scripts\validate_dynastyprocess_import.py
+"%PYTHON%" 02_system\scripts\validate_dynastyprocess_import.py --league %LEAGUE_ID%
 
 if errorlevel 1 (
     echo.
@@ -45,7 +47,7 @@ if errorlevel 1 (
 
 echo.
 echo Validating current Boone dynasty rankings...
-"%PYTHON%" 02_system\scripts\validate_boone_import.py
+"%PYTHON%" 02_system\scripts\validate_boone_import.py --league %LEAGUE_ID%
 
 if errorlevel 1 (
     echo.
@@ -55,12 +57,12 @@ if errorlevel 1 (
 )
 
 echo.
-echo Validating current RK FART rankings...
-"%PYTHON%" 02_system\scripts\validate_fart_rankings.py
+echo Validating current FART rankings for %LEAGUE_ID%...
+"%PYTHON%" 02_system\scripts\validate_fart_rankings.py --league %LEAGUE_ID%
 
 if errorlevel 1 (
     echo.
-    echo RK FART ranking validation failed.
+    echo FART ranking validation failed.
     pause
     exit /b 1
 )

@@ -1,11 +1,12 @@
 from __future__ import annotations
 
+import argparse
 import json
 import sys
-from pathlib import Path
 
 import pandas as pd
 
+import league_paths
 from ranking_snapshots import (
     compact_snapshot,
     load_snapshot,
@@ -14,18 +15,9 @@ from ranking_snapshots import (
 )
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DATABASE_DIR = PROJECT_ROOT / "02_system" / "database"
-LOG_DIR = PROJECT_ROOT / "logs"
-
-MASTER_PATH = DATABASE_DIR / "player_master.csv"
-SCORED_PATH = DATABASE_DIR / "rk_current_scored_projections.csv"
-CROSSWALK_PATH = DATABASE_DIR / "player_source_crosswalk.csv"
-ALL_RANKINGS_PATH = DATABASE_DIR / "rk_all_player_rankings.csv"
-FART_RANKINGS_PATH = DATABASE_DIR / "rk_fart_rankings.csv"
-STATUS_PATH = DATABASE_DIR / "source_status.json"
-REPORT_PATH = LOG_DIR / "rk_fart_ranking_validation.txt"
-SNAPSHOT_ROOT = DATABASE_DIR / "ranking_snapshots"
+MASTER_PATH = league_paths.PLAYER_MASTER_PATH
+STATUS_PATH = league_paths.SOURCE_STATUS_PATH
+SNAPSHOT_ROOT = league_paths.SNAPSHOT_ROOT
 
 
 def numeric_values_equal(
@@ -52,7 +44,29 @@ def expected_movement(
     return rankings["player_id"].map(by_id)
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Validate one league's FART rankings."
+    )
+    parser.add_argument("--league", required=True, help="league_id, e.g. rk_dynasty")
+    return parser.parse_args()
+
+
 def main() -> int:
+    args = parse_args()
+    league_id = args.league
+    SCORED_PATH = league_paths.league_db_path(league_id, "scored_projections.csv")
+    CROSSWALK_PATH = league_paths.league_db_path(
+        league_id, "player_source_crosswalk.csv"
+    )
+    ALL_RANKINGS_PATH = league_paths.league_db_path(
+        league_id, "all_player_rankings.csv"
+    )
+    FART_RANKINGS_PATH = league_paths.league_db_path(league_id, "fart_rankings.csv")
+    REPORT_PATH = league_paths.league_log_path(
+        league_id, "fart_ranking_validation.txt"
+    )
+
     required = [
         MASTER_PATH,
         SCORED_PATH,
@@ -74,7 +88,9 @@ def main() -> int:
     rankings = pd.read_csv(ALL_RANKINGS_PATH, dtype=str).fillna("")
     fart = pd.read_csv(FART_RANKINGS_PATH, dtype=str).fillna("")
     status = json.loads(STATUS_PATH.read_text(encoding="utf-8"))
-    rank_status = status.get("derived_outputs", {}).get("fart_rankings", {})
+    rank_status = (
+        status.get("derived_outputs", {}).get(league_id, {}).get("fart_rankings", {})
+    )
 
     errors: list[str] = []
     if len(rankings) != len(master) or len(rankings) != len(crosswalk):
@@ -224,8 +240,9 @@ def main() -> int:
             errors.append("current compact snapshot coverage is incomplete")
 
     report_lines = [
-        "RK FART RANKING VALIDATION",
+        "FART RANKING VALIDATION",
         "",
+        f"League: {league_id}",
         f"All player rows: {len(rankings)}",
         f"FART free-agent rows: {len(fart)}",
         f"Rows with Our Score: {rankings['our_score'].ne('').sum()}",

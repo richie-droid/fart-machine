@@ -43,7 +43,8 @@ preserving the stale value.
 | Hosted deployment (Railway, GitHub auto-redeploy, persistent volume) | Implemented (2026-08-01) |
 | League Analysis (power rank, positional starters, budget, Claude strategy label) | First pass implemented (2026-08-01) |
 | EAV | v6 implemented and **enabled in the dashboard** (2026-08-02): composite-rank exponential decay reverse-engineered from user's manual calibration, reviewed and approved by the user (see "Estimated Auction Value") |
-| Hot/Cold player flags | Implemented (2026-08-02): user-editable manual flag column in the FART grid, green/red font, persisted to `02_system/database/player_flags.csv` (see "Hot/Cold player flags") |
+| Hot/Cold player flags | Implemented (2026-08-02): user-editable manual flag column in the FART grid, green/red font, persisted per-league to `02_system/database/<league_id>/player_flags.csv` (see "Hot/Cold player flags") |
+| Multi-league support | Implemented (2026-08-02): the pipeline and dashboard are genuinely multi-tenant — every script takes `--league`, every per-league output lives under `02_system/database/<league_id>/`, and the dashboard's league selector discovers leagues dynamically from `00_admin/leagues/*.json` (see "Multi-league architecture" and `docs/adding-a-league.md`) |
 | League Analysis/Strategy refinement (free-agent availability at position of need) | Deferred, depends on EAV |
 | Midseason trade-deadline workflows | Deferred |
 | ESPN enrichment, FantasyPros as an active source | Retired 2026-08-01; do not restore without explicit user request |
@@ -435,8 +436,10 @@ default and expected state for most players.
 
 Implementation (`app.py`):
 
-- Persisted to `02_system/database/player_flags.csv` (`player_id,flag`),
-  containing only rows the user has actually flagged.
+- Persisted per-league to `02_system/database/<league_id>/player_flags.csv`
+  (`player_id,flag`), containing only rows the user has actually flagged
+  for that league. Scoped per league since the FART grid it's edited in is
+  itself scoped to whichever league is selected.
 - Deliberately lives under `02_system/database/`, not `00_admin/`: that
   directory is the one backed by the Railway persistent volume (see
   `start.sh`), while `00_admin/` resets to the committed repo state on every
@@ -460,10 +463,123 @@ Implementation (`app.py`):
   rerun (simulating a projection update), and reverts cleanly to blank when
   the flag is cleared or the file is absent.
 
+## Multi-league architecture (implemented 2026-08-02)
+
+Until 2026-08-02 the system LOOKED multi-league-ready (a "Select league"
+dropdown in `app.py`, a per-league JSON schema at
+`00_admin/leagues/rk_dynasty.json`) but wasn't: every pipeline script
+hardcoded the literal path `00_admin/leagues/rk_dynasty.json` and wrote to
+one shared set of output files (`rk_fart_rankings.csv`,
+`rk_all_player_rankings.csv`, etc.). Adding a second league's config would
+have produced an unused file — nothing read it, and both leagues would have
+collided on the same output files. This was fixed in a full pass across the
+pipeline. **`docs/adding-a-league.md` is the practical step-by-step guide**
+for actually adding a league; this section documents the underlying design
+for whoever touches the pipeline next.
+
+### Global vs. per-league data
+
+**Stays global** (one copy, `02_system/database/`, unchanged names):
+`player_master.csv`, `player_registry.csv`,
+`sleeper_current_projections.csv` (raw, unscored Sleeper projections),
+`dynastyprocess_current_rankings.csv`, `boone_dynasty_rankings.csv`. Also
+`00_admin/fart_config.json`, `00_admin/source_config.json`,
+`00_admin/player_aliases.csv`, `00_admin/player_alias_overrides.csv`,
+`00_admin/schemas/league_tycoon_player_export.json`.
+`02_system/database/source_status.json` stays one global file, but its
+`derived_outputs` key is nested by league_id
+(`derived_outputs.<league_id>.fart_rankings`, `.eav`, `.league_analysis`) —
+`sources` (Sleeper/DynastyProcess/Boone fetch freshness) is unchanged and
+global.
+
+**Per-league** (`02_system/database/<league_id>/`, the `rk_`/league prefix
+dropped since the subdirectory now provides the namespacing):
+`scored_projections.csv` (Sleeper's raw stats scored under *this* league's
+scoring rules — the one place raw global data becomes league-specific),
+`player_source_crosswalk.csv`, `all_player_rankings.csv`,
+`fart_rankings.csv`, `roster.csv`, `player_availability.csv`,
+`league_analysis.csv`, `player_flags.csv`. Also `01_input/rosters/<league_id>/`
+and `02_system/database/ranking_snapshots/<league_id>/` (both already used
+this convention before the rest of the system caught up) and
+`logs/<league_id>/`.
+
+**Deliberate simplification**: `player_source_crosswalk.csv` mixes globally
+-invariant columns (Sleeper/DynastyProcess/Boone source-match, ~30 of ~40
+columns) with genuinely per-league columns (`roster_status`,
+`is_free_agent`, `fantasy_team`, `league_tycoon_*`). Rather than splitting
+it into a global+per-league-overlay pair (more "correct" but touches more
+call sites), it's rebuilt in full per league — cheap duplication for a
+2-3 league personal tool, and it keeps every script following one uniform
+pattern instead of a bespoke split for one file.
+
+### `02_system/scripts/league_paths.py`
+
+Shared module every pipeline script imports instead of redefining
+`PROJECT_ROOT`/`ADMIN_DIR`/`DATABASE_DIR` locally (that exact duplicated
+preamble existed in 9+ files before this). Provides global path constants,
+`league_config_path(league_id)` / `league_db_path(league_id, filename)` /
+`league_log_path(league_id, filename)` / `league_roster_dir(league_id)`,
+`list_league_ids()` (scans `00_admin/leagues/*.json` — this is what makes a
+new league appear in the dashboard selector the moment its config file
+exists, no other registration step), and `load_league_config(league_id)`.
+
+### CLI convention
+
+Every script whose output depends on the league (scoring rules, roster,
+salary cap) takes a **required** `--league <league_id>` argument, no
+default — a wrong or missing league should fail loudly, not silently write
+into the wrong league's data: `import_league_tycoon_roster.py`,
+`build_player_source_crosswalk.py`, `build_fart_rankings.py`,
+`validate_fart_rankings.py`, `build_league_analysis.py`, `build_eav.py`,
+`update_sleeper_projections.py` (raw fetch is global, but Our Score depends
+on league scoring), and `validate_sleeper_import.py` /
+`validate_dynastyprocess_import.py` / `validate_boone_import.py` (the
+underlying source data they validate is global, but they all cross-check
+coverage against that league's copy of the crosswalk, so they need to know
+which one). `update_dynastyprocess_rankings.py` and
+`update_boone_rankings.py` stay global-only, no `--league`.
+
+`validate_league_config.py` (an exact-value regression pin for the pilot
+league specifically) is untouched — it's a valid "did rk_dynasty.json
+drift" smoke test, not a generic schema validator, and a second league
+doesn't invalidate it. `validate_project_config.py` changed from asserting
+one hardcoded `league_id == "rk_dynasty"` to looping over
+`list_league_ids()` and checking each config has the required structural
+fields, still asserting the global `fart_config.json`/`source_config.json`
+values exactly as before.
+
+`process_source_update.py` and `process_roster_upload.py` both take
+`league_id` and append `--league` to every downstream subprocess call in
+their pipelines. The root `*.cmd` launchers accept an optional `%1` league
+argument, defaulting to `rk_dynasty` when omitted, so existing manual
+single-league usage is unchanged.
+
+`app.py`'s `LEAGUES` dict was replaced with `discover_leagues()`, called
+fresh on every render (no caching) — scans `00_admin/leagues/*.json` and
+builds the same shape of entry the old hardcoded dict produced. Every
+formerly-global-but-should-be-per-league module constant (roster path,
+scored-projections path, league-analysis path, player-flags path) became a
+call to `league_paths.league_db_path(...)` keyed on the currently selected
+league's `league_id`.
+
+### Verified (2026-08-02)
+
+Full pipeline re-run for `rk_dynasty` in the new layout reproduced every
+prior count exactly (818 all-player rows, 637 free agents, 635 scored,
+$1,354 EAV total, etc.) — see git history for the before/after validator
+output. A throwaway synthetic second league (`test_league_2`, full-PPR
+scoring, since deleted) proved genuine isolation: same underlying roster
+data, but Our Score for a sample WR came out meaningfully higher under
+full-PPR (CeeDee Lamb: 236.5 half-PPR vs. 284.5 full-PPR), outputs landed
+under an independent `02_system/database/test_league_2/`, and a Hot/Cold
+flag set while it was selected did not leak into `rk_dynasty`'s flags file.
+
 ## Pilot league configuration
 
-Always read `00_admin/leagues/rk_dynasty.json` rather than reconstructing these
-rules from this summary.
+The **pilot league's specific rule values** — read
+`00_admin/leagues/rk_dynasty.json` rather than reconstructing these rules
+from this summary, and see "Multi-league architecture" above for how a
+second league's config would differ.
 
 ### League structure
 
@@ -546,8 +662,9 @@ Role:
 
 Current canonical files:
 
-- `02_system/database/sleeper_current_projections.csv`
-- `02_system/database/rk_current_scored_projections.csv`
+- `02_system/database/sleeper_current_projections.csv` (global, raw)
+- `02_system/database/<league_id>/scored_projections.csv` (per-league,
+  scored under that league's rules)
 
 Updater:
 
@@ -670,14 +787,14 @@ Role:
 - Establish the rostered-player set for the selected league.
 - FART is the complement of that set within the canonical player population.
 
-Files:
+Files (per league, `<league_id>` e.g. `rk_dynasty`):
 
 - Current input:
-  `01_input/rosters/rk_dynasty/current_roster.csv`
+  `01_input/rosters/<league_id>/current_roster.csv`
 - Canonical roster:
-  `02_system/database/rk_dynasty_roster.csv`
+  `02_system/database/<league_id>/roster.csv`
 - Availability:
-  `02_system/database/rk_dynasty_player_availability.csv`
+  `02_system/database/<league_id>/player_availability.csv`
 
 Importer:
 
@@ -749,11 +866,13 @@ Consequences:
 
 Canonical identity files:
 
-- `02_system/database/player_master.csv`
-- `02_system/database/player_registry.csv`
-- `02_system/database/player_source_crosswalk.csv`
-- `00_admin/player_aliases.csv`
-- `00_admin/player_alias_overrides.csv`
+- `02_system/database/player_master.csv` (global)
+- `02_system/database/player_registry.csv` (global)
+- `02_system/database/<league_id>/player_source_crosswalk.csv` (per-league —
+  see "Multi-league architecture" for why this one duplicates per league
+  despite most of its columns being identity data)
+- `00_admin/player_aliases.csv` (global)
+- `00_admin/player_alias_overrides.csv` (global)
 
 Builder:
 
@@ -798,14 +917,14 @@ Generator:
 - `02_system/scripts/build_fart_rankings.py`
 - `BUILD_FART_RANKINGS.cmd`
 
-Canonical outputs:
+Canonical outputs (per league):
 
 - All-player ranking universe:
-  `02_system/database/rk_all_player_rankings.csv`
+  `02_system/database/<league_id>/all_player_rankings.csv`
 - Free-agent display dataset:
-  `02_system/database/rk_fart_rankings.csv`
+  `02_system/database/<league_id>/fart_rankings.csv`
 
-Validated output totals on 2026-07-30:
+Validated output totals for `rk_dynasty` on 2026-07-30:
 
 - 818 all-player rows
 - 637 free-agent rows
@@ -995,6 +1114,9 @@ The last known complete validation passed for:
 - Hot/Cold player flags (2026-08-02): user-editable manual annotation in
   the FART grid, persisted independently of the pipeline — see "Hot/Cold
   player flags".
+- Multi-league support (2026-08-02): the pipeline and dashboard genuinely
+  support more than one league now, not just one hardcoded to `rk_dynasty`
+  — see "Multi-league architecture" and `docs/adding-a-league.md`.
 
 ### Not yet implemented
 
@@ -1015,7 +1137,7 @@ determine the EAV."
 ### Data
 
 - `02_system/scripts/build_league_analysis.py` produces
-  `02_system/database/league_analysis.csv`, one row per fantasy team.
+  `02_system/database/<league_id>/league_analysis.csv`, one row per fantasy team.
 - Wired into the same pipelines as FART: `process_source_update.py` (single
   source and "all"), `process_roster_upload.py`, and all local `.cmd`
   build/update launchers. It recomputes automatically whenever FART data or
@@ -1105,47 +1227,67 @@ determine the EAV."
 - `docs/ranking-snapshots.md`
 - `docs/player-source-crosswalk.md`
 - `docs/league-tycoon-roster-upload.md`
+- `docs/adding-a-league.md` — step-by-step guide for onboarding a second
+  league (see "Multi-league architecture" above for the underlying design)
 - `02_system/scripts/README.md`
 
 ### Canonical database outputs
 
+Global (one copy, shared by every league):
+
 - `02_system/database/player_master.csv`
 - `02_system/database/player_registry.csv`
-- `02_system/database/player_source_crosswalk.csv`
 - `02_system/database/sleeper_current_projections.csv`
-- `02_system/database/rk_current_scored_projections.csv`
 - `02_system/database/dynastyprocess_current_rankings.csv`
 - `02_system/database/boone_dynasty_rankings.csv`
-- `02_system/database/rk_dynasty_roster.csv`
-- `02_system/database/rk_dynasty_player_availability.csv`
-- `02_system/database/rk_all_player_rankings.csv`
-- `02_system/database/rk_fart_rankings.csv`
-- `02_system/database/player_flags.csv` — user's manual Hot/Cold flags;
-  not a pipeline output, no script writes it except `app.py` itself (see
-  "Hot/Cold player flags"). May not exist if nothing is flagged yet.
-- `02_system/database/source_status.json`
-- `02_system/database/ranking_snapshots/rk_dynasty/`
+- `02_system/database/source_status.json` — `sources` is global;
+  `derived_outputs` is nested by league_id
+
+Per-league (`02_system/database/<league_id>/`, e.g. `rk_dynasty/`):
+
+- `scored_projections.csv`
+- `player_source_crosswalk.csv`
+- `roster.csv`
+- `player_availability.csv`
+- `all_player_rankings.csv`
+- `fart_rankings.csv`
+- `league_analysis.csv`
+- `player_flags.csv` — user's manual Hot/Cold flags; not a pipeline output,
+  no script writes it except `app.py` itself (see "Hot/Cold player flags").
+  May not exist if nothing is flagged yet.
+- `02_system/database/ranking_snapshots/<league_id>/`
 
 ### Core scripts
 
 Dashboard orchestration (used by `app.py`; do not reimplement in the UI):
 
 - `02_system/scripts/process_source_update.py` — single-source and Update All
-  refresh orchestration with independent outcomes and downstream rebuild
+  refresh orchestration with independent outcomes and downstream rebuild,
+  takes `--league`
 - `02_system/scripts/process_roster_upload.py` — validated single-current-roster
-  replacement
+  replacement, takes `--league-id`
 
-Source and ranking pipeline:
+Shared path resolution:
+
+- `02_system/scripts/league_paths.py` — global path constants plus
+  `league_config_path`/`league_db_path`/`league_log_path`/
+  `league_roster_dir`/`list_league_ids`/`load_league_config`; every script
+  below imports this instead of redefining `PROJECT_ROOT` locally
+
+Source and ranking pipeline (all take `--league` except the two noted):
 
 - `02_system/scripts/update_sleeper_projections.py`
-- `02_system/scripts/update_dynastyprocess_rankings.py`
-- `02_system/scripts/update_boone_rankings.py`
+- `02_system/scripts/update_dynastyprocess_rankings.py` — global only, no `--league`
+- `02_system/scripts/update_boone_rankings.py` — global only, no `--league`
 - `02_system/scripts/import_league_tycoon_roster.py`
 - `02_system/scripts/build_player_source_crosswalk.py`
 - `02_system/scripts/build_fart_rankings.py`
-- `02_system/scripts/ranking_snapshots.py`
-- `02_system/scripts/validate_project_config.py`
-- `02_system/scripts/validate_league_config.py`
+- `02_system/scripts/ranking_snapshots.py` — already took `league_id` as a
+  parameter before the rest of the pipeline caught up
+- `02_system/scripts/validate_project_config.py` — no `--league`; loops over
+  every configured league
+- `02_system/scripts/validate_league_config.py` — no `--league`; pilot-league-
+  specific regression pin, intentionally not generalized
 - `02_system/scripts/validate_sleeper_import.py`
 - `02_system/scripts/validate_dynastyprocess_import.py`
 - `02_system/scripts/validate_boone_import.py`
@@ -1153,7 +1295,10 @@ Source and ranking pipeline:
 
 ### Root command launchers
 
-- `INSTALL.cmd`
+All accept an optional league_id as `%1`, defaulting to `rk_dynasty` when
+omitted (e.g. `BUILD_FART_RANKINGS.cmd my_other_league`):
+
+- `INSTALL.cmd` — no league argument, sets up the shared venv
 - `UPDATE_SLEEPER_PROJECTIONS.cmd`
 - `UPDATE_DYNASTYPROCESS_RANKINGS.cmd`
 - `UPDATE_BOONE_RANKINGS.cmd`
@@ -1288,8 +1433,14 @@ Use this as a regression checklist:
   was raised) and are not used — that part was settled before v6 and still
   is.
 - Hot/Cold player flags (2026-08-02): user-editable, green/red, persisted
-  to `02_system/database/player_flags.csv`, independent of every pipeline
-  script — see "Hot/Cold player flags" for full detail.
+  per-league to `02_system/database/<league_id>/player_flags.csv`,
+  independent of every pipeline script — see "Hot/Cold player flags" for
+  full detail.
+- Multi-league support (2026-08-02): every pipeline script takes
+  `--league`, per-league outputs live under `02_system/database/<league_id>/`,
+  and the dashboard discovers leagues dynamically from
+  `00_admin/leagues/*.json` — see "Multi-league architecture" and
+  `docs/adding-a-league.md`.
 - Rank the complete player population before filtering free agents.
 - K/DST receive position ranks but not Overall Rank.
 - FantasyPros is not an active dependency; its scripts were removed 2026-08-01.

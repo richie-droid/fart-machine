@@ -5,15 +5,21 @@ import sys
 from pathlib import Path
 from typing import Any
 
+import league_paths
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-ADMIN_DIR = PROJECT_ROOT / "00_admin"
+PROJECT_ROOT = league_paths.PROJECT_ROOT
+FART_PATH = league_paths.FART_CONFIG_PATH
+SOURCE_PATH = league_paths.SOURCE_CONFIG_PATH
+ROSTER_SCHEMA_PATH = league_paths.LEAGUE_TYCOON_SCHEMA_PATH
 
-LEAGUE_PATH = ADMIN_DIR / "leagues" / "rk_dynasty.json"
-FART_PATH = ADMIN_DIR / "fart_config.json"
-SOURCE_PATH = ADMIN_DIR / "source_config.json"
-ROSTER_SCHEMA_PATH = (
-    ADMIN_DIR / "schemas" / "league_tycoon_player_export.json"
+REQUIRED_LEAGUE_FIELDS = (
+    "league_id",
+    "league_name",
+    "teams",
+    "roster",
+    "salary_cap",
+    "scoring",
+    "auction",
 )
 
 
@@ -46,7 +52,6 @@ def require(
 
 def main() -> int:
     errors: list[str] = []
-    league = load_json(LEAGUE_PATH, errors)
     fart = load_json(FART_PATH, errors)
     sources = load_json(SOURCE_PATH, errors)
     roster_schema = load_json(ROSTER_SCHEMA_PATH, errors)
@@ -56,41 +61,34 @@ def main() -> int:
             print(f"ERROR: {error}")
         return 1
 
+    league_ids = league_paths.list_league_ids()
     require(
-        league.get("league_id") == "rk_dynasty",
-        "RK league_id must be rk_dynasty",
+        bool(league_ids),
+        "at least one league config must exist under 00_admin/leagues/",
         errors,
     )
-    require(
-        league.get("season") == sources.get("season"),
-        "league and source seasons must match",
-        errors,
-    )
-    require(
-        league.get("teams") == 12,
-        "RK must have 12 teams",
-        errors,
-    )
-    require(
-        league.get("scoring", {}).get("receiving", {}).get("reception") == 0.5,
-        "RK reception scoring must be 0.5",
-        errors,
-    )
-    require(
-        league.get("scoring", {}).get("passing", {}).get("touchdown") == 4,
-        "RK passing touchdowns must score 4",
-        errors,
-    )
-    require(
-        league.get("scoring", {}).get("rushing", {}).get("touchdown") == 8,
-        "RK rushing touchdowns must score 8",
-        errors,
-    )
-    require(
-        league.get("scoring", {}).get("receiving", {}).get("touchdown") == 8,
-        "RK receiving touchdowns must score 8",
-        errors,
-    )
+    leagues: dict[str, dict[str, Any]] = {}
+    for league_id in league_ids:
+        league = load_json(league_paths.league_config_path(league_id), errors)
+        leagues[league_id] = league
+        require(
+            league.get("league_id") == league_id,
+            f"{league_id}.json league_id must match its filename",
+            errors,
+        )
+        missing_fields = [
+            field for field in REQUIRED_LEAGUE_FIELDS if field not in league
+        ]
+        require(
+            not missing_fields,
+            f"{league_id} is missing required fields: {', '.join(missing_fields)}",
+            errors,
+        )
+        require(
+            league.get("season") == sources.get("season"),
+            f"{league_id} and source seasons must match",
+            errors,
+        )
 
     require(
         fart.get("display_name") == "Free Agent Rankings Table",
@@ -341,8 +339,8 @@ def main() -> int:
         return 1
 
     print("Project configuration validation passed.")
-    print(f"League: {league['league_name']}")
-    print(f"Season: {league['season']}")
+    for league_id, league in leagues.items():
+        print(f"League: {league['league_name']} ({league_id}), season {league['season']}")
     print(f"Product: {fart['display_name']} ({fart['short_name']})")
     print("Required sources: Sleeper projections, DynastyProcess, Boone/Yahoo")
     return 0

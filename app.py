@@ -28,36 +28,59 @@ from scoring_detail import build_scoring_detail
 load_dotenv()
 
 ROOT = Path(__file__).resolve().parent
-FART_CONFIG_PATH = ROOT / "00_admin" / "fart_config.json"
-SOURCE_STATUS_PATH = ROOT / "02_system" / "database" / "source_status.json"
+sys.path.insert(0, str(ROOT / "02_system" / "scripts"))
+import league_paths  # noqa: E402  (needs the sys.path insert above)
+
+FART_CONFIG_PATH = league_paths.FART_CONFIG_PATH
+SOURCE_STATUS_PATH = league_paths.SOURCE_STATUS_PATH
 ROSTER_PROCESSOR_PATH = (
     ROOT / "02_system" / "scripts" / "process_roster_upload.py"
 )
 SOURCE_PROCESSOR_PATH = (
     ROOT / "02_system" / "scripts" / "process_source_update.py"
 )
-ROSTER_PATH = ROOT / "02_system" / "database" / "rk_dynasty_roster.csv"
-SCORED_PROJECTIONS_PATH = (
-    ROOT / "02_system" / "database" / "rk_current_scored_projections.csv"
-)
-LEAGUE_ANALYSIS_PATH = ROOT / "02_system" / "database" / "league_analysis.csv"
-PLAYER_FLAGS_PATH = ROOT / "02_system" / "database" / "player_flags.csv"
 
-# Lives under 02_system/database (not 00_admin) deliberately: that directory
+# Lives under 02_system/database/<league_id>/ deliberately: that directory
 # is the one backed by the Railway persistent volume (see start.sh), and
-# nothing in the pipeline (process_source_update.py, build_eav.py, etc.)
-# ever writes to this file, so a user's Hot/Cold calls survive both local
-# projection refreshes and hosted redeploys.
+# nothing in the pipeline ever writes to player_flags.csv, so a user's
+# Hot/Cold calls survive both local projection refreshes and hosted
+# redeploys.
 PLAYER_FLAG_VALUES = ("Hot", "Cold")
 
-LEAGUES = {
-    "Raymond Key LoF": {
-        "league_id": "rk_dynasty",
-        "season": 2026,
-        "format": "12-team contract dynasty · Half PPR · Superflex",
-        "data_path": ROOT / "02_system" / "database" / "rk_fart_rankings.csv",
-    }
-}
+
+def format_scoring_label(scoring_format: str) -> str:
+    """"half_ppr" -> "Half PPR", "full_ppr" -> "Full PPR", "standard" -> "Standard"."""
+    words = scoring_format.replace("_", " ").split()
+    return " ".join(word.upper() if word.lower() == "ppr" else word.capitalize() for word in words)
+
+
+def discover_leagues() -> dict[str, dict[str, Any]]:
+    """Build the league selector from every config under 00_admin/leagues/.
+
+    A league becomes selectable the moment its config file exists -- no
+    other registration step, and no code change, is needed.
+    """
+    leagues: dict[str, dict[str, Any]] = {}
+    for league_id in league_paths.list_league_ids():
+        config = league_paths.load_league_config(league_id)
+        teams = config.get("teams", "?")
+        league_type = str(config.get("league_type", "")).replace("_", " ")
+        format_bits = [f"{teams}-team {league_type}".strip()]
+        scoring_format = str(config.get("scoring_format", ""))
+        if scoring_format:
+            format_bits.append(format_scoring_label(scoring_format))
+        is_superflex = (
+            int(config.get("roster", {}).get("starters", {}).get("SUPERFLEX", 0)) > 0
+        )
+        if is_superflex:
+            format_bits.append("Superflex")
+        leagues[str(config["league_name"])] = {
+            "league_id": league_id,
+            "season": config.get("season", ""),
+            "format": " · ".join(format_bits),
+            "data_path": league_paths.league_db_path(league_id, "fart_rankings.csv"),
+        }
+    return dict(sorted(leagues.items()))
 
 DISPLAY_COLUMN_MAP = {
     "name": "Name",
@@ -160,23 +183,23 @@ def load_player_flags(path_string: str, modified_at: float) -> pd.DataFrame:
     return frame[frame["flag"].isin(PLAYER_FLAG_VALUES)][["player_id", "flag"]]
 
 
-def save_player_flags(flags: pd.DataFrame) -> None:
-    """Atomically overwrite the Hot/Cold flags file with the given rows."""
-    PLAYER_FLAGS_PATH.parent.mkdir(parents=True, exist_ok=True)
+def save_player_flags(flags: pd.DataFrame, flags_path: Path) -> None:
+    """Atomically overwrite one league's Hot/Cold flags file with the given rows."""
+    flags_path.parent.mkdir(parents=True, exist_ok=True)
     handle = tempfile.NamedTemporaryFile(
         mode="w",
         encoding="utf-8",
         newline="",
         suffix=".tmp",
         prefix="player_flags_",
-        dir=PLAYER_FLAGS_PATH.parent,
+        dir=flags_path.parent,
         delete=False,
     )
     temp_path = Path(handle.name)
     try:
         handle.close()
         flags.to_csv(temp_path, index=False)
-        os.replace(temp_path, PLAYER_FLAGS_PATH)
+        os.replace(temp_path, flags_path)
     finally:
         if temp_path.exists():
             temp_path.unlink()
@@ -255,7 +278,7 @@ def format_timestamp(value: Any) -> str:
     return formatted.replace(" 0", " ")
 
 
-def process_source_update(source_key: str) -> dict[str, Any]:
+def process_source_update(source_key: str, league_id: str) -> dict[str, Any]:
     """Run one live source update through the shared safe pipeline."""
     with tempfile.TemporaryDirectory(prefix="fart-source-update-") as temp_directory:
         result_path = Path(temp_directory) / "result.json"
@@ -264,6 +287,8 @@ def process_source_update(source_key: str) -> dict[str, Any]:
                 sys.executable,
                 str(SOURCE_PROCESSOR_PATH),
                 source_key,
+                "--league",
+                league_id,
                 "--result-json",
                 str(result_path),
             ],
@@ -351,7 +376,7 @@ def render_source_result() -> None:
                 st.code(result["details"], language="text")
 
 
-def render_source_status(source_status: dict[str, Any]) -> None:
+def render_source_status(source_status: dict[str, Any], league_id: str) -> None:
     source_labels = {
         "sleeper_projections": (
             "Sleeper",
@@ -432,7 +457,7 @@ def render_source_status(source_status: dict[str, Any]) -> None:
         )
         with st.spinner(f"Updating {source_label} and rebuilding FART…"):
             try:
-                result = process_source_update(clicked_source)
+                result = process_source_update(clicked_source, league_id)
             except subprocess.TimeoutExpired:
                 result = {
                     "status": "error",
@@ -493,10 +518,11 @@ def process_roster_upload(uploaded_bytes: bytes, league_id: str) -> dict[str, An
         }
 
 
-def current_roster_caption() -> str:
-    if not ROSTER_PATH.exists():
+def current_roster_caption(league_id: str) -> str:
+    roster_path = league_paths.league_db_path(league_id, "roster.csv")
+    if not roster_path.exists():
         return "No current roster has been processed."
-    roster = pd.read_csv(ROSTER_PATH, dtype=str).fillna("")
+    roster = pd.read_csv(roster_path, dtype=str).fillna("")
     rostered = int(len(roster))
     teams = int(roster["fantasy_team"].nunique()) if not roster.empty else 0
     imported_at = (
@@ -541,7 +567,7 @@ def render_roster_management(league: dict[str, Any]) -> None:
             untouched; successful uploads retain no roster history.
             """
         )
-        st.caption(current_roster_caption())
+        st.caption(current_roster_caption(league["league_id"]))
         uploaded_file = st.file_uploader(
             "League Tycoon roster CSV",
             type=["csv"],
@@ -707,7 +733,10 @@ Call the submit_strategy tool with your classification and rationale.
 def render_league_analysis(league_config: dict[str, Any]) -> None:
     st.markdown('<div class="section-label">LEAGUE ANALYSIS</div>', unsafe_allow_html=True)
 
-    if not LEAGUE_ANALYSIS_PATH.exists():
+    league_analysis_path = league_paths.league_db_path(
+        league_config["league_id"], "league_analysis.csv"
+    )
+    if not league_analysis_path.exists():
         st.info(
             "League analysis has not been built yet. Run an Update from the "
             "Free Agent Rankings tab to generate it."
@@ -715,7 +744,7 @@ def render_league_analysis(league_config: dict[str, Any]) -> None:
         return
 
     table = load_league_analysis(
-        str(LEAGUE_ANALYSIS_PATH), LEAGUE_ANALYSIS_PATH.stat().st_mtime
+        str(league_analysis_path), league_analysis_path.stat().st_mtime
     )
 
     st.caption(
@@ -787,6 +816,7 @@ def build_grid(
     frame: pd.DataFrame,
     default_columns: list[str],
     existing_flags: pd.DataFrame,
+    flags_path: Path,
 ) -> None:
     available_display = {
         source: label
@@ -902,7 +932,8 @@ def build_grid(
                     "player_id": list(updated_flags.keys()),
                     "flag": list(updated_flags.values()),
                 }
-            )
+            ),
+            flags_path,
         )
 
 
@@ -964,9 +995,12 @@ def render_scoring_validation(
         unsafe_allow_html=True,
     )
 
+    scored_projections_path = league_paths.league_db_path(
+        league_config["league_id"], "scored_projections.csv"
+    )
     scored = load_scored_projections(
-        str(SCORED_PROJECTIONS_PATH),
-        SCORED_PROJECTIONS_PATH.stat().st_mtime,
+        str(scored_projections_path),
+        scored_projections_path.stat().st_mtime,
     )
     eligible = visible_rankings[visible_rankings["our_score"].notna()].copy()
     if eligible.empty:
@@ -1189,30 +1223,39 @@ def main() -> None:
         unsafe_allow_html=True,
     )
 
+    leagues = discover_leagues()
+    if not leagues:
+        st.error(
+            "No league is configured. Add a config under 00_admin/leagues/ "
+            "before running the dashboard."
+        )
+        st.stop()
+
     selector_column, spacer = st.columns([1.7, 3.3])
     with selector_column:
         selected_league_name = st.selectbox(
             "Select league",
-            options=list(LEAGUES),
+            options=list(leagues),
             index=0,
         )
     del spacer
 
-    league = LEAGUES[selected_league_name]
+    league = leagues[selected_league_name]
     st.markdown(
         f'<div class="league-context">{league["season"]} · {league["format"]}</div>',
         unsafe_allow_html=True,
     )
 
     data_path = league["data_path"]
-    league_config_path = (
-        ROOT / "00_admin" / "leagues" / f"{league['league_id']}.json"
+    league_config_path = league_paths.league_config_path(league["league_id"])
+    scored_projections_path = league_paths.league_db_path(
+        league["league_id"], "scored_projections.csv"
     )
     required_paths = [
         data_path,
         FART_CONFIG_PATH,
         SOURCE_STATUS_PATH,
-        SCORED_PROJECTIONS_PATH,
+        scored_projections_path,
         league_config_path,
     ]
     missing_paths = [path for path in required_paths if not path.exists()]
@@ -1233,23 +1276,30 @@ def main() -> None:
     )
     rankings = load_rankings(str(data_path), data_path.stat().st_mtime)
 
-    player_flags_mtime = (
-        PLAYER_FLAGS_PATH.stat().st_mtime if PLAYER_FLAGS_PATH.exists() else 0.0
+    player_flags_path = league_paths.league_db_path(
+        league["league_id"], "player_flags.csv"
     )
-    player_flags = load_player_flags(str(PLAYER_FLAGS_PATH), player_flags_mtime)
+    player_flags_mtime = (
+        player_flags_path.stat().st_mtime if player_flags_path.exists() else 0.0
+    )
+    player_flags = load_player_flags(str(player_flags_path), player_flags_mtime)
     flag_by_player_id = player_flags.set_index("player_id")["flag"]
     rankings["hot_cold"] = (
         rankings["player_id"].map(flag_by_player_id).fillna("")
     )
 
-    fart_status = source_status.get("derived_outputs", {}).get("fart_rankings", {})
+    fart_status = (
+        source_status.get("derived_outputs", {})
+        .get(league["league_id"], {})
+        .get("fart_rankings", {})
+    )
     kicker_incomplete = (
         source_status.get("sources", {})
         .get("sleeper_projections", {})
         .get("incomplete_kicker_scores", 0)
     )
 
-    render_source_status(source_status)
+    render_source_status(source_status, league["league_id"])
     render_roster_management(league)
 
     rankings_tab, league_analysis_tab = st.tabs(
@@ -1308,7 +1358,10 @@ def main() -> None:
             st.info("Select at least one position to populate the ranking board.")
         else:
             build_grid(
-                visible_rankings, fart_config["default_columns"], player_flags
+                visible_rankings,
+                fart_config["default_columns"],
+                player_flags,
+                player_flags_path,
             )
 
         render_scoring_validation(
