@@ -108,8 +108,8 @@ def main() -> int:
         errors,
     )
     require(
-        fart.get("estimated_auction_value", {}).get("enabled") is False,
-        "EAV must remain disabled for the first deliverable",
+        fart.get("estimated_auction_value", {}).get("enabled") is True,
+        "EAV must be enabled (v6 shipped 2026-08-02)",
         errors,
     )
     require(

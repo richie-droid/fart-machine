@@ -42,7 +42,8 @@ preserving the stale value.
 | In-dashboard source refresh, Update All, roster upload, scoring inspector | Implemented and validated |
 | Hosted deployment (Railway, GitHub auto-redeploy, persistent volume) | Implemented (2026-08-01) |
 | League Analysis (power rank, positional starters, budget, Claude strategy label) | First pass implemented (2026-08-01) |
-| EAV | **Not working.** 5 algorithmic attempts rejected; PAUSED pending user's manual calibration (see "Estimated Auction Value") |
+| EAV | v6 implemented and **enabled in the dashboard** (2026-08-02): composite-rank exponential decay reverse-engineered from user's manual calibration, reviewed and approved by the user (see "Estimated Auction Value") |
+| Hot/Cold player flags | Implemented (2026-08-02): user-editable manual flag column in the FART grid, green/red font, persisted to `02_system/database/player_flags.csv` (see "Hot/Cold player flags") |
 | League Analysis/Strategy refinement (free-agent availability at position of need) | Deferred, depends on EAV |
 | Midseason trade-deadline workflows | Deferred |
 | ESPN enrichment, FantasyPros as an active source | Retired 2026-08-01; do not restore without explicit user request |
@@ -290,7 +291,7 @@ Formula:
 - Negative: Our Rank (Overall Rank) is less favorable than Dynasty ECR.
 - Blank when the comparison cannot be computed.
 
-### Estimated Auction Value (started 2026-08-02, status: PAUSED — see below)
+### Estimated Auction Value (started 2026-08-02, status: v6 IMPLEMENTED — see below)
 
 This is the user-approved design phase referenced above. Full draft-history
 images (2022-2025) were initially transcribed for this purpose, then
@@ -301,22 +302,18 @@ budget and roster construction at draft time is not practical from what's
 available. EAV is derived entirely from current-season data instead, via
 `02_system/scripts/build_eav.py`.
 
-**Current status: the algorithm does not work yet and the user's verdict on
-the latest attempt was "this is terrible."** Do not treat anything below as
-settled. `build_eav.py` currently contains the v5 attempt (still wired into
-every pipeline, still populating `estimated_auction_value` in the live
-dashboard) purely because nothing better has replaced it yet — its output is
-explicitly known-bad and should not be trusted or cited as a working feature.
-The next step, in progress, is manual calibration: `EAV_Manual_Calibration.xlsx`
-(one tab per QB/RB/WR, top 24 rostered players by current salary alongside
-the top 24 free agents by Our Score with a blank input column) was handed to
-the user to fill in by hand. A future session should ask for those manually
-assigned numbers and try to reverse-engineer what actual pattern the user's
-judgment follows, rather than proposing another top-down formula.
+**Current status: v6 (composite-rank exponential decay) is implemented,
+reviewed by the user against a sample, and enabled in the live dashboard
+(`fart_config.json`'s `estimated_auction_value.enabled` is `true` as of
+2026-08-02).** It was reverse-engineered from the user's own manual
+calibration rather than proposed top-down, and reproduces the manual
+numbers with R^2 = 0.91 (QB), 0.97 (RB), 0.89 (WR) — see the methodology
+block at the top of `build_eav.py` for the full derivation. The user's
+verdict on the sample was "these are close enough to work with."
 
-Five approaches were tried and rejected, in order. Read this before proposing
-a sixth top-down formula — the goal is to learn *why* each failed, not to
-avoid repeating the exact same one:
+Six approaches were tried in total; the first five were rejected. Read this
+before touching the algorithm again — the goal is to understand *why* each
+prior approach failed, not to accidentally reintroduce the same failure mode:
 
 1. **VOR + Dynasty ECR adjustment + positional scarcity, calibrated to 80% of
    remaining cap.** Replacement level = Our Score at the league's derived
@@ -358,27 +355,67 @@ avoid repeating the exact same one:
    *exact same flat price* (e.g. the top 4 available QBs all priced at
    $44 regardless of the real gap between them). The user's verdict: not
    good enough to keep as-is.
+6. **Composite-rank exponential decay, reverse-engineered from manual
+   calibration (v6, current implementation).** Instead of proposing a sixth
+   top-down formula, the user hand-filled
+   `01_input/EAV_Manual_Calibration.xlsx` (top-24 rostered-by-salary and
+   top-24 free-agents-by-Our-Score per position, QB/RB/WR only) with their
+   own judgment calls. Reverse-engineering that data showed EAV is not a
+   function of Our Score alone — e.g. the user priced Christian Watson
+   above Mike Evans despite Evans's higher Our Score, because Watson's
+   Dynasty ECR is far better (younger/more durable asset vs. an aging
+   veteran). Each free agent gets a composite rank
+   (`0.78 * Our-Score-rank + 0.22 * Dynasty-ECR-rank`, both computed within
+   the free-agent pool only, per insight #5 above), then a price via
+   exponential decay from a ceiling anchored to the average of the top 3
+   *current rostered* salaries at that position, rounded to realistic
+   auction increments (whole dollars under $10, nearest $5 at/above $10 —
+   every manually assigned value ≥$10 in the calibration file was an exact
+   multiple of 5). This is what gives continuous within-tier
+   differentiation without the flat-price problem from attempt 5. Fit
+   quality: R^2 = 0.91 (QB), 0.97 (RB), 0.89 (WR). TE has no calibration
+   tab, so its decay rate uses the mean of the other three positions
+   (0.209) as a placeholder — a real TE calibration pass would sharpen
+   this. **Reviewed by the user against a top-5-per-position sample
+   (2026-08-02, verdict: "these are close enough to work with") and
+   enabled in the live dashboard.**
 
-Open questions / hypotheses for whoever picks this back up, informed by user
-feedback across these iterations:
+Resolved by v6 (kept for context on why the design looks the way it does):
 
-- Rookie-scale contracts are cheap by fixed league rule, not by market
-  judgment, and should not be treated as comparable signal to a real
-  veteran/free-agent-market contract — ranking rostered players by salary
-  (not quality) for pricing tiers handles this automatically and should be
-  kept.
+- Rookie-scale contracts being cheap by league rule rather than market
+  judgment is now handled implicitly: the ceiling is the average of the top
+  3 rostered salaries, not a rank-band tier average, so a cheap rookie
+  contract simply doesn't reach the ceiling calculation unless the position
+  pool is unusually shallow.
+- Free agents are compared only to the current free-agent pool, never to
+  the full rostered+FA pool, for both the composite rank and (indirectly)
+  the ceiling — carried forward unchanged from insight #5.
+- Flat per-tier pricing is resolved: the exponential decay curve gives every
+  free agent a distinct (rounded) value based on their own composite rank,
+  not a shared tier price.
+
+Still open for whoever picks this back up next:
+
+- **TE has no calibration tab** in `EAV_Manual_Calibration.xlsx`. Its decay
+  rate (0.209) is a placeholder mean of QB/RB/WR, not fit to real TE
+  judgment. If the user is willing to fill in a TE tab the same way, refit
+  `DECAY_RATE["TE"]` against it.
+- The composite-rank weight (0.78 Our Score / 0.22 Dynasty ECR) and the
+  per-position decay rates were fit against only ~16-18 usable calibration
+  rows per position (rows the user left blank or marked "NA" were excluded
+  from fitting, per explicit user decision — blank means "didn't get to it,"
+  "NA" means a deliberate zero). More calibration data, or a second
+  calibration round after the user sees v6's live output, would sharpen
+  these constants.
 - A rostered player's salary reflects a bet made *at the start of a season*
   under "best of what was available" logic — the same logic that should
   apply to a free agent being priced *now*. A since-declined but
   legitimately-signed veteran contract (e.g. Justin Fields at $31 on a
-  29-point pace) is real signal, not noise to exclude.
-- Free agents should be compared to the current pool of what's actually
-  available, not to a full league-wide ranking that includes players no one
-  can bid on.
-- Flat per-tier pricing is the specific thing the user rejected. Whatever
-  replaces it needs within-tier (or continuous) differentiation without
-  reintroducing the individual-contract noise problems from attempts 2-3.
-- K and DST have been excluded from every attempt so far, same reasoning as
+  29-point pace) is real signal, not noise to exclude. v6 doesn't use
+  individual rostered contracts directly (only the top-3 average for the
+  ceiling), so this mostly matters if a future revision goes back to
+  per-player rostered comparisons.
+- K and DST remain excluded from every attempt so far, same reasoning as
   League Analysis's power score: kicker scoring is explicitly provisional,
   and neither position is a scarce dynasty asset the way QB/RB/WR/TE are.
   No feedback has challenged this; carry it forward unless told otherwise.
@@ -386,6 +423,42 @@ feedback across these iterations:
   intentionally excluded as an input or calibration baseline, per explicit
   user decision in the original design conversation — this model is meant
   to be fully independent of them.
+
+### Hot/Cold player flags (implemented 2026-08-02)
+
+A user-editable manual annotation, independent of EAV or any other computed
+field. In the FART grid, the "Hot/Cold" column (positioned right after
+NFL Team) is an editable cell: click a row's cell and pick blank / Hot /
+Cold from the dropdown. Hot renders in green (`#3ddc84`), Cold in red
+(`#ff6b6b`); leaving it blank means the player isn't flagged, which is the
+default and expected state for most players.
+
+Implementation (`app.py`):
+
+- Persisted to `02_system/database/player_flags.csv` (`player_id,flag`),
+  containing only rows the user has actually flagged.
+- Deliberately lives under `02_system/database/`, not `00_admin/`: that
+  directory is the one backed by the Railway persistent volume (see
+  `start.sh`), while `00_admin/` resets to the committed repo state on every
+  hosted redeploy (the same reason `player_aliases.csv` isn't durable there
+  — see the hosted first-deliverable notes above). No pipeline script
+  (`build_eav.py`, `build_fart_rankings.py`, `process_source_update.py`,
+  etc.) reads or writes this file, so a user's flags survive every local
+  projection refresh and every hosted redeploy automatically.
+- On each dashboard render, `load_player_flags` reads the current file and
+  merges it onto the rankings by `player_id` before the position filter is
+  applied, so flags on players outside the current filtered/limited view
+  are preserved rather than lost.
+- The AgGrid cell uses `agSelectCellEditor` (ag-Grid Community, no
+  enterprise module needed) plus `cellClassRules`/`custom_css` for the
+  font-color rule. `build_grid` diffs the grid's returned data against the
+  flags loaded at the top of this render and only rewrites the CSV
+  (atomically, same tempfile+`os.replace` pattern as the pipeline scripts)
+  when something actually changed.
+- Verified end-to-end in a live `streamlit run` session: edit persists to
+  disk, survives a full page reload, survives an unrelated `build_eav.py`
+  rerun (simulating a projection update), and reverts cleanly to blank when
+  the flag is cleared or the file is absent.
 
 ## Pilot league configuration
 
@@ -817,24 +890,27 @@ The local dashboard table is interactive and supports:
 - Column hiding
 - Pinning
 - Reordering
+- One user-editable column: Hot/Cold (see "Hot/Cold player flags" above).
+  Every other column is read-only, computed by the pipeline.
 
 The settled default columns, in order, match `app.py` `DISPLAY_COLUMN_MAP`:
 
 1. Name
 2. Position
 3. NFL Team
-4. Estimated Auction Value
-5. Overall Rank
-6. Position Rank
-7. Dynasty ECR
-8. Boone Rank
-9. Our Rank vs Dynasty ECR
-10. Change Since Prior Refresh
-11. 7-Day Change
-12. Preseason Change
-13. Bye Week
-14. Age
-15. Experience
+4. Hot/Cold
+5. Estimated Auction Value
+6. Overall Rank
+7. Position Rank
+8. Dynasty ECR
+9. Boone Rank
+10. Our Rank vs Dynasty ECR
+11. Change Since Prior Refresh
+12. 7-Day Change
+13. Preseason Change
+14. Bye Week
+15. Age
+16. Experience
 
 Default position display limits:
 
@@ -911,17 +987,20 @@ The last known complete validation passed for:
 - League Analysis first pass: per-team power rank, positional starter counts,
   and salary-cap budget, plus an on-demand Claude-driven strategy label for
   the user's own team
+- EAV v6 (2026-08-02), reviewed by the user and enabled in the live
+  dashboard — see "Estimated Auction Value" for the full history, including
+  five rejected earlier attempts. Historical draft-history salaries were
+  evaluated and explicitly rejected as an input regardless of algorithm —
+  that part was settled before v6 and remains so.
+- Hot/Cold player flags (2026-08-02): user-editable manual annotation in
+  the FART grid, persisted independently of the pipeline — see "Hot/Cold
+  player flags".
 
 ### Not yet implemented
 
-- EAV. Five algorithmic approaches were tried and rejected (see "Estimated
-  Auction Value" above for the full history); status is PAUSED pending
-  manual calibration data from the user. Historical draft-history salaries
-  were evaluated and explicitly rejected as an input regardless of
-  algorithm — that part is settled even though the algorithm itself isn't.
 - League Analysis/Strategy refinement that weighs free-agent availability at
-  a team's specific position of need (this depends on EAV being settled
-  first, not just league-wide scarcity)
+  a team's specific position of need. EAV is now reviewed and enabled, so
+  this is no longer blocked on that — it's just not built yet.
 
 Do not describe any of these as completed merely because their requirements are
 documented. The local dashboard and pipeline above are completed; do not rebuild
@@ -995,7 +1074,8 @@ determine the EAV."
 ### Explicitly deferred
 
 - Weighing free-agent availability at a team's position of need in the
-  strategy call — needs EAV/draft-history work first, per the user.
+  strategy call — EAV is now reviewed and enabled, but this refinement
+  itself is still unbuilt.
 - Bench depth beyond the 8 starting slots.
 - Contract `Years` remaining (present in the export, not yet surfaced).
 - Any rule that lets budget shift a team's tier/label on its own; for now
@@ -1040,6 +1120,9 @@ determine the EAV."
 - `02_system/database/rk_dynasty_player_availability.csv`
 - `02_system/database/rk_all_player_rankings.csv`
 - `02_system/database/rk_fart_rankings.csv`
+- `02_system/database/player_flags.csv` — user's manual Hot/Cold flags;
+  not a pipeline output, no script writes it except `app.py` itself (see
+  "Hot/Cold player flags"). May not exist if nothing is flagged yet.
 - `02_system/database/source_status.json`
 - `02_system/database/ranking_snapshots/rk_dynasty/`
 
@@ -1173,7 +1256,8 @@ become necessary for the next concrete build:
 - Final hosting provider
 - Whether the hosted environment will persist uploaded roster files directly or
   require durable external storage
-- EAV methodology
+- Whether a TE calibration tab should be added to sharpen EAV's TE decay
+  rate (currently a placeholder mean of QB/RB/WR)
 - League Analysis/Strategy scope
 - Midseason trade-deadline workflows
 
@@ -1196,11 +1280,16 @@ Use this as a regression checklist:
 - Our Score is league-scored Sleeper projected points only.
 - Dynasty ECR is mean of DynastyProcess 1QB and 2QB ECR.
 - Boone QB value is mean of 1QB and 2QB; other positions use PPR.
-- EAV is NOT working yet (5 rejected attempts as of 2026-08-02, status
-  PAUSED pending user's manual calibration in EAV_Manual_Calibration.xlsx —
-  see "Estimated Auction Value" for full history). Historical draft salaries
-  are not comparable across years (cap was raised) and are not used, but
-  that's the only settled part; the current-season algorithm is not.
+- EAV v6 (composite-rank exponential decay) is implemented, reviewed, and
+  enabled in the live dashboard as of 2026-08-02, reverse-engineered from
+  the user's manual calibration in `EAV_Manual_Calibration.xlsx` after 5
+  rejected top-down attempts — see "Estimated Auction Value" for full
+  history. Historical draft salaries are not comparable across years (cap
+  was raised) and are not used — that part was settled before v6 and still
+  is.
+- Hot/Cold player flags (2026-08-02): user-editable, green/red, persisted
+  to `02_system/database/player_flags.csv`, independent of every pipeline
+  script — see "Hot/Cold player flags" for full detail.
 - Rank the complete player population before filtering free agents.
 - K/DST receive position ranks but not Overall Rank.
 - FantasyPros is not an active dependency; its scripts were removed 2026-08-01.

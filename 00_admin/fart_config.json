@@ -8,8 +8,8 @@
   "estimated_auction_value": {
     "enabled": true,
     "show_empty_column": true,
-    "methodology": "vor_ecr_scarcity_v1",
-    "methodology_notes": "See build_eav.py and FART_PROJECT.md. Current-season data only (Our Score, Dynasty ECR, positional scarcity), calibrated to 80% of league remaining cap. Historical draft salaries are not used: the league's cap was raised and all contracts adjusted upward a few years ago, making cross-season dollar figures incomparable."
+    "methodology": "composite_rank_decay_v6",
+    "methodology_notes": "See build_eav.py and FART_PROJECT.md 'Estimated Auction Value' for the full revision history. Current-season data only (Our Score, Dynasty ECR, current rostered salaries). Free agents are ranked against each other (not the full rostered pool) on a composite of Our Score rank and Dynasty ECR rank, then priced by exponential decay from a ceiling anchored to the top of the real rostered salary market -- constants reverse-engineered from the user's manual calibration in 01_input/EAV_Manual_Calibration.xlsx. Enabled 2026-08-02 after user review of sample v6 output; historical draft salaries are not used because the league's cap was raised and all contracts adjusted upward a few years ago, making cross-season dollar figures incomparable."
   },
   "our_score": {
     "definition": "projected_points_under_selected_league_scoring",
@@ -59,6 +59,7 @@
     "Name",
     "Position",
     "NFL Team",
+    "Hot/Cold",
     "Estimated Auction Value",
     "Overall Rank",
     "Position Rank",

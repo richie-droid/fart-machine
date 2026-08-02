@@ -1,4 +1,11 @@
-"""Read-only Streamlit dashboard for the Free Agent Rankings Table."""
+"""Streamlit dashboard for the Free Agent Rankings Table.
+
+Rankings, scores, and EAV are computed by the pipeline and read-only here.
+The one exception is the "Hot/Cold" column: a user-editable manual flag
+persisted to `02_system/database/player_flags.csv`, which no pipeline
+script ever writes to, so it survives projection refreshes and hosted
+redeploys.
+"""
 
 from __future__ import annotations
 
@@ -34,6 +41,14 @@ SCORED_PROJECTIONS_PATH = (
     ROOT / "02_system" / "database" / "rk_current_scored_projections.csv"
 )
 LEAGUE_ANALYSIS_PATH = ROOT / "02_system" / "database" / "league_analysis.csv"
+PLAYER_FLAGS_PATH = ROOT / "02_system" / "database" / "player_flags.csv"
+
+# Lives under 02_system/database (not 00_admin) deliberately: that directory
+# is the one backed by the Railway persistent volume (see start.sh), and
+# nothing in the pipeline (process_source_update.py, build_eav.py, etc.)
+# ever writes to this file, so a user's Hot/Cold calls survive both local
+# projection refreshes and hosted redeploys.
+PLAYER_FLAG_VALUES = ("Hot", "Cold")
 
 LEAGUES = {
     "Raymond Key LoF": {
@@ -48,6 +63,7 @@ DISPLAY_COLUMN_MAP = {
     "name": "Name",
     "position": "Position",
     "nfl_team": "NFL Team",
+    "hot_cold": "Hot/Cold",
     "estimated_auction_value": "Estimated Auction Value",
     "overall_rank": "Overall Rank",
     "position_rank": "Position Rank",
@@ -125,6 +141,45 @@ def load_scored_projections(path_string: str, modified_at: float) -> pd.DataFram
     """Load the canonical component-level scoring dataset."""
     del modified_at
     return pd.read_csv(path_string, dtype=str).fillna("")
+
+
+@st.cache_data(show_spinner=False)
+def load_player_flags(path_string: str, modified_at: float) -> pd.DataFrame:
+    """Load the user's manual Hot/Cold flags, keyed by player_id.
+
+    Only rows with a non-empty flag are kept; the file itself is never
+    written by any pipeline script, so this survives projection refreshes
+    and (via the Railway volume mount on 02_system/database) hosted
+    redeploys.
+    """
+    del modified_at
+    path = Path(path_string)
+    if not path.exists():
+        return pd.DataFrame(columns=["player_id", "flag"])
+    frame = pd.read_csv(path, dtype=str).fillna("")
+    return frame[frame["flag"].isin(PLAYER_FLAG_VALUES)][["player_id", "flag"]]
+
+
+def save_player_flags(flags: pd.DataFrame) -> None:
+    """Atomically overwrite the Hot/Cold flags file with the given rows."""
+    PLAYER_FLAGS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    handle = tempfile.NamedTemporaryFile(
+        mode="w",
+        encoding="utf-8",
+        newline="",
+        suffix=".tmp",
+        prefix="player_flags_",
+        dir=PLAYER_FLAGS_PATH.parent,
+        delete=False,
+    )
+    temp_path = Path(handle.name)
+    try:
+        handle.close()
+        flags.to_csv(temp_path, index=False)
+        os.replace(temp_path, PLAYER_FLAGS_PATH)
+    finally:
+        if temp_path.exists():
+            temp_path.unlink()
 
 
 LEAGUE_ANALYSIS_NUMERIC_COLUMNS = [
@@ -728,7 +783,11 @@ def render_league_analysis(league_config: dict[str, Any]) -> None:
                     st.code(strategy_result["details"], language="text")
 
 
-def build_grid(frame: pd.DataFrame, default_columns: list[str]) -> None:
+def build_grid(
+    frame: pd.DataFrame,
+    default_columns: list[str],
+    existing_flags: pd.DataFrame,
+) -> None:
     available_display = {
         source: label
         for source, label in DISPLAY_COLUMN_MAP.items()
@@ -741,7 +800,7 @@ def build_grid(frame: pd.DataFrame, default_columns: list[str]) -> None:
     }
 
     grid_frame = frame[
-        list(available_display.keys()) + list(available_optional.keys())
+        ["player_id"] + list(available_display.keys()) + list(available_optional.keys())
     ].rename(columns={**available_display, **available_optional})
 
     builder = GridOptionsBuilder.from_dataframe(grid_frame)
@@ -751,9 +810,22 @@ def build_grid(frame: pd.DataFrame, default_columns: list[str]) -> None:
         resizable=True,
         minWidth=105,
     )
+    builder.configure_column("player_id", hide=True)
     builder.configure_column("Name", pinned="left", minWidth=190)
     builder.configure_column("Position", pinned="left", width=105)
     builder.configure_column("NFL Team", width=110)
+    if "Hot/Cold" in grid_frame.columns:
+        builder.configure_column(
+            "Hot/Cold",
+            editable=True,
+            cellEditor="agSelectCellEditor",
+            cellEditorParams={"values": ["", *PLAYER_FLAG_VALUES]},
+            cellClassRules={
+                "flag-hot-cell": "value == 'Hot'",
+                "flag-cold-cell": "value == 'Cold'",
+            },
+            width=110,
+        )
     builder.configure_column("Estimated Auction Value", header_name="EAV", width=95)
     builder.configure_column("Overall Rank", width=125, sort="asc")
     builder.configure_column("Position Rank", width=125)
@@ -793,7 +865,7 @@ def build_grid(frame: pd.DataFrame, default_columns: list[str]) -> None:
     grid_options["animateRows"] = False
     grid_options["suppressCellFocus"] = False
 
-    AgGrid(
+    grid_return = AgGrid(
         grid_frame,
         gridOptions=grid_options,
         height=min(760, max(430, 37 * (len(grid_frame) + 1))),
@@ -801,7 +873,37 @@ def build_grid(frame: pd.DataFrame, default_columns: list[str]) -> None:
         fit_columns_on_grid_load=False,
         allow_unsafe_jscode=False,
         enable_enterprise_modules=False,
+        custom_css={
+            ".flag-hot-cell": {"color": "#3ddc84", "font-weight": "700"},
+            ".flag-cold-cell": {"color": "#ff6b6b", "font-weight": "700"},
+        },
     )
+
+    if "Hot/Cold" not in grid_frame.columns:
+        return
+
+    returned = grid_return.data
+    if returned is None or "player_id" not in returned.columns:
+        return
+
+    current_flags = dict(zip(existing_flags["player_id"], existing_flags["flag"]))
+    updated_flags = dict(current_flags)
+    for player_id, flag_value in zip(returned["player_id"], returned["Hot/Cold"]):
+        flag_value = str(flag_value).strip()
+        if flag_value in PLAYER_FLAG_VALUES:
+            updated_flags[player_id] = flag_value
+        elif player_id in updated_flags:
+            del updated_flags[player_id]
+
+    if updated_flags != current_flags:
+        save_player_flags(
+            pd.DataFrame(
+                {
+                    "player_id": list(updated_flags.keys()),
+                    "flag": list(updated_flags.values()),
+                }
+            )
+        )
 
 
 def render_methodology(
@@ -1131,6 +1233,15 @@ def main() -> None:
     )
     rankings = load_rankings(str(data_path), data_path.stat().st_mtime)
 
+    player_flags_mtime = (
+        PLAYER_FLAGS_PATH.stat().st_mtime if PLAYER_FLAGS_PATH.exists() else 0.0
+    )
+    player_flags = load_player_flags(str(PLAYER_FLAGS_PATH), player_flags_mtime)
+    flag_by_player_id = player_flags.set_index("player_id")["flag"]
+    rankings["hot_cold"] = (
+        rankings["player_id"].map(flag_by_player_id).fillna("")
+    )
+
     fart_status = source_status.get("derived_outputs", {}).get("fart_rankings", {})
     kicker_incomplete = (
         source_status.get("sources", {})
@@ -1196,7 +1307,9 @@ def main() -> None:
         if not selected_positions:
             st.info("Select at least one position to populate the ranking board.")
         else:
-            build_grid(visible_rankings, fart_config["default_columns"])
+            build_grid(
+                visible_rankings, fart_config["default_columns"], player_flags
+            )
 
         render_scoring_validation(
             visible_rankings,
@@ -1207,9 +1320,13 @@ def main() -> None:
         st.caption(
             "Estimated Auction Value predicts what a free agent would fetch in "
             "the upcoming auction, using only current-season data (Our Score, "
-            "Dynasty ECR, and positional scarcity) calibrated to 80% of the "
-            "league's remaining cap space. Historical draft salaries aren't "
-            "used since a past cap change makes them incomparable across years."
+            "Dynasty ECR, and current rostered salaries). Free agents are ranked "
+            "against each other, not the full rostered pool, then priced by "
+            "decay from a ceiling anchored to the top of the real rostered "
+            "salary market. Historical draft salaries aren't used since a past "
+            "cap change makes them incomparable across years. Click a cell in "
+            "Hot/Cold to flag a player yourself — your setting persists "
+            "across projection updates."
         )
 
     with league_analysis_tab:
