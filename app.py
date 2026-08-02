@@ -1251,14 +1251,14 @@ def main() -> None:
     scored_projections_path = league_paths.league_db_path(
         league["league_id"], "scored_projections.csv"
     )
-    required_paths = [
-        data_path,
+    # These three are true prerequisites for this league to be configured at
+    # all -- if missing, that's a setup error worth stopping for.
+    hard_required_paths = [
         FART_CONFIG_PATH,
         SOURCE_STATUS_PATH,
-        scored_projections_path,
         league_config_path,
     ]
-    missing_paths = [path for path in required_paths if not path.exists()]
+    missing_paths = [path for path in hard_required_paths if not path.exists()]
     if missing_paths:
         st.error(
             "The dashboard cannot load because a canonical project file is missing: "
@@ -1274,113 +1274,134 @@ def main() -> None:
     source_status = load_json(
         str(SOURCE_STATUS_PATH), SOURCE_STATUS_PATH.stat().st_mtime
     )
-    rankings = load_rankings(str(data_path), data_path.stat().st_mtime)
-
-    player_flags_path = league_paths.league_db_path(
-        league["league_id"], "player_flags.csv"
-    )
-    player_flags_mtime = (
-        player_flags_path.stat().st_mtime if player_flags_path.exists() else 0.0
-    )
-    player_flags = load_player_flags(str(player_flags_path), player_flags_mtime)
-    flag_by_player_id = player_flags.set_index("player_id")["flag"]
-    rankings["hot_cold"] = (
-        rankings["player_id"].map(flag_by_player_id).fillna("")
-    )
-
-    fart_status = (
-        source_status.get("derived_outputs", {})
-        .get(league["league_id"], {})
-        .get("fart_rankings", {})
-    )
-    kicker_incomplete = (
-        source_status.get("sources", {})
-        .get("sleeper_projections", {})
-        .get("incomplete_kicker_scores", 0)
-    )
 
     render_source_status(source_status, league["league_id"])
     render_roster_management(league)
+
+    # data_path/scored_projections_path are NOT hard-required: a brand-new
+    # league (see docs/adding-a-league.md) or a hosted volume that predates
+    # this league's data legitimately won't have them yet. Render the
+    # source-refresh and roster-upload controls above regardless, so the
+    # user has a way to actually generate this data instead of hitting a
+    # dead page.
+    has_league_data = data_path.exists() and scored_projections_path.exists()
 
     rankings_tab, league_analysis_tab = st.tabs(
         ["Free Agent Rankings", "League Analysis"]
     )
 
     with rankings_tab:
-        st.markdown(
-            '<div class="section-label">RANKING BOARD</div>', unsafe_allow_html=True
-        )
-        filter_column, all_column, context_column = st.columns([2.2, 1, 1.8])
-        with filter_column:
-            selected_positions = st.multiselect(
-                "Positions",
-                options=POSITION_ORDER,
-                default=POSITION_ORDER,
+        if not has_league_data:
+            st.info(
+                f"No rankings have been built yet for {league['league_id']}. "
+                "Upload a roster above (if you haven't yet) and click "
+                "Update All to populate this league's data."
             )
-        with all_column:
-            show_all = st.toggle("Show every free agent", value=False)
-        with context_column:
-            st.caption(
-                "Default view keeps the highest-ranked available players at each "
-                "position. Use the grid's Columns and Filters panels for deeper cuts."
-            )
-
-        visible_rankings = apply_position_limits(
-            rankings,
-            selected_positions,
-            fart_config["default_position_limits"],
-            show_all,
-        )
-
-        projected_count = int(visible_rankings["our_score"].notna().sum())
-        rookie_count = (
-            int(visible_rankings["is_rookie"].fillna(False).sum())
-            if "is_rookie" in visible_rankings
-            else 0
-        )
-        metrics = st.columns(4)
-        metrics[0].metric("Free agents shown", f"{len(visible_rankings):,}")
-        metrics[1].metric("With projections", f"{projected_count:,}")
-        metrics[2].metric("Rookies shown", f"{rookie_count:,}")
-        metrics[3].metric(
-            "Last ranking build",
-            format_timestamp(fart_status.get("last_success_at")).split(" · ")[0],
-        )
-
-        if kicker_incomplete:
-            st.warning(
-                f"Kicker projections are provisional for all {kicker_incomplete} "
-                "projected kickers. Sleeper does not break field-goal attempts out by "
-                "distance, so the current model awards 3 points per projected make."
-            )
-
-        if not selected_positions:
-            st.info("Select at least one position to populate the ranking board.")
         else:
-            build_grid(
-                visible_rankings,
-                fart_config["default_columns"],
-                player_flags,
-                player_flags_path,
+            rankings = load_rankings(str(data_path), data_path.stat().st_mtime)
+
+            player_flags_path = league_paths.league_db_path(
+                league["league_id"], "player_flags.csv"
+            )
+            player_flags_mtime = (
+                player_flags_path.stat().st_mtime
+                if player_flags_path.exists()
+                else 0.0
+            )
+            player_flags = load_player_flags(
+                str(player_flags_path), player_flags_mtime
+            )
+            flag_by_player_id = player_flags.set_index("player_id")["flag"]
+            rankings["hot_cold"] = (
+                rankings["player_id"].map(flag_by_player_id).fillna("")
             )
 
-        render_scoring_validation(
-            visible_rankings,
-            league_config,
-            fart_config,
-        )
-        render_methodology(source_status, fart_status)
-        st.caption(
-            "Estimated Auction Value predicts what a free agent would fetch in "
-            "the upcoming auction, using only current-season data (Our Score, "
-            "Dynasty ECR, and current rostered salaries). Free agents are ranked "
-            "against each other, not the full rostered pool, then priced by "
-            "decay from a ceiling anchored to the top of the real rostered "
-            "salary market. Historical draft salaries aren't used since a past "
-            "cap change makes them incomparable across years. Click a cell in "
-            "Hot/Cold to flag a player yourself — your setting persists "
-            "across projection updates."
-        )
+            fart_status = (
+                source_status.get("derived_outputs", {})
+                .get(league["league_id"], {})
+                .get("fart_rankings", {})
+            )
+            kicker_incomplete = (
+                source_status.get("sources", {})
+                .get("sleeper_projections", {})
+                .get("incomplete_kicker_scores", 0)
+            )
+
+            st.markdown(
+                '<div class="section-label">RANKING BOARD</div>',
+                unsafe_allow_html=True,
+            )
+            filter_column, all_column, context_column = st.columns([2.2, 1, 1.8])
+            with filter_column:
+                selected_positions = st.multiselect(
+                    "Positions",
+                    options=POSITION_ORDER,
+                    default=POSITION_ORDER,
+                )
+            with all_column:
+                show_all = st.toggle("Show every free agent", value=False)
+            with context_column:
+                st.caption(
+                    "Default view keeps the highest-ranked available players at each "
+                    "position. Use the grid's Columns and Filters panels for deeper cuts."
+                )
+
+            visible_rankings = apply_position_limits(
+                rankings,
+                selected_positions,
+                fart_config["default_position_limits"],
+                show_all,
+            )
+
+            projected_count = int(visible_rankings["our_score"].notna().sum())
+            rookie_count = (
+                int(visible_rankings["is_rookie"].fillna(False).sum())
+                if "is_rookie" in visible_rankings
+                else 0
+            )
+            metrics = st.columns(4)
+            metrics[0].metric("Free agents shown", f"{len(visible_rankings):,}")
+            metrics[1].metric("With projections", f"{projected_count:,}")
+            metrics[2].metric("Rookies shown", f"{rookie_count:,}")
+            metrics[3].metric(
+                "Last ranking build",
+                format_timestamp(fart_status.get("last_success_at")).split(" · ")[0],
+            )
+
+            if kicker_incomplete:
+                st.warning(
+                    f"Kicker projections are provisional for all {kicker_incomplete} "
+                    "projected kickers. Sleeper does not break field-goal attempts out by "
+                    "distance, so the current model awards 3 points per projected make."
+                )
+
+            if not selected_positions:
+                st.info("Select at least one position to populate the ranking board.")
+            else:
+                build_grid(
+                    visible_rankings,
+                    fart_config["default_columns"],
+                    player_flags,
+                    player_flags_path,
+                )
+
+            render_scoring_validation(
+                visible_rankings,
+                league_config,
+                fart_config,
+            )
+            render_methodology(source_status, fart_status)
+            st.caption(
+                "Estimated Auction Value predicts what a free agent would fetch in "
+                "the upcoming auction, using only current-season data (Our Score, "
+                "Dynasty ECR, and current rostered salaries). Free agents are ranked "
+                "against each other, not the full rostered pool, then priced by "
+                "decay from a ceiling anchored to the top of the real rostered "
+                "salary market. Historical draft salaries aren't used since a past "
+                "cap change makes them incomparable across years. Click a cell in "
+                "Hot/Cold to flag a player yourself — your setting persists "
+                "across projection updates."
+            )
 
     with league_analysis_tab:
         render_league_analysis(league_config)
