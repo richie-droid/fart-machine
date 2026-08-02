@@ -27,6 +27,7 @@ PIPELINE_SCRIPTS = [
     "build_fart_rankings.py",
     "validate_fart_rankings.py",
     "build_league_analysis.py",
+    "build_eav.py",
 ]
 
 

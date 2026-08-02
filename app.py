@@ -582,31 +582,57 @@ upcoming season:
 - "Balanced": team should make measured moves, neither buying nor selling aggressively
 - "Complete Rebuild": team should sell veteran/win-now assets for future draft capital and youth
 
-Respond with ONLY a JSON object, no other text, in this exact shape:
-{{"label": "All-in" | "Balanced" | "Complete Rebuild", "rationale": "2-3 sentence explanation referencing the team's rank, score, and cap position relative to the league"}}
+Call the submit_strategy tool with your classification and rationale.
 """
+
+    submit_strategy_tool = {
+        "name": "submit_strategy",
+        "description": "Submit the team's classified strategy and rationale.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "label": {
+                    "type": "string",
+                    "enum": list(STRATEGY_LABELS),
+                },
+                "rationale": {
+                    "type": "string",
+                    "description": (
+                        "2-3 sentence explanation referencing the team's rank, "
+                        "score, and cap position relative to the league"
+                    ),
+                },
+            },
+            "required": ["label", "rationale"],
+        },
+    }
 
     try:
         client = anthropic.Anthropic(api_key=api_key)
         response = client.messages.create(
             model="claude-sonnet-5",
             max_tokens=400,
+            tools=[submit_strategy_tool],
+            tool_choice={"type": "tool", "name": "submit_strategy"},
             messages=[{"role": "user", "content": prompt}],
         )
-        raw_text = "".join(
-            block.text for block in response.content if block.type == "text"
-        ).strip()
-        if raw_text.startswith("```"):
-            raw_text = raw_text.strip("`")
-            raw_text = raw_text.split("\n", 1)[1] if "\n" in raw_text else raw_text
-        parsed = json.loads(raw_text)
-        label = str(parsed.get("label", "")).strip()
-        rationale = str(parsed.get("rationale", "")).strip()
+        tool_use_block = next(
+            (block for block in response.content if block.type == "tool_use"),
+            None,
+        )
+        if tool_use_block is None:
+            return {
+                "status": "error",
+                "message": "Claude did not return a strategy classification.",
+                "details": str(response.content),
+            }
+        label = str(tool_use_block.input.get("label", "")).strip()
+        rationale = str(tool_use_block.input.get("rationale", "")).strip()
         if label not in STRATEGY_LABELS or not rationale:
             return {
                 "status": "error",
                 "message": "Claude returned an unexpected response format.",
-                "details": raw_text,
+                "details": str(tool_use_block.input),
             }
         return {"status": "success", "label": label, "rationale": rationale}
     except anthropic.AnthropicError as exc:
@@ -615,7 +641,7 @@ Respond with ONLY a JSON object, no other text, in this exact shape:
             "message": "Strategy analysis request failed.",
             "details": str(exc),
         }
-    except (json.JSONDecodeError, KeyError, AttributeError, ValueError) as exc:
+    except (KeyError, AttributeError, ValueError) as exc:
         return {
             "status": "error",
             "message": "Claude returned a response that could not be parsed.",
@@ -1179,8 +1205,11 @@ def main() -> None:
         )
         render_methodology(source_status, fart_status)
         st.caption(
-            "EAV is intentionally blank in this phase. Rankings are informational "
-            "and do not yet include league strategy or auction recommendations."
+            "Estimated Auction Value predicts what a free agent would fetch in "
+            "the upcoming auction, using only current-season data (Our Score, "
+            "Dynasty ECR, and positional scarcity) calibrated to 80% of the "
+            "league's remaining cap space. Historical draft salaries aren't "
+            "used since a past cap change makes them incomparable across years."
         )
 
     with league_analysis_tab:

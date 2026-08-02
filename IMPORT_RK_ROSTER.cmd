@@ -64,6 +64,16 @@ if errorlevel 1 (
     exit /b 1
 )
 
+echo Building estimated auction values...
+"%PYTHON%" 02_system\scripts\build_eav.py
+
+if errorlevel 1 (
+    echo.
+    echo EAV build failed.
+    pause
+    exit /b 1
+)
+
 echo.
 echo RK roster, availability, crosswalk, and FART rankings updated successfully.
 pause

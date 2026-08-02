@@ -74,9 +74,9 @@
   },
   "derived_outputs": {
     "fart_rankings": {
-      "last_attempt_at": "2026-08-01T12:47:26",
+      "last_attempt_at": "2026-08-02T07:44:05",
       "last_attempt_status": "success",
-      "last_success_at": "2026-08-01T12:47:26",
+      "last_success_at": "2026-08-02T07:44:05",
       "last_error": "",
       "league_id": "rk_dynasty",
       "rank_scope": "all_players_with_our_score",
@@ -99,9 +99,9 @@
       "fart_path": "02_system/database/rk_fart_rankings.csv"
     },
     "league_analysis": {
-      "last_attempt_at": "2026-08-01T12:47:28",
+      "last_attempt_at": "2026-08-02T07:44:07",
       "last_attempt_status": "success",
-      "last_success_at": "2026-08-01T12:47:28",
+      "last_success_at": "2026-08-02T07:44:07",
       "last_error": "",
       "league_id": "rk_dynasty",
       "team_count": 12,
@@ -109,6 +109,34 @@
       "offensive_slots_evaluated": 8,
       "teams_with_underfilled_starters": 3,
       "league_analysis_path": "02_system/database/league_analysis.csv"
+    },
+    "eav": {
+      "last_attempt_at": "2026-08-02T07:44:08",
+      "last_attempt_status": "success",
+      "last_success_at": "2026-08-02T07:44:08",
+      "last_error": "",
+      "methodology": "vor_ecr_scarcity_v1",
+      "cap_reserve_fraction": 0.8,
+      "total_pool": 1166.4,
+      "players_valued": 24,
+      "position_demand": {
+        "QB": 15.0,
+        "RB": 31.0,
+        "WR": 31.0,
+        "TE": 19.0
+      },
+      "position_replacement_score": {
+        "QB": 213.94,
+        "RB": 158.1,
+        "WR": 168.2,
+        "TE": 123.4
+      },
+      "position_scarcity_multiplier": {
+        "QB": 1.008,
+        "RB": 1.19,
+        "WR": 1.35,
+        "TE": 0.75
+      }
     }
   }
 }

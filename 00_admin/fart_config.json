@@ -6,8 +6,10 @@
   "player_pool": "players_not_present_in_uploaded_league_roster",
   "roster_refresh_method": "manual_csv_upload",
   "estimated_auction_value": {
-    "enabled": false,
-    "show_empty_column": true
+    "enabled": true,
+    "show_empty_column": true,
+    "methodology": "vor_ecr_scarcity_v1",
+    "methodology_notes": "See build_eav.py and FART_PROJECT.md. Current-season data only (Our Score, Dynasty ECR, positional scarcity), calibrated to 80% of league remaining cap. Historical draft salaries are not used: the league's cap was raised and all contracts adjusted upward a few years ago, making cross-season dollar figures incomparable."
   },
   "our_score": {
     "definition": "projected_points_under_selected_league_scoring",

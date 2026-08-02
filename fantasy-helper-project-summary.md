@@ -227,7 +227,9 @@ Default column order:
 14. Age
 15. Experience
 
-Estimated Auction Value remains visible but blank in the first deliverable.
+Estimated Auction Value is implemented as of 2026-08-02 (see FART_PROJECT.md
+"Estimated Auction Value" for the v1 methodology); it was blank through the
+first deliverable.
 
 The table must allow columns to be:
 
@@ -280,8 +282,9 @@ product.
 - League analysis
 - Strategy recommendations
 - Trade-deadline analysis
-- Working Estimated Auction Value calculations
-- Age or scarcity adjustments
+- Working Estimated Auction Value calculations (implemented 2026-08-02; no
+  longer out of scope)
+- Age or scarcity adjustments (scarcity is now part of EAV; age is not)
 - Automatic League Tycoon integration
 - Authentication and access control
 
