@@ -128,12 +128,17 @@ def process_source_update(
     )
     pipeline = [
         (source_config["updater"], updater_arguments),
-        (source_config["validator"], league_args),
         (
             "import_league_tycoon_roster.py",
             (str(current_roster_path), "--league", league_id),
         ),
         ("build_player_source_crosswalk.py", ("--league", league_id)),
+        # The validator cross-checks coverage against this league's
+        # crosswalk, so it must run after the crosswalk rebuild above --
+        # not before, or it fails outright on a league whose crosswalk
+        # hasn't been built yet (a brand-new league, or a hosted volume
+        # seeded before this league existed).
+        (source_config["validator"], league_args),
         ("build_fart_rankings.py", ("--league", league_id)),
         ("validate_fart_rankings.py", ("--league", league_id)),
         ("build_league_analysis.py", ("--league", league_id)),
@@ -177,7 +182,15 @@ def process_source_update(
 def process_all_sources(
     cache_only: bool, league_id: str
 ) -> tuple[int, dict[str, Any]]:
-    """Refresh every active source independently, then rebuild FART once."""
+    """Refresh every active source, rebuild the crosswalk once, then validate
+    each source and rebuild FART once.
+
+    Crosswalk rebuild has to happen between "run every updater" and "run
+    every validator": each source's validator cross-checks its coverage
+    against this league's crosswalk, so validating before the crosswalk
+    reflects the just-updated source data (or before it exists at all, for
+    a brand-new league or freshly seeded hosted volume) fails outright.
+    """
     started_at = datetime.now().isoformat(timespec="seconds")
     current_roster_path = league_paths.league_roster_dir(league_id) / "current_roster.csv"
     if not current_roster_path.exists():
@@ -188,8 +201,9 @@ def process_all_sources(
             "sources": [],
         }
     source_results: list[dict[str, Any]] = []
-    successful_sources = 0
 
+    # Phase 1: run every updater. A source that fails here is done -- no
+    # fresh data for its validator to check later.
     for source_key, source_config in SOURCE_PIPELINES.items():
         league_args = ("--league", league_id)
         updater_league_args = (
@@ -212,31 +226,16 @@ def process_all_sources(
                     "details": updater_step["stdout"] or updater_step["stderr"],
                 }
             )
-            continue
-
-        validator_step = run_python_script(source_config["validator"], *league_args)
-        if validator_step["return_code"] != 0:
+        else:
             source_results.append(
                 {
                     "source": source_key,
                     "source_label": source_config["label"],
-                    "status": "error",
-                    "failed_step": source_config["validator"],
-                    "details": validator_step["stdout"] or validator_step["stderr"],
+                    "status": "updated",
                 }
             )
-            continue
 
-        successful_sources += 1
-        source_results.append(
-            {
-                "source": source_key,
-                "source_label": source_config["label"],
-                "status": "success",
-            }
-        )
-
-    if successful_sources == 0:
+    if not any(result["status"] == "updated" for result in source_results):
         for result in source_results:
             result.update(
                 status_snapshot(
@@ -256,12 +255,79 @@ def process_all_sources(
             "sources": source_results,
         }
 
-    downstream_pipeline = [
+    # Phase 2: rebuild the roster/crosswalk once, now that whichever
+    # sources succeeded have fresh data on disk.
+    crosswalk_pipeline = [
         (
             "import_league_tycoon_roster.py",
             (str(current_roster_path), "--league", league_id),
         ),
         ("build_player_source_crosswalk.py", ("--league", league_id)),
+    ]
+    for script_name, arguments in crosswalk_pipeline:
+        step = run_python_script(script_name, *arguments)
+        if step["return_code"] != 0:
+            for result in source_results:
+                result.update(
+                    status_snapshot(
+                        result["source"],
+                        SOURCE_PIPELINES[result["source"]],
+                        league_id,
+                    )
+                )
+            return 1, {
+                "status": "error",
+                "message": (
+                    "Source updates completed, but the shared crosswalk "
+                    f"rebuild stopped during {script_name}."
+                ),
+                "processed_at": started_at,
+                "cache_only": cache_only,
+                "failed_step": script_name,
+                "details": step["stdout"] or step["stderr"],
+                "sources": source_results,
+            }
+
+    # Phase 3: validate each source that updated successfully, now that the
+    # crosswalk reflects current data.
+    successful_sources = 0
+    for result in source_results:
+        if result["status"] != "updated":
+            continue
+        source_config = SOURCE_PIPELINES[result["source"]]
+        validator_step = run_python_script(
+            source_config["validator"], "--league", league_id
+        )
+        if validator_step["return_code"] != 0:
+            result["status"] = "error"
+            result["failed_step"] = source_config["validator"]
+            result["details"] = validator_step["stdout"] or validator_step["stderr"]
+        else:
+            result["status"] = "success"
+            successful_sources += 1
+
+    if successful_sources == 0:
+        for result in source_results:
+            result.update(
+                status_snapshot(
+                    result["source"],
+                    SOURCE_PIPELINES[result["source"]],
+                    league_id,
+                )
+            )
+        return 1, {
+            "status": "error",
+            "message": (
+                "No source refresh passed validation. FART was not rebuilt "
+                "and the last successful canonical data remains available."
+            ),
+            "processed_at": started_at,
+            "cache_only": cache_only,
+            "sources": source_results,
+        }
+
+    # Phase 4: rebuild FART once from whichever sources are now valid.
+    downstream_pipeline = [
         ("build_fart_rankings.py", ("--league", league_id)),
         ("validate_fart_rankings.py", ("--league", league_id)),
         ("build_league_analysis.py", ("--league", league_id)),

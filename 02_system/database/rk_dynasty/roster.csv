@@ -1,183 +1,183 @@
 league_id,fantasy_team,player_name,normalized_name,position_raw,position,nfl_team,real_salary,source,source_file,imported_at,player_id,match_status
-rk_dynasty,SquishyCommishy,Josh Allen,josh allen,QB,QB,BUF,67.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,josh_allen_qb,exact_name_position
-rk_dynasty,Natures Pistons,Jonathan Taylor,jonathan taylor,RB,RB,IND,61.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,jonathan_taylor_rb,exact_name_position
-rk_dynasty,Natures Pistons,Patrick Mahomes,patrick mahomes,QB,QB,KC,59.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,patrick_mahomes_qb,exact_name_position
-rk_dynasty,SquishyCommishy,Christian McCaffrey,christian mccaffrey,RB,RB,SF,57.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,christian_mccaffrey_rb,exact_name_position
-rk_dynasty,Stumbling To 1st,Kyren Williams,kyren williams,RB,RB,LAR,54.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,kyren_williams_rb,exact_name_position
-rk_dynasty,Natures Pistons,A.J. Brown,a j brown,WR,WR,NE,40.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,a_j_brown_wr,exact_name_position
-rk_dynasty,Going Broke,Justin Jefferson,justin jefferson,WR,WR,MIN,37.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,justin_jefferson_wr,exact_name_position
-rk_dynasty,I’m 2 Old 4 This Sh!t,Justin Fields,justin fields,QB,QB,KC,31.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,justin_fields_qb,exact_name_position
-rk_dynasty,Jtopia Football Club,DJ Moore,dj moore,WR,WR,BUF,30.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,dj_moore_wr,exact_name_position
-rk_dynasty,Going Broke,Aaron Jones Sr.,aaron jones,RB,RB,MIN,28.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,aaron_jones_rb,exact_name_position
-rk_dynasty,Team 5,Jacory Croskey-Merritt,jacory croskey merritt,RB,RB,WAS,28.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,jacory_croskey_merritt_rb,exact_name_position
-rk_dynasty,I’m 2 Old 4 This Sh!t,George Kittle,george kittle,TE,TE,SF,27.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,george_kittle_te,exact_name_position
-rk_dynasty,Natures Pistons,Terry McLaurin,terry mclaurin,WR,WR,WAS,26.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,terry_mclaurin_wr,exact_name_position
-rk_dynasty,R.Y.E.,Tee Higgins,tee higgins,WR,WR,CIN,25.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,tee_higgins_wr,exact_name_position
-rk_dynasty,Stumbling To 1st,Chris Godwin Jr.,chris godwin,WR,WR,TB,23.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,chris_godwin_wr,exact_name_position
-rk_dynasty,Natures Pistons,David Montgomery,david montgomery,RB,RB,HOU,21.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,david_montgomery_rb,exact_name_position
-rk_dynasty,Stumbling To 1st,Baker Mayfield,baker mayfield,QB,QB,TB,21.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,baker_mayfield_qb,exact_name_position
-rk_dynasty,Stumbling To 1st,Chase Brown,chase brown,RB,RB,CIN,20.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,chase_brown_rb,exact_name_position
-rk_dynasty,Concussion Protocol,Jordan Mason,jordan mason,RB,RB,MIN,20.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,jordan_mason_rb,exact_name_position
-rk_dynasty,SquishyCommishy,Jaylen Waddle,jaylen waddle,WR,WR,DEN,19.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,jaylen_waddle_wr,exact_name_position
-rk_dynasty,Jtopia Football Club,Quinshon Judkins,quinshon judkins,RB,RB,CLE,19.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,quinshon_judkins_rb,exact_name_position
-rk_dynasty,Stumbling To 1st,Rico Dowdle,rico dowdle,RB,RB,PIT,17.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,rico_dowdle_rb,exact_name_position
-rk_dynasty,I’m 2 Old 4 This Sh!t,Jerome Ford,jerome ford,RB,RB,WAS,16.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,jerome_ford_rb,exact_name_position
-rk_dynasty,Going Broke,Trevor Lawrence,trevor lawrence,QB,QB,JAX,15.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,trevor_lawrence_qb,exact_name_position
-rk_dynasty,Team 5,Travis Etienne Jr.,travis etienne,RB,RB,NO,14.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,travis_etienne_rb,exact_name_position
-rk_dynasty,Stumbling To 1st,Ja'Marr Chase,ja marr chase,WR,WR,CIN,13.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,ja_marr_chase_wr,exact_name_position
-rk_dynasty,SquishyCommishy,CeeDee Lamb,ceedee lamb,WR,WR,DAL,13.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,ceedee_lamb_wr,exact_name_position
-rk_dynasty,Team 5,Ashton Jeanty,ashton jeanty,RB,RB,LV,12.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,ashton_jeanty_rb,exact_name_position
-rk_dynasty,True Alphas,Caleb Williams,caleb williams,QB,QB,CHI,12.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,caleb_williams_qb,exact_name_position
-rk_dynasty,Stumbling To 1st,Cole Kmet,cole kmet,TE,TE,CHI,12.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,cole_kmet_te,exact_name_position
-rk_dynasty,True Alphas,Bijan Robinson,bijan robinson,RB,RB,ATL,11.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,bijan_robinson_rb,exact_name_position
-rk_dynasty,I’m 2 Old 4 This Sh!t,Omarion Hampton,omarion hampton,RB,RB,LAC,11.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,omarion_hampton_rb,exact_name_position
-rk_dynasty,Concussion Protocol,Breece Hall,breece hall,RB,RB,NYJ,11.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,breece_hall_rb,exact_name_position
-rk_dynasty,Team 5,Malik Nabers,malik nabers,WR,WR,NYG,11.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,malik_nabers_wr,exact_name_position
-rk_dynasty,Concussion Protocol,Tetairoa McMillan,tetairoa mcmillan,WR,WR,CAR,11.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,tetairoa_mcmillan_wr,exact_name_position
-rk_dynasty,Concussion Protocol,Joe Burrow,joe burrow,QB,QB,CIN,11.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,joe_burrow_qb,exact_name_position
-rk_dynasty,Going Broke,Marvin Harrison Jr.,marvin harrison,WR,WR,ARI,11.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,marvin_harrison_wr,exact_name_position
-rk_dynasty,Concussion Protocol,Jahmyr Gibbs,jahmyr gibbs,RB,RB,DET,10.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,jahmyr_gibbs_rb,exact_name_position
-rk_dynasty,I’m 2 Old 4 This Sh!t,Drake London,drake london,WR,WR,ATL,10.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,drake_london_wr,exact_name_position
-rk_dynasty,R.Y.E.,Kenneth Walker III,kenneth walker,RB,RB,KC,10.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,kenneth_walker_rb,exact_name_position
-rk_dynasty,True Alphas,Dalton Schultz,dalton schultz,TE,TE,HOU,10.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,dalton_schultz_te,exact_name_position
-rk_dynasty,I’m 2 Old 4 This Sh!t,Anthony Richardson Sr.,anthony richardson,QB,QB,IND,10.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,anthony_richardson_qb,exact_name_position
-rk_dynasty,Jtopia Football Club,Brock Bowers,brock bowers,TE,TE,LV,9.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,brock_bowers_te,exact_name_position
-rk_dynasty,R.Y.E.,Emeka Egbuka,emeka egbuka,WR,WR,TB,9.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,emeka_egbuka_wr,exact_name_position
-rk_dynasty,Going Broke,TreVeyon Henderson,treveyon henderson,RB,RB,NE,9.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,treveyon_henderson_rb,exact_name_position
-rk_dynasty,Stumbling To 1st,D'Andre Swift,d andre swift,RB,RB,CHI,9.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,d_andre_swift_rb,exact_name_position
-rk_dynasty,Concussion Protocol,Rome Odunze,rome odunze,WR,WR,CHI,9.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,rome_odunze_wr,exact_name_position
-rk_dynasty,LGBTQBranson+,Jayden Daniels,jayden daniels,QB,QB,WAS,9.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,jayden_daniels_qb,exact_name_position
-rk_dynasty,Natures Pistons,Tucker Kraft,tucker kraft,TE,TE,GB,9.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,tucker_kraft_te,exact_name_position
-rk_dynasty,LGBTQBranson+,Travis Hunter,travis hunter,"WR,CB",WR,JAX,9.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,travis_hunter_wr,exact_name_position
-rk_dynasty,Concussion Protocol,Jaxon Smith-Njigba,jaxon smith njigba,WR,WR,SEA,8.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,jaxon_smith_njigba_wr,exact_name_position
-rk_dynasty,LGBTQBranson+,Garrett Wilson,garrett wilson,WR,WR,NYJ,8.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,garrett_wilson_wr,exact_name_position
-rk_dynasty,True Alphas,Jordan Addison,jordan addison,WR,WR,MIN,8.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,jordan_addison_wr,exact_name_position
-rk_dynasty,I’m 2 Old 4 This Sh!t,Matthew Golden,matthew golden,WR,WR,GB,8.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,matthew_golden_wr,exact_name_position
-rk_dynasty,Team 5,Jordan Love,jordan love,QB,QB,GB,8.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,jordan_love_qb,exact_name_position
-rk_dynasty,Stumbling To 1st,Bryce Young,bryce young,QB,QB,CAR,8.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,bryce_young_qb,exact_name_position
-rk_dynasty,True Alphas,Treylon Burks,treylon burks,WR,WR,WAS,8.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,treylon_burks_wr,exact_name_position
-rk_dynasty,True Alphas,James Cook III,james cook,RB,RB,BUF,7.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,james_cook_rb,exact_name_position
-rk_dynasty,LGBTQBranson+,George Pickens,george pickens,WR,WR,DAL,7.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,george_pickens_wr,exact_name_position
-rk_dynasty,Stumbling To 1st,Chris Olave,chris olave,WR,WR,NO,7.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,chris_olave_wr,exact_name_position
-rk_dynasty,Jtopia Football Club,Zay Flowers,zay flowers,WR,WR,BAL,7.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,zay_flowers_wr,exact_name_position
-rk_dynasty,Jtopia Football Club,Jameson Williams,jameson williams,WR,WR,DET,7.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,jameson_williams_wr,exact_name_position
-rk_dynasty,Concussion Protocol,Drake Maye,drake maye,QB,QB,NE,7.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,drake_maye_qb,exact_name_position
-rk_dynasty,R.Y.E.,Brian Thomas Jr.,brian thomas,WR,WR,JAX,7.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,brian_thomas_wr,exact_name_position
-rk_dynasty,R.Y.E.,RJ Harvey,rj harvey,RB,RB,DEN,7.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,rj_harvey_rb,exact_name_position
-rk_dynasty,I’m 2 Old 4 This Sh!t,Quentin Johnston,quentin johnston,WR,WR,LAC,7.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,quentin_johnston_wr,exact_name_position
-rk_dynasty,Going Broke,Jonathon Brooks,jonathon brooks,RB,RB,CAR,7.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,jonathon_brooks_rb,exact_name_position
-rk_dynasty,Concussion Protocol,Xavier Worthy,xavier worthy,WR,WR,KC,7.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,xavier_worthy_wr,exact_name_position
-rk_dynasty,Going Broke,Zach Charbonnet,zach charbonnet,RB,RB,SEA,7.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,zach_charbonnet_rb,exact_name_position
-rk_dynasty,True Alphas,C.J. Stroud,c j stroud,QB,QB,HOU,7.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,c_j_stroud_qb,exact_name_position
-rk_dynasty,R.Y.E.,Cam Ward,cam ward,QB,QB,TEN,7.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,cam_ward_qb,exact_name_position
-rk_dynasty,Stumbling To 1st,DeAndre Hopkins,deandre hopkins,WR,WR,,7.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,deandre_hopkins_wr,exact_name_position
-rk_dynasty,I’m 2 Cold 4 This Shirt,Colston Loveland,colston loveland,TE,TE,CHI,6.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,colston_loveland_te,exact_name_position
-rk_dynasty,I’m 2 Old 4 This Sh!t,Ladd McConkey,ladd mcconkey,WR,WR,LAC,6.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,ladd_mcconkey_wr,exact_name_position
-rk_dynasty,SquishyCommishy,Tyler Warren,tyler warren,TE,TE,IND,6.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,tyler_warren_te,exact_name_position
-rk_dynasty,Jtopia Football Club,Jaylen Warren,jaylen warren,RB,RB,PIT,6.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,jaylen_warren_rb,exact_name_position
-rk_dynasty,Natures Pistons,Christian Kirk,christian kirk,WR,WR,SF,6.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,christian_kirk_wr,exact_name_position
-rk_dynasty,Jtopia Football Club,Trey Benson,trey benson,RB,RB,ARI,6.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,trey_benson_rb,exact_name_position
-rk_dynasty,I’m 2 Cold 4 This Shirt,Keon Coleman,keon coleman,WR,WR,BUF,6.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,keon_coleman_wr,exact_name_position
-rk_dynasty,Stumbling To 1st,Evan Engram,evan engram,TE,TE,DEN,6.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,evan_engram_te,exact_name_position
-rk_dynasty,Going Broke,Alexander Mattison,alexander mattison,RB,RB,,6.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,alexander_mattison_rb,exact_name_position
-rk_dynasty,Stumbling To 1st,Ja'Lynn Polk,ja lynn polk,WR,WR,NO,6.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,ja_lynn_polk_wr,exact_name_position
-rk_dynasty,I’m 2 Old 4 This Sh!t,Dalton Kincaid,dalton kincaid,TE,TE,BUF,5.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,dalton_kincaid_te,exact_name_position
-rk_dynasty,I’m 2 Cold 4 This Shirt,Brian Robinson Jr.,brian robinson,RB,RB,ATL,5.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,brian_robinson_rb,exact_name_position
-rk_dynasty,LGBTQBranson+,Kendre Miller,kendre miller,RB,RB,NO,5.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,kendre_miller_rb,exact_name_position
-rk_dynasty,R.Y.E.,Marvin Mims Jr.,marvin mims,WR,WR,DEN,5.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,marvin_mims_wr,exact_name_position
-rk_dynasty,SquishyCommishy,De'Von Achane,de von achane,RB,RB,MIA,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,de_von_achane_rb,exact_name_position
-rk_dynasty,Concussion Protocol,Nico Collins,nico collins,WR,WR,HOU,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,nico_collins_wr,exact_name_position
-rk_dynasty,Going Broke,Rashee Rice,rashee rice,WR,WR,KC,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,rashee_rice_wr,exact_name_position
-rk_dynasty,Going Broke,Cam Skattebo,cam skattebo,RB,RB,NYG,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,cam_skattebo_rb,exact_name_position
-rk_dynasty,Team 5,Luther Burden III,luther burden,WR,WR,CHI,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,luther_burden_wr,exact_name_position
-rk_dynasty,R.Y.E.,Bhayshul Tuten,bhayshul tuten,RB,RB,JAX,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,bhayshul_tuten_rb,exact_name_position
-rk_dynasty,Concussion Protocol,Sam LaPorta,sam laporta,TE,TE,DET,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,sam_laporta_te,exact_name_position
-rk_dynasty,Jtopia Football Club,Jaxson Dart,jaxson dart,QB,QB,NYG,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,jaxson_dart_qb,exact_name_position
-rk_dynasty,Team 5,Kyle Monangai,kyle monangai,RB,RB,CHI,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,kyle_monangai_rb,exact_name_position
-rk_dynasty,I’m 2 Old 4 This Sh!t,Wan'Dale Robinson,wan dale robinson,WR,WR,TEN,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,wan_dale_robinson_wr,exact_name_position
-rk_dynasty,True Alphas,Ricky Pearsall,ricky pearsall,WR,WR,SF,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,ricky_pearsall_wr,exact_name_position
-rk_dynasty,Concussion Protocol,Blake Corum,blake corum,RB,RB,LAR,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,blake_corum_rb,exact_name_position
-rk_dynasty,I’m 2 Old 4 This Sh!t,Rachaad White,rachaad white,RB,RB,WAS,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,rachaad_white_rb,exact_name_position
-rk_dynasty,Going Broke,Bo Nix,bo nix,QB,QB,DEN,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,bo_nix_qb,exact_name_position
-rk_dynasty,R.Y.E.,Jayden Reed,jayden reed,WR,WR,GB,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,jayden_reed_wr,exact_name_position
-rk_dynasty,True Alphas,Josh Downs,josh downs,WR,WR,IND,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,josh_downs_wr,exact_name_position
-rk_dynasty,R.Y.E.,Romeo Doubs,romeo doubs,WR,WR,NE,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,romeo_doubs_wr,exact_name_position
-rk_dynasty,I’m 2 Cold 4 This Shirt,Jayden Higgins,jayden higgins,WR,WR,HOU,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,jayden_higgins_wr,exact_name_position
-rk_dynasty,Jtopia Football Club,Kyler Murray,kyler murray,QB,QB,MIN,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,kyler_murray_qb,exact_name_position
-rk_dynasty,Stumbling To 1st,Tyler Allgeier,tyler allgeier,RB,RB,ARI,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,tyler_allgeier_rb,exact_name_position
-rk_dynasty,Team 5,Tyjae Spears,tyjae spears,RB,RB,TEN,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,tyjae_spears_rb,exact_name_position
-rk_dynasty,SquishyCommishy,Isiah Pacheco,isiah pacheco,RB,RB,DET,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,isiah_pacheco_rb,exact_name_position
-rk_dynasty,Concussion Protocol,Dylan Sampson,dylan sampson,RB,RB,CLE,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,dylan_sampson_rb,exact_name_position
-rk_dynasty,Concussion Protocol,Tank Bigsby,tank bigsby,RB,RB,PHI,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,tank_bigsby_rb,exact_name_position
-rk_dynasty,I’m 2 Old 4 This Sh!t,Braelon Allen,braelon allen,RB,RB,NYJ,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,braelon_allen_rb,exact_name_position
-rk_dynasty,I’m 2 Old 4 This Sh!t,Tre' Harris,tre harris,WR,WR,LAC,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,tre_harris_wr,exact_name_position
-rk_dynasty,R.Y.E.,Adonai Mitchell,adonai mitchell,WR,WR,NYJ,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,adonai_mitchell_wr,exact_name_position
-rk_dynasty,Stumbling To 1st,Sean Tucker,sean tucker,RB,RB,TB,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,sean_tucker_rb,exact_name_position
-rk_dynasty,Team 5,Minnesota Vikings,minnesota vikings,DST,DST,MIN,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,minnesota_vikings_dst,exact_name_position
-rk_dynasty,Concussion Protocol,Michael Penix Jr.,michael penix,QB,QB,ATL,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,michael_penix_qb,exact_name_position
-rk_dynasty,I’m 2 Cold 4 This Shirt,Jaylin Noel,jaylin noel,WR,WR,HOU,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,jaylin_noel_wr,exact_name_position
-rk_dynasty,SquishyCommishy,Mason Taylor,mason taylor,TE,TE,NYJ,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,mason_taylor_te,exact_name_position
-rk_dynasty,True Alphas,Pat Bryant,pat bryant,WR,WR,DEN,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,pat_bryant_wr,exact_name_position
-rk_dynasty,Jtopia Football Club,Jack Bech,jack bech,WR,WR,LV,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,jack_bech_wr,exact_name_position
-rk_dynasty,LGBTQBranson+,Kyle Williams,kyle williams,WR,WR,NE,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,kyle_williams_wr,exact_name_position
-rk_dynasty,LGBTQBranson+,J.J. McCarthy,j j mccarthy,QB,QB,MIN,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,j_j_mccarthy_qb,exact_name_position
-rk_dynasty,True Alphas,Michael Mayer,michael mayer,TE,TE,LV,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,michael_mayer_te,exact_name_position
-rk_dynasty,Team 5,Jalen Tolbert,jalen tolbert,WR,WR,MIA,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,jalen_tolbert_wr,exact_name_position
-rk_dynasty,Concussion Protocol,Jahan Dotson,jahan dotson,WR,WR,ATL,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,jahan_dotson_wr,exact_name_position
-rk_dynasty,Natures Pistons,New Orleans Saints,new orleans saints,DST,DST,NO,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,new_orleans_saints_dst,exact_name_position
-rk_dynasty,Natures Pistons,Roschon Johnson,roschon johnson,RB,RB,CHI,4.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,roschon_johnson_rb,exact_name_position
-rk_dynasty,I’m 2 Cold 4 This Shirt,Isaiah Likely,isaiah likely,TE,TE,NYG,3.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,isaiah_likely_te,exact_name_position
-rk_dynasty,Concussion Protocol,Philadelphia Eagles,philadelphia eagles,DST,DST,PHI,3.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,philadelphia_eagles_dst,exact_name_position
-rk_dynasty,R.Y.E.,Brandon Aubrey,brandon aubrey,K,K,DAL,3.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,brandon_aubrey_k,exact_name_position
-rk_dynasty,Stumbling To 1st,Jaleel McLaughlin,jaleel mclaughlin,RB,RB,DEN,3.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,jaleel_mclaughlin_rb,exact_name_position
-rk_dynasty,Stumbling To 1st,Puka Nacua,puka nacua,WR,WR,LAR,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,puka_nacua_wr,exact_name_position
-rk_dynasty,SquishyCommishy,Amon-Ra St. Brown,amon ra st brown,WR,WR,DET,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,amon_ra_st_brown_wr,exact_name_position
-rk_dynasty,Concussion Protocol,Trey McBride,trey mcbride,TE,TE,ARI,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,trey_mcbride_te,exact_name_position
-rk_dynasty,Stumbling To 1st,Harold Fannin Jr.,harold fannin,TE,TE,CLE,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,harold_fannin_te,exact_name_position
-rk_dynasty,I’m 2 Cold 4 This Shirt,Jalen Hurts,jalen hurts,QB,QB,PHI,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,jalen_hurts_qb,exact_name_position
-rk_dynasty,R.Y.E.,Chuba Hubbard,chuba hubbard,RB,RB,CAR,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,chuba_hubbard_rb,exact_name_position
-rk_dynasty,Concussion Protocol,Rhamondre Stevenson,rhamondre stevenson,RB,RB,NE,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,rhamondre_stevenson_rb,exact_name_position
-rk_dynasty,R.Y.E.,Michael Wilson,michael wilson,WR,WR,ARI,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,michael_wilson_wr,exact_name_position
-rk_dynasty,True Alphas,Michael Pittman Jr.,michael pittman,WR,WR,PIT,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,michael_pittman_wr,exact_name_position
-rk_dynasty,I’m 2 Cold 4 This Shirt,Brock Purdy,brock purdy,QB,QB,SF,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,brock_purdy_qb,exact_name_position
-rk_dynasty,I’m 2 Old 4 This Sh!t,Tyrone Tracy Jr.,tyrone tracy,RB,RB,NYG,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,tyrone_tracy_rb,exact_name_position
-rk_dynasty,I’m 2 Cold 4 This Shirt,Jalen McMillan,jalen mcmillan,WR,WR,TB,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,jalen_mcmillan_wr,exact_name_position
-rk_dynasty,Going Broke,Ray Davis,ray davis,RB,RB,BUF,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,ray_davis_rb,exact_name_position
-rk_dynasty,SquishyCommishy,Brandon Aiyuk,brandon aiyuk,WR,WR,SF,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,brandon_aiyuk_wr,exact_name_position
-rk_dynasty,I’m 2 Cold 4 This Shirt,Terrance Ferguson,terrance ferguson,TE,TE,LAR,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,terrance_ferguson_te,exact_name_position
-rk_dynasty,True Alphas,Tank Dell,tank dell,WR,WR,HOU,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,tank_dell_wr,exact_name_position
-rk_dynasty,Concussion Protocol,Jaydon Blue,jaydon blue,RB,RB,DAL,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,jaydon_blue_rb,exact_name_position
-rk_dynasty,I’m 2 Old 4 This Sh!t,Shedeur Sanders,shedeur sanders,QB,QB,CLE,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,shedeur_sanders_qb,exact_name_position
-rk_dynasty,SquishyCommishy,Dontayvion Wicks,dontayvion wicks,WR,WR,PHI,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,dontayvion_wicks_wr,exact_name_position
-rk_dynasty,Going Broke,Kansas City Chiefs,kansas city chiefs,DST,DST,KC,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,kansas_city_chiefs_dst,exact_name_position
-rk_dynasty,LGBTQBranson+,Elic Ayomanor,elic ayomanor,WR,WR,TEN,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,elic_ayomanor_wr,exact_name_position
-rk_dynasty,Going Broke,Jarquez Hunter,jarquez hunter,RB,RB,LAR,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,jarquez_hunter_rb,exact_name_position
-rk_dynasty,I’m 2 Old 4 This Sh!t,Calvin Austin III,calvin austin,WR,WR,NYG,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,calvin_austin_wr,exact_name_position
-rk_dynasty,Stumbling To 1st,Velus Jones Jr.,velus jones,RB,RB,SEA,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,velus_jones_wr,unique_name
-rk_dynasty,True Alphas,Tyler Loop,tyler loop,K,K,BAL,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,tyler_loop_k,exact_name_position
-rk_dynasty,Concussion Protocol,Ollie Gordon II,ollie gordon,RB,RB,MIA,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,ollie_gordon_rb,exact_name_position
-rk_dynasty,Team 5,Elijah Arroyo,elijah arroyo,TE,TE,SEA,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,elijah_arroyo_te,exact_name_position
-rk_dynasty,True Alphas,Roman Wilson,roman wilson,WR,WR,PIT,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,roman_wilson_wr,exact_name_position
-rk_dynasty,I’m 2 Cold 4 This Shirt,Jalen Milroe,jalen milroe,QB,QB,SEA,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,jalen_milroe_qb,exact_name_position
-rk_dynasty,R.Y.E.,Jalen Royals,jalen royals,WR,WR,KC,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,jalen_royals_wr,exact_name_position
-rk_dynasty,LGBTQBranson+,Ben Sinnott,ben sinnott,TE,TE,WAS,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,ben_sinnott_te,exact_name_position
-rk_dynasty,Stumbling To 1st,Ja'Tavion Sanders,ja tavion sanders,TE,TE,CAR,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,ja_tavion_sanders_te,exact_name_position
-rk_dynasty,R.Y.E.,Luke McCaffrey,luke mccaffrey,WR,WR,WAS,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,luke_mccaffrey_wr,exact_name_position
-rk_dynasty,I’m 2 Cold 4 This Shirt,Jake Moody,jake moody,K,K,WAS,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,jake_moody_k,exact_name_position
-rk_dynasty,I’m 2 Old 4 This Sh!t,Malachi Corley,malachi corley,WR,WR,CLE,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,malachi_corley_wr,exact_name_position
-rk_dynasty,Stumbling To 1st,Curtis Samuel,curtis samuel,WR,WR,,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,curtis_samuel_wr,exact_name_position
-rk_dynasty,LGBTQBranson+,Makai Polk,makai polk,WR,WR,,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,,not_in_player_master
-rk_dynasty,LGBTQBranson+,Deuce Vaughn,deuce vaughn,RB,RB,,2.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,deuce_vaughn_rb,exact_name_position
-rk_dynasty,Jtopia Football Club,Bucky Irving,bucky irving,RB,RB,TB,1.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,bucky_irving_rb,exact_name_position
-rk_dynasty,Going Broke,Courtland Sutton,courtland sutton,WR,WR,DEN,1.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,courtland_sutton_wr,exact_name_position
-rk_dynasty,Jtopia Football Club,Woody Marks,woody marks,RB,RB,HOU,1.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,woody_marks_rb,exact_name_position
-rk_dynasty,Natures Pistons,Jerry Jeudy,jerry jeudy,WR,WR,CLE,1.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,jerry_jeudy_wr,exact_name_position
-rk_dynasty,SquishyCommishy,Isaac TeSlaa,isaac teslaa,WR,WR,DET,1.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,isaac_teslaa_wr,exact_name_position
-rk_dynasty,Concussion Protocol,Cameron Dicker,cameron dicker,K,K,LAC,1.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,cameron_dicker_k,exact_name_position
-rk_dynasty,Going Broke,Detroit Lions,detroit lions,DST,DST,DET,1.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,detroit_lions_dst,exact_name_position
-rk_dynasty,LGBTQBranson+,Brashard Smith,brashard smith,RB,RB,KC,1.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,brashard_smith_rb,exact_name_position
-rk_dynasty,SquishyCommishy,Chase McLaughlin,chase mclaughlin,K,K,TB,1.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,chase_mclaughlin_k,exact_name_position
-rk_dynasty,Natures Pistons,Harrison Butker,harrison butker,K,K,KC,1.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,harrison_butker_k,exact_name_position
-rk_dynasty,I’m 2 Cold 4 This Shirt,Malik Washington,malik washington,WR,WR,MIA,1.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,malik_washington_wr,exact_name_position
-rk_dynasty,Jtopia Football Club,DJ Giddens,dj giddens,RB,RB,IND,1.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,dj_giddens_rb,exact_name_position
-rk_dynasty,Team 5,Jonnu Smith,jonnu smith,TE,TE,,1.00,League Tycoon,current_roster.csv,2026-08-02T14:59:59,jonnu_smith_te,exact_name_position
+rk_dynasty,SquishyCommishy,Josh Allen,josh allen,QB,QB,BUF,67.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,josh_allen_qb,exact_name_position
+rk_dynasty,Natures Pistons,Jonathan Taylor,jonathan taylor,RB,RB,IND,61.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,jonathan_taylor_rb,exact_name_position
+rk_dynasty,Natures Pistons,Patrick Mahomes,patrick mahomes,QB,QB,KC,59.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,patrick_mahomes_qb,exact_name_position
+rk_dynasty,SquishyCommishy,Christian McCaffrey,christian mccaffrey,RB,RB,SF,57.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,christian_mccaffrey_rb,exact_name_position
+rk_dynasty,Stumbling To 1st,Kyren Williams,kyren williams,RB,RB,LAR,54.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,kyren_williams_rb,exact_name_position
+rk_dynasty,Natures Pistons,A.J. Brown,a j brown,WR,WR,NE,40.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,a_j_brown_wr,exact_name_position
+rk_dynasty,Going Broke,Justin Jefferson,justin jefferson,WR,WR,MIN,37.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,justin_jefferson_wr,exact_name_position
+rk_dynasty,I’m 2 Old 4 This Sh!t,Justin Fields,justin fields,QB,QB,KC,31.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,justin_fields_qb,exact_name_position
+rk_dynasty,Jtopia Football Club,DJ Moore,dj moore,WR,WR,BUF,30.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,dj_moore_wr,exact_name_position
+rk_dynasty,Going Broke,Aaron Jones Sr.,aaron jones,RB,RB,MIN,28.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,aaron_jones_rb,exact_name_position
+rk_dynasty,Team 5,Jacory Croskey-Merritt,jacory croskey merritt,RB,RB,WAS,28.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,jacory_croskey_merritt_rb,exact_name_position
+rk_dynasty,I’m 2 Old 4 This Sh!t,George Kittle,george kittle,TE,TE,SF,27.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,george_kittle_te,exact_name_position
+rk_dynasty,Natures Pistons,Terry McLaurin,terry mclaurin,WR,WR,WAS,26.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,terry_mclaurin_wr,exact_name_position
+rk_dynasty,R.Y.E.,Tee Higgins,tee higgins,WR,WR,CIN,25.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,tee_higgins_wr,exact_name_position
+rk_dynasty,Stumbling To 1st,Chris Godwin Jr.,chris godwin,WR,WR,TB,23.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,chris_godwin_wr,exact_name_position
+rk_dynasty,Natures Pistons,David Montgomery,david montgomery,RB,RB,HOU,21.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,david_montgomery_rb,exact_name_position
+rk_dynasty,Stumbling To 1st,Baker Mayfield,baker mayfield,QB,QB,TB,21.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,baker_mayfield_qb,exact_name_position
+rk_dynasty,Stumbling To 1st,Chase Brown,chase brown,RB,RB,CIN,20.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,chase_brown_rb,exact_name_position
+rk_dynasty,Concussion Protocol,Jordan Mason,jordan mason,RB,RB,MIN,20.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,jordan_mason_rb,exact_name_position
+rk_dynasty,SquishyCommishy,Jaylen Waddle,jaylen waddle,WR,WR,DEN,19.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,jaylen_waddle_wr,exact_name_position
+rk_dynasty,Jtopia Football Club,Quinshon Judkins,quinshon judkins,RB,RB,CLE,19.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,quinshon_judkins_rb,exact_name_position
+rk_dynasty,Stumbling To 1st,Rico Dowdle,rico dowdle,RB,RB,PIT,17.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,rico_dowdle_rb,exact_name_position
+rk_dynasty,I’m 2 Old 4 This Sh!t,Jerome Ford,jerome ford,RB,RB,WAS,16.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,jerome_ford_rb,exact_name_position
+rk_dynasty,Going Broke,Trevor Lawrence,trevor lawrence,QB,QB,JAX,15.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,trevor_lawrence_qb,exact_name_position
+rk_dynasty,Team 5,Travis Etienne Jr.,travis etienne,RB,RB,NO,14.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,travis_etienne_rb,exact_name_position
+rk_dynasty,Stumbling To 1st,Ja'Marr Chase,ja marr chase,WR,WR,CIN,13.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,ja_marr_chase_wr,exact_name_position
+rk_dynasty,SquishyCommishy,CeeDee Lamb,ceedee lamb,WR,WR,DAL,13.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,ceedee_lamb_wr,exact_name_position
+rk_dynasty,Team 5,Ashton Jeanty,ashton jeanty,RB,RB,LV,12.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,ashton_jeanty_rb,exact_name_position
+rk_dynasty,True Alphas,Caleb Williams,caleb williams,QB,QB,CHI,12.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,caleb_williams_qb,exact_name_position
+rk_dynasty,Stumbling To 1st,Cole Kmet,cole kmet,TE,TE,CHI,12.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,cole_kmet_te,exact_name_position
+rk_dynasty,True Alphas,Bijan Robinson,bijan robinson,RB,RB,ATL,11.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,bijan_robinson_rb,exact_name_position
+rk_dynasty,I’m 2 Old 4 This Sh!t,Omarion Hampton,omarion hampton,RB,RB,LAC,11.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,omarion_hampton_rb,exact_name_position
+rk_dynasty,Concussion Protocol,Breece Hall,breece hall,RB,RB,NYJ,11.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,breece_hall_rb,exact_name_position
+rk_dynasty,Team 5,Malik Nabers,malik nabers,WR,WR,NYG,11.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,malik_nabers_wr,exact_name_position
+rk_dynasty,Concussion Protocol,Tetairoa McMillan,tetairoa mcmillan,WR,WR,CAR,11.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,tetairoa_mcmillan_wr,exact_name_position
+rk_dynasty,Concussion Protocol,Joe Burrow,joe burrow,QB,QB,CIN,11.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,joe_burrow_qb,exact_name_position
+rk_dynasty,Going Broke,Marvin Harrison Jr.,marvin harrison,WR,WR,ARI,11.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,marvin_harrison_wr,exact_name_position
+rk_dynasty,Concussion Protocol,Jahmyr Gibbs,jahmyr gibbs,RB,RB,DET,10.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,jahmyr_gibbs_rb,exact_name_position
+rk_dynasty,I’m 2 Old 4 This Sh!t,Drake London,drake london,WR,WR,ATL,10.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,drake_london_wr,exact_name_position
+rk_dynasty,R.Y.E.,Kenneth Walker III,kenneth walker,RB,RB,KC,10.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,kenneth_walker_rb,exact_name_position
+rk_dynasty,True Alphas,Dalton Schultz,dalton schultz,TE,TE,HOU,10.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,dalton_schultz_te,exact_name_position
+rk_dynasty,I’m 2 Old 4 This Sh!t,Anthony Richardson Sr.,anthony richardson,QB,QB,IND,10.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,anthony_richardson_qb,exact_name_position
+rk_dynasty,Jtopia Football Club,Brock Bowers,brock bowers,TE,TE,LV,9.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,brock_bowers_te,exact_name_position
+rk_dynasty,R.Y.E.,Emeka Egbuka,emeka egbuka,WR,WR,TB,9.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,emeka_egbuka_wr,exact_name_position
+rk_dynasty,Going Broke,TreVeyon Henderson,treveyon henderson,RB,RB,NE,9.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,treveyon_henderson_rb,exact_name_position
+rk_dynasty,Stumbling To 1st,D'Andre Swift,d andre swift,RB,RB,CHI,9.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,d_andre_swift_rb,exact_name_position
+rk_dynasty,Concussion Protocol,Rome Odunze,rome odunze,WR,WR,CHI,9.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,rome_odunze_wr,exact_name_position
+rk_dynasty,LGBTQBranson+,Jayden Daniels,jayden daniels,QB,QB,WAS,9.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,jayden_daniels_qb,exact_name_position
+rk_dynasty,Natures Pistons,Tucker Kraft,tucker kraft,TE,TE,GB,9.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,tucker_kraft_te,exact_name_position
+rk_dynasty,LGBTQBranson+,Travis Hunter,travis hunter,"WR,CB",WR,JAX,9.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,travis_hunter_wr,exact_name_position
+rk_dynasty,Concussion Protocol,Jaxon Smith-Njigba,jaxon smith njigba,WR,WR,SEA,8.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,jaxon_smith_njigba_wr,exact_name_position
+rk_dynasty,LGBTQBranson+,Garrett Wilson,garrett wilson,WR,WR,NYJ,8.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,garrett_wilson_wr,exact_name_position
+rk_dynasty,True Alphas,Jordan Addison,jordan addison,WR,WR,MIN,8.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,jordan_addison_wr,exact_name_position
+rk_dynasty,I’m 2 Old 4 This Sh!t,Matthew Golden,matthew golden,WR,WR,GB,8.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,matthew_golden_wr,exact_name_position
+rk_dynasty,Team 5,Jordan Love,jordan love,QB,QB,GB,8.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,jordan_love_qb,exact_name_position
+rk_dynasty,Stumbling To 1st,Bryce Young,bryce young,QB,QB,CAR,8.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,bryce_young_qb,exact_name_position
+rk_dynasty,True Alphas,Treylon Burks,treylon burks,WR,WR,WAS,8.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,treylon_burks_wr,exact_name_position
+rk_dynasty,True Alphas,James Cook III,james cook,RB,RB,BUF,7.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,james_cook_rb,exact_name_position
+rk_dynasty,LGBTQBranson+,George Pickens,george pickens,WR,WR,DAL,7.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,george_pickens_wr,exact_name_position
+rk_dynasty,Stumbling To 1st,Chris Olave,chris olave,WR,WR,NO,7.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,chris_olave_wr,exact_name_position
+rk_dynasty,Jtopia Football Club,Zay Flowers,zay flowers,WR,WR,BAL,7.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,zay_flowers_wr,exact_name_position
+rk_dynasty,Jtopia Football Club,Jameson Williams,jameson williams,WR,WR,DET,7.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,jameson_williams_wr,exact_name_position
+rk_dynasty,Concussion Protocol,Drake Maye,drake maye,QB,QB,NE,7.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,drake_maye_qb,exact_name_position
+rk_dynasty,R.Y.E.,Brian Thomas Jr.,brian thomas,WR,WR,JAX,7.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,brian_thomas_wr,exact_name_position
+rk_dynasty,R.Y.E.,RJ Harvey,rj harvey,RB,RB,DEN,7.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,rj_harvey_rb,exact_name_position
+rk_dynasty,I’m 2 Old 4 This Sh!t,Quentin Johnston,quentin johnston,WR,WR,LAC,7.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,quentin_johnston_wr,exact_name_position
+rk_dynasty,Going Broke,Jonathon Brooks,jonathon brooks,RB,RB,CAR,7.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,jonathon_brooks_rb,exact_name_position
+rk_dynasty,Concussion Protocol,Xavier Worthy,xavier worthy,WR,WR,KC,7.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,xavier_worthy_wr,exact_name_position
+rk_dynasty,Going Broke,Zach Charbonnet,zach charbonnet,RB,RB,SEA,7.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,zach_charbonnet_rb,exact_name_position
+rk_dynasty,True Alphas,C.J. Stroud,c j stroud,QB,QB,HOU,7.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,c_j_stroud_qb,exact_name_position
+rk_dynasty,R.Y.E.,Cam Ward,cam ward,QB,QB,TEN,7.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,cam_ward_qb,exact_name_position
+rk_dynasty,Stumbling To 1st,DeAndre Hopkins,deandre hopkins,WR,WR,,7.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,deandre_hopkins_wr,exact_name_position
+rk_dynasty,I’m 2 Cold 4 This Shirt,Colston Loveland,colston loveland,TE,TE,CHI,6.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,colston_loveland_te,exact_name_position
+rk_dynasty,I’m 2 Old 4 This Sh!t,Ladd McConkey,ladd mcconkey,WR,WR,LAC,6.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,ladd_mcconkey_wr,exact_name_position
+rk_dynasty,SquishyCommishy,Tyler Warren,tyler warren,TE,TE,IND,6.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,tyler_warren_te,exact_name_position
+rk_dynasty,Jtopia Football Club,Jaylen Warren,jaylen warren,RB,RB,PIT,6.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,jaylen_warren_rb,exact_name_position
+rk_dynasty,Natures Pistons,Christian Kirk,christian kirk,WR,WR,SF,6.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,christian_kirk_wr,exact_name_position
+rk_dynasty,Jtopia Football Club,Trey Benson,trey benson,RB,RB,ARI,6.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,trey_benson_rb,exact_name_position
+rk_dynasty,I’m 2 Cold 4 This Shirt,Keon Coleman,keon coleman,WR,WR,BUF,6.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,keon_coleman_wr,exact_name_position
+rk_dynasty,Stumbling To 1st,Evan Engram,evan engram,TE,TE,DEN,6.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,evan_engram_te,exact_name_position
+rk_dynasty,Going Broke,Alexander Mattison,alexander mattison,RB,RB,,6.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,alexander_mattison_rb,exact_name_position
+rk_dynasty,Stumbling To 1st,Ja'Lynn Polk,ja lynn polk,WR,WR,NO,6.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,ja_lynn_polk_wr,exact_name_position
+rk_dynasty,I’m 2 Old 4 This Sh!t,Dalton Kincaid,dalton kincaid,TE,TE,BUF,5.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,dalton_kincaid_te,exact_name_position
+rk_dynasty,I’m 2 Cold 4 This Shirt,Brian Robinson Jr.,brian robinson,RB,RB,ATL,5.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,brian_robinson_rb,exact_name_position
+rk_dynasty,LGBTQBranson+,Kendre Miller,kendre miller,RB,RB,NO,5.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,kendre_miller_rb,exact_name_position
+rk_dynasty,R.Y.E.,Marvin Mims Jr.,marvin mims,WR,WR,DEN,5.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,marvin_mims_wr,exact_name_position
+rk_dynasty,SquishyCommishy,De'Von Achane,de von achane,RB,RB,MIA,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,de_von_achane_rb,exact_name_position
+rk_dynasty,Concussion Protocol,Nico Collins,nico collins,WR,WR,HOU,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,nico_collins_wr,exact_name_position
+rk_dynasty,Going Broke,Rashee Rice,rashee rice,WR,WR,KC,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,rashee_rice_wr,exact_name_position
+rk_dynasty,Going Broke,Cam Skattebo,cam skattebo,RB,RB,NYG,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,cam_skattebo_rb,exact_name_position
+rk_dynasty,Team 5,Luther Burden III,luther burden,WR,WR,CHI,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,luther_burden_wr,exact_name_position
+rk_dynasty,R.Y.E.,Bhayshul Tuten,bhayshul tuten,RB,RB,JAX,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,bhayshul_tuten_rb,exact_name_position
+rk_dynasty,Concussion Protocol,Sam LaPorta,sam laporta,TE,TE,DET,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,sam_laporta_te,exact_name_position
+rk_dynasty,Jtopia Football Club,Jaxson Dart,jaxson dart,QB,QB,NYG,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,jaxson_dart_qb,exact_name_position
+rk_dynasty,Team 5,Kyle Monangai,kyle monangai,RB,RB,CHI,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,kyle_monangai_rb,exact_name_position
+rk_dynasty,I’m 2 Old 4 This Sh!t,Wan'Dale Robinson,wan dale robinson,WR,WR,TEN,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,wan_dale_robinson_wr,exact_name_position
+rk_dynasty,True Alphas,Ricky Pearsall,ricky pearsall,WR,WR,SF,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,ricky_pearsall_wr,exact_name_position
+rk_dynasty,Concussion Protocol,Blake Corum,blake corum,RB,RB,LAR,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,blake_corum_rb,exact_name_position
+rk_dynasty,I’m 2 Old 4 This Sh!t,Rachaad White,rachaad white,RB,RB,WAS,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,rachaad_white_rb,exact_name_position
+rk_dynasty,Going Broke,Bo Nix,bo nix,QB,QB,DEN,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,bo_nix_qb,exact_name_position
+rk_dynasty,R.Y.E.,Jayden Reed,jayden reed,WR,WR,GB,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,jayden_reed_wr,exact_name_position
+rk_dynasty,True Alphas,Josh Downs,josh downs,WR,WR,IND,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,josh_downs_wr,exact_name_position
+rk_dynasty,R.Y.E.,Romeo Doubs,romeo doubs,WR,WR,NE,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,romeo_doubs_wr,exact_name_position
+rk_dynasty,I’m 2 Cold 4 This Shirt,Jayden Higgins,jayden higgins,WR,WR,HOU,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,jayden_higgins_wr,exact_name_position
+rk_dynasty,Jtopia Football Club,Kyler Murray,kyler murray,QB,QB,MIN,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,kyler_murray_qb,exact_name_position
+rk_dynasty,Stumbling To 1st,Tyler Allgeier,tyler allgeier,RB,RB,ARI,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,tyler_allgeier_rb,exact_name_position
+rk_dynasty,Team 5,Tyjae Spears,tyjae spears,RB,RB,TEN,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,tyjae_spears_rb,exact_name_position
+rk_dynasty,SquishyCommishy,Isiah Pacheco,isiah pacheco,RB,RB,DET,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,isiah_pacheco_rb,exact_name_position
+rk_dynasty,Concussion Protocol,Dylan Sampson,dylan sampson,RB,RB,CLE,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,dylan_sampson_rb,exact_name_position
+rk_dynasty,Concussion Protocol,Tank Bigsby,tank bigsby,RB,RB,PHI,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,tank_bigsby_rb,exact_name_position
+rk_dynasty,I’m 2 Old 4 This Sh!t,Braelon Allen,braelon allen,RB,RB,NYJ,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,braelon_allen_rb,exact_name_position
+rk_dynasty,I’m 2 Old 4 This Sh!t,Tre' Harris,tre harris,WR,WR,LAC,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,tre_harris_wr,exact_name_position
+rk_dynasty,R.Y.E.,Adonai Mitchell,adonai mitchell,WR,WR,NYJ,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,adonai_mitchell_wr,exact_name_position
+rk_dynasty,Stumbling To 1st,Sean Tucker,sean tucker,RB,RB,TB,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,sean_tucker_rb,exact_name_position
+rk_dynasty,Team 5,Minnesota Vikings,minnesota vikings,DST,DST,MIN,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,minnesota_vikings_dst,exact_name_position
+rk_dynasty,Concussion Protocol,Michael Penix Jr.,michael penix,QB,QB,ATL,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,michael_penix_qb,exact_name_position
+rk_dynasty,I’m 2 Cold 4 This Shirt,Jaylin Noel,jaylin noel,WR,WR,HOU,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,jaylin_noel_wr,exact_name_position
+rk_dynasty,SquishyCommishy,Mason Taylor,mason taylor,TE,TE,NYJ,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,mason_taylor_te,exact_name_position
+rk_dynasty,True Alphas,Pat Bryant,pat bryant,WR,WR,DEN,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,pat_bryant_wr,exact_name_position
+rk_dynasty,Jtopia Football Club,Jack Bech,jack bech,WR,WR,LV,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,jack_bech_wr,exact_name_position
+rk_dynasty,LGBTQBranson+,Kyle Williams,kyle williams,WR,WR,NE,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,kyle_williams_wr,exact_name_position
+rk_dynasty,LGBTQBranson+,J.J. McCarthy,j j mccarthy,QB,QB,MIN,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,j_j_mccarthy_qb,exact_name_position
+rk_dynasty,True Alphas,Michael Mayer,michael mayer,TE,TE,LV,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,michael_mayer_te,exact_name_position
+rk_dynasty,Team 5,Jalen Tolbert,jalen tolbert,WR,WR,MIA,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,jalen_tolbert_wr,exact_name_position
+rk_dynasty,Concussion Protocol,Jahan Dotson,jahan dotson,WR,WR,ATL,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,jahan_dotson_wr,exact_name_position
+rk_dynasty,Natures Pistons,New Orleans Saints,new orleans saints,DST,DST,NO,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,new_orleans_saints_dst,exact_name_position
+rk_dynasty,Natures Pistons,Roschon Johnson,roschon johnson,RB,RB,CHI,4.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,roschon_johnson_rb,exact_name_position
+rk_dynasty,I’m 2 Cold 4 This Shirt,Isaiah Likely,isaiah likely,TE,TE,NYG,3.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,isaiah_likely_te,exact_name_position
+rk_dynasty,Concussion Protocol,Philadelphia Eagles,philadelphia eagles,DST,DST,PHI,3.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,philadelphia_eagles_dst,exact_name_position
+rk_dynasty,R.Y.E.,Brandon Aubrey,brandon aubrey,K,K,DAL,3.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,brandon_aubrey_k,exact_name_position
+rk_dynasty,Stumbling To 1st,Jaleel McLaughlin,jaleel mclaughlin,RB,RB,DEN,3.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,jaleel_mclaughlin_rb,exact_name_position
+rk_dynasty,Stumbling To 1st,Puka Nacua,puka nacua,WR,WR,LAR,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,puka_nacua_wr,exact_name_position
+rk_dynasty,SquishyCommishy,Amon-Ra St. Brown,amon ra st brown,WR,WR,DET,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,amon_ra_st_brown_wr,exact_name_position
+rk_dynasty,Concussion Protocol,Trey McBride,trey mcbride,TE,TE,ARI,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,trey_mcbride_te,exact_name_position
+rk_dynasty,Stumbling To 1st,Harold Fannin Jr.,harold fannin,TE,TE,CLE,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,harold_fannin_te,exact_name_position
+rk_dynasty,I’m 2 Cold 4 This Shirt,Jalen Hurts,jalen hurts,QB,QB,PHI,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,jalen_hurts_qb,exact_name_position
+rk_dynasty,R.Y.E.,Chuba Hubbard,chuba hubbard,RB,RB,CAR,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,chuba_hubbard_rb,exact_name_position
+rk_dynasty,Concussion Protocol,Rhamondre Stevenson,rhamondre stevenson,RB,RB,NE,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,rhamondre_stevenson_rb,exact_name_position
+rk_dynasty,R.Y.E.,Michael Wilson,michael wilson,WR,WR,ARI,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,michael_wilson_wr,exact_name_position
+rk_dynasty,True Alphas,Michael Pittman Jr.,michael pittman,WR,WR,PIT,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,michael_pittman_wr,exact_name_position
+rk_dynasty,I’m 2 Cold 4 This Shirt,Brock Purdy,brock purdy,QB,QB,SF,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,brock_purdy_qb,exact_name_position
+rk_dynasty,I’m 2 Old 4 This Sh!t,Tyrone Tracy Jr.,tyrone tracy,RB,RB,NYG,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,tyrone_tracy_rb,exact_name_position
+rk_dynasty,I’m 2 Cold 4 This Shirt,Jalen McMillan,jalen mcmillan,WR,WR,TB,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,jalen_mcmillan_wr,exact_name_position
+rk_dynasty,Going Broke,Ray Davis,ray davis,RB,RB,BUF,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,ray_davis_rb,exact_name_position
+rk_dynasty,SquishyCommishy,Brandon Aiyuk,brandon aiyuk,WR,WR,SF,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,brandon_aiyuk_wr,exact_name_position
+rk_dynasty,I’m 2 Cold 4 This Shirt,Terrance Ferguson,terrance ferguson,TE,TE,LAR,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,terrance_ferguson_te,exact_name_position
+rk_dynasty,True Alphas,Tank Dell,tank dell,WR,WR,HOU,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,tank_dell_wr,exact_name_position
+rk_dynasty,Concussion Protocol,Jaydon Blue,jaydon blue,RB,RB,DAL,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,jaydon_blue_rb,exact_name_position
+rk_dynasty,I’m 2 Old 4 This Sh!t,Shedeur Sanders,shedeur sanders,QB,QB,CLE,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,shedeur_sanders_qb,exact_name_position
+rk_dynasty,SquishyCommishy,Dontayvion Wicks,dontayvion wicks,WR,WR,PHI,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,dontayvion_wicks_wr,exact_name_position
+rk_dynasty,Going Broke,Kansas City Chiefs,kansas city chiefs,DST,DST,KC,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,kansas_city_chiefs_dst,exact_name_position
+rk_dynasty,LGBTQBranson+,Elic Ayomanor,elic ayomanor,WR,WR,TEN,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,elic_ayomanor_wr,exact_name_position
+rk_dynasty,Going Broke,Jarquez Hunter,jarquez hunter,RB,RB,LAR,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,jarquez_hunter_rb,exact_name_position
+rk_dynasty,I’m 2 Old 4 This Sh!t,Calvin Austin III,calvin austin,WR,WR,NYG,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,calvin_austin_wr,exact_name_position
+rk_dynasty,Stumbling To 1st,Velus Jones Jr.,velus jones,RB,RB,SEA,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,velus_jones_wr,unique_name
+rk_dynasty,True Alphas,Tyler Loop,tyler loop,K,K,BAL,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,tyler_loop_k,exact_name_position
+rk_dynasty,Concussion Protocol,Ollie Gordon II,ollie gordon,RB,RB,MIA,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,ollie_gordon_rb,exact_name_position
+rk_dynasty,Team 5,Elijah Arroyo,elijah arroyo,TE,TE,SEA,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,elijah_arroyo_te,exact_name_position
+rk_dynasty,True Alphas,Roman Wilson,roman wilson,WR,WR,PIT,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,roman_wilson_wr,exact_name_position
+rk_dynasty,I’m 2 Cold 4 This Shirt,Jalen Milroe,jalen milroe,QB,QB,SEA,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,jalen_milroe_qb,exact_name_position
+rk_dynasty,R.Y.E.,Jalen Royals,jalen royals,WR,WR,KC,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,jalen_royals_wr,exact_name_position
+rk_dynasty,LGBTQBranson+,Ben Sinnott,ben sinnott,TE,TE,WAS,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,ben_sinnott_te,exact_name_position
+rk_dynasty,Stumbling To 1st,Ja'Tavion Sanders,ja tavion sanders,TE,TE,CAR,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,ja_tavion_sanders_te,exact_name_position
+rk_dynasty,R.Y.E.,Luke McCaffrey,luke mccaffrey,WR,WR,WAS,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,luke_mccaffrey_wr,exact_name_position
+rk_dynasty,I’m 2 Cold 4 This Shirt,Jake Moody,jake moody,K,K,WAS,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,jake_moody_k,exact_name_position
+rk_dynasty,I’m 2 Old 4 This Sh!t,Malachi Corley,malachi corley,WR,WR,CLE,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,malachi_corley_wr,exact_name_position
+rk_dynasty,Stumbling To 1st,Curtis Samuel,curtis samuel,WR,WR,,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,curtis_samuel_wr,exact_name_position
+rk_dynasty,LGBTQBranson+,Makai Polk,makai polk,WR,WR,,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,,not_in_player_master
+rk_dynasty,LGBTQBranson+,Deuce Vaughn,deuce vaughn,RB,RB,,2.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,deuce_vaughn_rb,exact_name_position
+rk_dynasty,Jtopia Football Club,Bucky Irving,bucky irving,RB,RB,TB,1.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,bucky_irving_rb,exact_name_position
+rk_dynasty,Going Broke,Courtland Sutton,courtland sutton,WR,WR,DEN,1.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,courtland_sutton_wr,exact_name_position
+rk_dynasty,Jtopia Football Club,Woody Marks,woody marks,RB,RB,HOU,1.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,woody_marks_rb,exact_name_position
+rk_dynasty,Natures Pistons,Jerry Jeudy,jerry jeudy,WR,WR,CLE,1.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,jerry_jeudy_wr,exact_name_position
+rk_dynasty,SquishyCommishy,Isaac TeSlaa,isaac teslaa,WR,WR,DET,1.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,isaac_teslaa_wr,exact_name_position
+rk_dynasty,Concussion Protocol,Cameron Dicker,cameron dicker,K,K,LAC,1.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,cameron_dicker_k,exact_name_position
+rk_dynasty,Going Broke,Detroit Lions,detroit lions,DST,DST,DET,1.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,detroit_lions_dst,exact_name_position
+rk_dynasty,LGBTQBranson+,Brashard Smith,brashard smith,RB,RB,KC,1.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,brashard_smith_rb,exact_name_position
+rk_dynasty,SquishyCommishy,Chase McLaughlin,chase mclaughlin,K,K,TB,1.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,chase_mclaughlin_k,exact_name_position
+rk_dynasty,Natures Pistons,Harrison Butker,harrison butker,K,K,KC,1.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,harrison_butker_k,exact_name_position
+rk_dynasty,I’m 2 Cold 4 This Shirt,Malik Washington,malik washington,WR,WR,MIA,1.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,malik_washington_wr,exact_name_position
+rk_dynasty,Jtopia Football Club,DJ Giddens,dj giddens,RB,RB,IND,1.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,dj_giddens_rb,exact_name_position
+rk_dynasty,Team 5,Jonnu Smith,jonnu smith,TE,TE,,1.00,League Tycoon,current_roster.csv,2026-08-02T17:21:29,jonnu_smith_te,exact_name_position

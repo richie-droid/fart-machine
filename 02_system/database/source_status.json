@@ -3,9 +3,9 @@
   "sources": {
     "sleeper_projections": {
       "enabled": true,
-      "last_attempt_at": "2026-08-02T15:17:13",
+      "last_attempt_at": "2026-08-02T17:21:26",
       "last_attempt_status": "success",
-      "last_success_at": "2026-08-02T15:17:13",
+      "last_success_at": "2026-08-02T17:21:26",
       "last_error": "",
       "data_as_of": "2026-07-30T07:50:33Z",
       "response_source": "cache",
@@ -21,13 +21,13 @@
       "new_player_identities": 0,
       "incomplete_kicker_scores": 44,
       "canonical_projection_path": "02_system/database/sleeper_current_projections.csv",
-      "canonical_score_path": "02_system/database/test_league_2/scored_projections.csv"
+      "canonical_score_path": "02_system/database/rk_dynasty/scored_projections.csv"
     },
     "dynastyprocess": {
       "enabled": true,
-      "last_attempt_at": "2026-07-30T13:54:16",
+      "last_attempt_at": "2026-08-02T17:21:27",
       "last_attempt_status": "success",
-      "last_success_at": "2026-07-30T13:54:16",
+      "last_success_at": "2026-08-02T17:21:27",
       "last_error": "",
       "data_as_of": "2026-07-24",
       "response_source": "cache",
@@ -46,9 +46,9 @@
     },
     "boone": {
       "enabled": true,
-      "last_attempt_at": "2026-07-30T13:54:20",
+      "last_attempt_at": "2026-08-02T17:21:28",
       "last_attempt_status": "success",
-      "last_success_at": "2026-07-30T13:54:20",
+      "last_success_at": "2026-08-02T17:21:28",
       "last_error": "",
       "data_as_of": "Wed, Jul 15, 2026",
       "response_source": "cache",
@@ -75,9 +75,9 @@
   "derived_outputs": {
     "rk_dynasty": {
       "fart_rankings": {
-        "last_attempt_at": "2026-08-02T15:15:43",
+        "last_attempt_at": "2026-08-02T17:21:34",
         "last_attempt_status": "success",
-        "last_success_at": "2026-08-02T15:15:43",
+        "last_success_at": "2026-08-02T17:21:34",
         "last_error": "",
         "league_id": "rk_dynasty",
         "rank_scope": "all_players_with_our_score",
@@ -100,9 +100,9 @@
         "fart_path": "02_system/database/rk_dynasty/fart_rankings.csv"
       },
       "league_analysis": {
-        "last_attempt_at": "2026-08-02T15:15:45",
+        "last_attempt_at": "2026-08-02T17:21:36",
         "last_attempt_status": "success",
-        "last_success_at": "2026-08-02T15:15:45",
+        "last_success_at": "2026-08-02T17:21:36",
         "last_error": "",
         "league_id": "rk_dynasty",
         "team_count": 12,
@@ -112,9 +112,9 @@
         "league_analysis_path": "02_system/database/rk_dynasty/league_analysis.csv"
       },
       "eav": {
-        "last_attempt_at": "2026-08-02T15:15:46",
+        "last_attempt_at": "2026-08-02T17:21:37",
         "last_attempt_status": "success",
-        "last_success_at": "2026-08-02T15:15:46",
+        "last_success_at": "2026-08-02T17:21:37",
         "last_error": "",
         "methodology": "composite_rank_decay_v6",
         "composite_rank_os_weight": 0.78,

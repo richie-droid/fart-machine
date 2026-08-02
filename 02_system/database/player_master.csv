@@ -156,7 +156,7 @@ matthew_stafford_qb,Matthew Stafford,matthew stafford,QB,LAR,legacy_fantasypros
 max_brosmer_qb,Max Brosmer,max brosmer,QB,MIN,DynastyProcess
 michael_penix_qb,Michael Penix Jr.,michael penix,QB,ATL,legacy_fantasypros
 mitchell_trubisky_qb,Mitchell Trubisky,mitchell trubisky,QB,TEN,legacy_fantasypros
-nick_mullens_qb,Nick Mullens,nick mullens,QB,JAX,legacy_fantasypros
+nick_mullens_qb,Nick Mullens,nick mullens,QB,JAC,legacy_fantasypros
 patrick_mahomes_qb,Patrick Mahomes II,patrick mahomes,QB,KC,legacy_fantasypros
 quinn_ewers_qb,Quinn Ewers,quinn ewers,QB,MIA,legacy_fantasypros
 riley_leonard_qb,Riley Leonard,riley leonard,QB,IND,legacy_fantasypros
@@ -173,7 +173,7 @@ tanner_mckee_qb,Tanner McKee,tanner mckee,QB,PHI,legacy_fantasypros
 taylen_green_qb,Taylen Green,taylen green,QB,CLE,legacy_fantasypros
 teddy_bridgewater_qb,Teddy Bridgewater,teddy bridgewater,QB,DET,legacy_fantasypros
 tommy_devito_qb,Tommy DeVito,tommy devito,QB,NE,legacy_fantasypros
-trevor_lawrence_qb,Trevor Lawrence,trevor lawrence,QB,JAX,legacy_fantasypros
+trevor_lawrence_qb,Trevor Lawrence,trevor lawrence,QB,JAC,legacy_fantasypros
 trey_lance_qb,Trey Lance,trey lance,QB,LAC,legacy_fantasypros
 tua_tagovailoa_qb,Tua Tagovailoa,tua tagovailoa,QB,ATL,legacy_fantasypros
 ty_simpson_qb,Ty Simpson,ty simpson,QB,LAR,legacy_fantasypros
@@ -191,14 +191,14 @@ adam_randall_rb,Adam Randall,adam randall,RB,BAL,legacy_fantasypros
 alec_ingold_rb,Alec Ingold,alec ingold,RB,LAC,legacy_fantasypros
 alexander_mattison_rb,Alexander Mattison,alexander mattison,RB,FA,DynastyProcess
 alvin_kamara_rb,Alvin Kamara,alvin kamara,RB,NO,legacy_fantasypros
-ameer_abdullah_rb,Ameer Abdullah,ameer abdullah,RB,JAX,Sleeper
+ameer_abdullah_rb,Ameer Abdullah,ameer abdullah,RB,JAC,Sleeper
 andrew_beck_rb,Andrew Beck,andrew beck,RB,NYJ,legacy_fantasypros
 antonio_gibson_rb,Antonio Gibson,antonio gibson,RB,FA,legacy_fantasypros
 ashton_jeanty_rb,Ashton Jeanty,ashton jeanty,RB,LV,legacy_fantasypros
 audric_estime_rb,Audric Estime,audric estime,RB,NO,legacy_fantasypros
 austin_ekeler_rb,Austin Ekeler,austin ekeler,RB,FA,legacy_fantasypros
 bam_knight_rb,Bam Knight,bam knight,RB,ARI,legacy_fantasypros
-bhayshul_tuten_rb,Bhayshul Tuten,bhayshul tuten,RB,JAX,legacy_fantasypros
+bhayshul_tuten_rb,Bhayshul Tuten,bhayshul tuten,RB,JAC,legacy_fantasypros
 bijan_robinson_rb,Bijan Robinson,bijan robinson,RB,ATL,legacy_fantasypros
 blake_corum_rb,Blake Corum,blake corum,RB,LAR,legacy_fantasypros
 blake_watson_rb,Blake Watson,blake watson,RB,FA,DynastyProcess
@@ -219,7 +219,7 @@ chase_edmonds_rb,Chase Edmonds,chase edmonds,RB,WAS,DynastyProcess
 chip_trayanum_rb,Chip Trayanum,chip trayanum,RB,NYJ,DynastyProcess
 chris_brooks_rb,Chris Brooks,chris brooks,RB,GB,legacy_fantasypros
 chris_collier_rb,Chris Collier,chris collier,RB,LV,legacy_fantasypros
-chris_rodriguez_rb,Chris Rodriguez Jr.,chris rodriguez,RB,JAX,legacy_fantasypros
+chris_rodriguez_rb,Chris Rodriguez Jr.,chris rodriguez,RB,JAC,legacy_fantasypros
 christian_mccaffrey_rb,Christian McCaffrey,christian mccaffrey,RB,SF,legacy_fantasypros
 chuba_hubbard_rb,Chuba Hubbard,chuba hubbard,RB,CAR,legacy_fantasypros
 clyde_edwards_helaire_rb,Clyde Edwards-Helaire,clyde edwards helaire,RB,FA,Sleeper
@@ -266,7 +266,7 @@ isaac_guerendo_rb,Isaac Guerendo,isaac guerendo,RB,SF,legacy_fantasypros
 isaiah_davis_rb,Isaiah Davis,isaiah davis,RB,NYJ,legacy_fantasypros
 isiah_pacheco_rb,Isiah Pacheco,isiah pacheco,RB,DET,legacy_fantasypros
 israel_abanikanda_rb,Israel Abanikanda,israel abanikanda,RB,DAL,legacy_fantasypros
-j_mari_taylor_rb,J'Mari Taylor,j mari taylor,RB,JAX,legacy_fantasypros
+j_mari_taylor_rb,J'Mari Taylor,j mari taylor,RB,JAC,legacy_fantasypros
 j_k_dobbins_rb,J.K. Dobbins,j k dobbins,RB,DEN,legacy_fantasypros
 jamycal_hasty_rb,JaMycal Hasty,jamycal hasty,RB,FA,DynastyProcess
 jacardia_wright_rb,Jacardia Wright,jacardia wright,RB,SEA,Sleeper
@@ -321,7 +321,7 @@ kimani_vidal_rb,Kimani Vidal,kimani vidal,RB,LAC,legacy_fantasypros
 kyle_juszczyk_rb,Kyle Juszczyk,kyle juszczyk,RB,SF,legacy_fantasypros
 kyle_monangai_rb,Kyle Monangai,kyle monangai,RB,CHI,legacy_fantasypros
 kyren_williams_rb,Kyren Williams,kyren williams,RB,LAR,legacy_fantasypros
-lequint_allen_rb,LeQuint Allen Jr.,lequint allen,RB,JAX,legacy_fantasypros
+lequint_allen_rb,LeQuint Allen Jr.,lequint allen,RB,JAC,legacy_fantasypros
 lew_nichols_rb,Lew Nichols III,lew nichols,RB,PIT,DynastyProcess
 malik_davis_rb,Malik Davis,malik davis,RB,DAL,legacy_fantasypros
 marshawn_lloyd_rb,MarShawn Lloyd,marshawn lloyd,RB,GB,legacy_fantasypros
@@ -398,7 +398,7 @@ ben_sims_te,Ben Sims,ben sims,TE,MIA,legacy_fantasypros
 ben_sinnott_te,Ben Sinnott,ben sinnott,TE,WAS,legacy_fantasypros
 ben_yurosek_te,Ben Yurosek,ben yurosek,TE,MIN,Sleeper
 blake_whiteheart_te,Blake Whiteheart,blake whiteheart,TE,CLE,legacy_fantasypros
-brenton_strange_te,Brenton Strange,brenton strange,TE,JAX,legacy_fantasypros
+brenton_strange_te,Brenton Strange,brenton strange,TE,JAC,legacy_fantasypros
 brevin_jordan_te,Brevin Jordan,brevin jordan,TE,HOU,legacy_fantasypros
 brevyn_spann_ford_te,Brevyn Spann-Ford,brevyn spann ford,TE,DAL,legacy_fantasypros
 brock_bowers_te,Brock Bowers,brock bowers,TE,LV,legacy_fantasypros
@@ -504,7 +504,7 @@ mitchell_evans_te,Mitchell Evans,mitchell evans,TE,CAR,legacy_fantasypros
 mo_alie_cox_te,Mo Alie-Cox,mo alie cox,TE,IND,legacy_fantasypros
 moliki_matavao_te,Moliki Matavao,moliki matavao,TE,NO,legacy_fantasypros
 nate_adkins_te,Nate Adkins,nate adkins,TE,DEN,legacy_fantasypros
-nate_boerkircher_te,Nate Boerkircher,nate boerkircher,TE,JAX,legacy_fantasypros
+nate_boerkircher_te,Nate Boerkircher,nate boerkircher,TE,JAC,legacy_fantasypros
 nick_vannett_te,Nick Vannett,nick vannett,TE,SEA,legacy_fantasypros
 noah_fant_te,Noah Fant,noah fant,TE,NO,legacy_fantasypros
 noah_gray_te,Noah Gray,noah gray,TE,KC,legacy_fantasypros
@@ -524,7 +524,7 @@ shane_zylstra_te,Shane Zylstra,shane zylstra,TE,BUF,Sleeper
 stone_smartt_te,Stone Smartt,stone smartt,TE,PHI,Sleeper
 t_j_hockenson_te,T.J. Hockenson,t j hockenson,TE,MIN,legacy_fantasypros
 tanner_hudson_te,Tanner Hudson,tanner hudson,TE,CIN,legacy_fantasypros
-tanner_koziol_te,Tanner Koziol,tanner koziol,TE,JAX,legacy_fantasypros
+tanner_koziol_te,Tanner Koziol,tanner koziol,TE,JAC,legacy_fantasypros
 taysom_hill_te,Taysom Hill,taysom hill,TE,FA,legacy_fantasypros
 teagan_quitoriano_te,Teagan Quitoriano,teagan quitoriano,TE,ARI,DynastyProcess
 terrance_ferguson_te,Terrance Ferguson,terrance ferguson,TE,LAR,legacy_fantasypros
@@ -565,7 +565,7 @@ brandin_cooks_wr,Brandin Cooks,brandin cooks,WR,FA,legacy_fantasypros
 brandon_aiyuk_wr,Brandon Aiyuk,brandon aiyuk,WR,SF,legacy_fantasypros
 braxton_berrios_wr,Braxton Berrios,braxton berrios,WR,NYG,legacy_fantasypros
 brenen_thompson_wr,Brenen Thompson,brenen thompson,WR,LAC,legacy_fantasypros
-brian_thomas_wr,Brian Thomas Jr.,brian thomas,WR,JAX,legacy_fantasypros
+brian_thomas_wr,Brian Thomas Jr.,brian thomas,WR,JAC,legacy_fantasypros
 britain_covey_wr,Britain Covey,britain covey,WR,PHI,legacy_fantasypros
 bryce_lance_wr,Bryce Lance,bryce lance,WR,NO,legacy_fantasypros
 brycen_tremayne_wr,Brycen Tremayne,brycen tremayne,WR,CAR,legacy_fantasypros
@@ -658,7 +658,7 @@ jacob_cowing_wr,Jacob Cowing,jacob cowing,WR,SF,legacy_fantasypros
 jahan_dotson_wr,Jahan Dotson,jahan dotson,WR,ATL,legacy_fantasypros
 jahdae_walker_wr,Jahdae Walker,jahdae walker,WR,CHI,legacy_fantasypros
 jake_bobo_wr,Jake Bobo,jake bobo,WR,SEA,legacy_fantasypros
-jakobi_meyers_wr,Jakobi Meyers,jakobi meyers,WR,JAX,legacy_fantasypros
+jakobi_meyers_wr,Jakobi Meyers,jakobi meyers,WR,JAC,legacy_fantasypros
 jalen_brooks_wr,Jalen Brooks,jalen brooks,WR,ARI,legacy_fantasypros
 jalen_coker_wr,Jalen Coker,jalen coker,WR,CAR,legacy_fantasypros
 jalen_mcmillan_wr,Jalen McMillan,jalen mcmillan,WR,TB,legacy_fantasypros
@@ -690,7 +690,7 @@ jordan_addison_wr,Jordan Addison,jordan addison,WR,MIN,legacy_fantasypros
 jordan_watkins_wr,Jordan Watkins,jordan watkins,WR,SF,legacy_fantasypros
 jordan_whittington_wr,Jordan Whittington,jordan whittington,WR,LAR,legacy_fantasypros
 jordyn_tyson_wr,Jordyn Tyson,jordyn tyson,WR,NO,legacy_fantasypros
-josh_cameron_wr,Josh Cameron,josh cameron,WR,JAX,legacy_fantasypros
+josh_cameron_wr,Josh Cameron,josh cameron,WR,JAC,legacy_fantasypros
 josh_downs_wr,Josh Downs,josh downs,WR,IND,legacy_fantasypros
 josh_reynolds_wr,Josh Reynolds,josh reynolds,WR,FA,Sleeper
 joshua_palmer_wr,Joshua Palmer,joshua palmer,WR,BUF,legacy_fantasypros
@@ -750,7 +750,7 @@ noah_thomas_wr,Noah Thomas,noah thomas,WR,CIN,Sleeper
 odell_beckham_wr,Odell Beckham Jr.,odell beckham,WR,NYG,legacy_fantasypros
 olamide_zaccheaus_wr,Olamide Zaccheaus,olamide zaccheaus,WR,ATL,legacy_fantasypros
 omar_cooper_wr,Omar Cooper Jr.,omar cooper,WR,NYJ,legacy_fantasypros
-parker_washington_wr,Parker Washington,parker washington,WR,JAX,legacy_fantasypros
+parker_washington_wr,Parker Washington,parker washington,WR,JAC,legacy_fantasypros
 pat_bryant_wr,Pat Bryant,pat bryant,WR,DEN,legacy_fantasypros
 puka_nacua_wr,Puka Nacua,puka nacua,WR,LAR,legacy_fantasypros
 quentin_johnston_wr,Quentin Johnston,quentin johnston,WR,LAC,legacy_fantasypros
@@ -785,10 +785,10 @@ tez_johnson_wr,Tez Johnson,tez johnson,WR,TB,legacy_fantasypros
 theo_wease_wr,Theo Wease Jr.,theo wease,WR,MIA,legacy_fantasypros
 tim_patrick_wr,Tim Patrick,tim patrick,WR,NYJ,legacy_fantasypros
 tory_horton_wr,Tory Horton,tory horton,WR,SEA,legacy_fantasypros
-travis_hunter_wr,Travis Hunter,travis hunter,WR,JAX,legacy_fantasypros
+travis_hunter_wr,Travis Hunter,travis hunter,WR,JAC,legacy_fantasypros
 tre_tucker_wr,Tre Tucker,tre tucker,WR,LV,legacy_fantasypros
 tre_harris_wr,Tre' Harris,tre harris,WR,LAC,legacy_fantasypros
-trebor_pena_wr,Trebor Pena,trebor pena,WR,JAX,Sleeper
+trebor_pena_wr,Trebor Pena,trebor pena,WR,JAC,Sleeper
 trent_sherfield_wr,Trent Sherfield,trent sherfield,WR,BUF,Sleeper
 trey_palmer_wr,Trey Palmer,trey palmer,WR,NO,legacy_fantasypros
 treylon_burks_wr,Treylon Burks,treylon burks,WR,WAS,legacy_fantasypros
