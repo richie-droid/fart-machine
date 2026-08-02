@@ -33,16 +33,19 @@ If a count or timestamp in this document differs from a current generated file,
 inspect the current pipeline output and update this handoff rather than blindly
 preserving the stale value.
 
-## Status at a glance (2026-07-30)
+## Status at a glance (updated 2026-08-02)
 
 | Area | Status |
 |------|--------|
 | Data pipeline (Sleeper, DynastyProcess, Boone, roster, crosswalk, FART) | Implemented and validated |
 | Local Streamlit dashboard (`app.py` / `RUN_DASHBOARD.cmd`) | Implemented and validated |
 | In-dashboard source refresh, Update All, roster upload, scoring inspector | Implemented and validated |
-| Hosted / multi-computer deployment | **Not implemented** |
-| EAV, League Analysis/Strategy, midseason workflows | Deferred |
-| FantasyPros as an active source | Retired; do not restore without explicit user request |
+| Hosted deployment (Railway, GitHub auto-redeploy, persistent volume) | Implemented (2026-08-01) |
+| League Analysis (power rank, positional starters, budget, Claude strategy label) | First pass implemented (2026-08-01) |
+| EAV | **Not working.** 5 algorithmic attempts rejected; PAUSED pending user's manual calibration (see "Estimated Auction Value") |
+| League Analysis/Strategy refinement (free-agent availability at position of need) | Deferred, depends on EAV |
+| Midseason trade-deadline workflows | Deferred |
+| ESPN enrichment, FantasyPros as an active source | Retired 2026-08-01; do not restore without explicit user request |
 
 ## Executive summary
 
@@ -287,7 +290,7 @@ Formula:
 - Negative: Our Rank (Overall Rank) is less favorable than Dynasty ECR.
 - Blank when the comparison cannot be computed.
 
-### Estimated Auction Value (implemented 2026-08-02, v1)
+### Estimated Auction Value (started 2026-08-02, status: PAUSED — see below)
 
 This is the user-approved design phase referenced above. Full draft-history
 images (2022-2025) were initially transcribed for this purpose, then
@@ -295,50 +298,94 @@ deliberately abandoned as an EAV input: the league raised its salary cap and
 adjusted every contract upward a few years back, so historical dollar figures
 are not comparable across seasons, and reconstructing each team's point-in-time
 budget and roster construction at draft time is not practical from what's
-available. EAV is instead derived entirely from current-season data via
-`02_system/scripts/build_eav.py`, run immediately after `build_league_analysis.py`
-in every pipeline (needs its remaining-cap output).
+available. EAV is derived entirely from current-season data instead, via
+`02_system/scripts/build_eav.py`.
 
-Methodology, in order:
+**Current status: the algorithm does not work yet and the user's verdict on
+the latest attempt was "this is terrible."** Do not treat anything below as
+settled. `build_eav.py` currently contains the v5 attempt (still wired into
+every pipeline, still populating `estimated_auction_value` in the live
+dashboard) purely because nothing better has replaced it yet — its output is
+explicitly known-bad and should not be trusted or cited as a working feature.
+The next step, in progress, is manual calibration: `EAV_Manual_Calibration.xlsx`
+(one tab per QB/RB/WR, top 24 rostered players by current salary alongside
+the top 24 free agents by Our Score with a blank input column) was handed to
+the user to fill in by hand. A future session should ask for those manually
+assigned numbers and try to reverse-engineer what actual pattern the user's
+judgment follows, rather than proposing another top-down formula.
 
-1. **Value Over Replacement (VOR).** For QB/RB/WR/TE, replacement level is the
-   Our Score of the player at the league's derived demand rank for that
-   position — base roster starters plus an even share of FLEX/SUPERFLEX
-   demand apportioned across each slot's eligible positions (fully derived
-   from `rk_dynasty.json`, no hardcoded per-position constants). Computed
-   across the full player pool (rostered + free agent), since replacement
-   level means "best available for free right now." VOR = `max(0, Our Score -
-   replacement level)`; only free agents with positive VOR get a value.
-2. **Market adjustment via Dynasty ECR.** Within each position's positive-VOR
-   free agents, compare a player's Our-Score rank to their Dynasty ECR rank.
-   A player the market ranks better than points alone suggest gets a bounded
-   premium (via `tanh`, so a couple of rank spots can't swing value wildly);
-   ranked worse gets a bounded discount.
-3. **Positional scarcity.** Positions with fewer positive-VOR free agents
-   relative to league-wide demand get a price premium; deeper positions get
-   a discount. Bounded to [0.75, 1.35].
-4. **Calibration.** All values are scaled so their sum equals **80%** of the
-   league's total remaining cap space (`league_analysis.csv`, summed across
-   all 12 teams) — the reserved 20% reflects that teams never spend every
-   last dollar in one auction. Positive-value players are floored at the
-   league's minimum bid ($1).
+Five approaches were tried and rejected, in order. Read this before proposing
+a sixth top-down formula — the goal is to learn *why* each failed, not to
+avoid repeating the exact same one:
 
-K and DST are excluded from EAV, same reasoning as League Analysis's power
-score: kicker scoring is explicitly provisional, and neither position is a
-scarce dynasty asset the way QB/RB/WR/TE are.
+1. **VOR + Dynasty ECR adjustment + positional scarcity, calibrated to 80% of
+   remaining cap.** Replacement level = Our Score at the league's derived
+   demand rank per position (starters + FLEX/SUPERFLEX share, from
+   `rk_dynasty.json`). Rejected: with only ~24 total free agents clearing
+   replacement level league-wide, forcing their values to collectively sum to
+   the *entire* 80%-of-cap pool inflated the top of the market to
+   unrealistic levels ($183 RBs against a $61 highest actual rostered RB
+   salary).
+2. **Direct percentile interpolation against real rostered salaries**
+   (blend Our Score/ECR into one quality percentile per player, interpolate
+   free agents against the empirical rostered percentile-to-salary curve).
+   Rejected: individual contracts are noisy in a contract-dynasty league —
+   one legitimately-explainable outlier (e.g. a QB still paid a real
+   veteran-market salary despite a since-cratered season) bent the whole
+   local interpolation around it. Binning into medians reduced this but
+   still undervalued the top of the market because the median absorbed real
+   investment alongside cheap "punt" contracts at the same nominal rank.
+3. **Starter-level salary (mean of the top demand(P) rostered salaries *by
+   salary rank*) + VOR-based linear scaling.** Better-grounded, but the
+   scaling still concentrated value narrowly and, once combined with the
+   80%-of-cap pool ceiling, ended up scaling everything down further —
+   Lamar Jackson landed at $31 against a stated expectation of $60-65.
+4. **Fixed rank-band tiers (QB 1-4/5-10/11-16, RB & WR 1-4/5-12/13-20/21+,
+   TE 1-3/4-6/7-16), with BOTH rostered pricing tiers and free-agent
+   eligibility tiers assigned by ranking the FULL combined (rostered + free
+   agent) pool by Our Score.** This is the version that surfaced the key
+   insight: ranking a free agent against already-rostered stars nobody can
+   actually bid on is the wrong comparison. Derrick Henry and Saquon
+   Barkley, clearly the best available free-agent RBs, priced as "Tier 2"
+   ($19) rather than "Tier 1" ($50) purely because several *rostered* RBs
+   outscored them — an accurate quality ranking, but not how auction
+   psychology actually works.
+5. **Same tiers, but free-agent eligibility ranked against OTHER FREE AGENTS
+   ONLY** (pricing tiers still come from rostered salary rank). This fixed
+   the Henry/Barkley problem directly — they became Tier 1 by definition as
+   the best available RBs — but exposed a starker version of the tier
+   system's core tradeoff: every player within a tier now visibly shares the
+   *exact same flat price* (e.g. the top 4 available QBs all priced at
+   $44 regardless of the real gap between them). The user's verdict: not
+   good enough to keep as-is.
 
-`fart_config.json`'s `estimated_auction_value.enabled` is now `true`. Sanity
-check on the first real run: Derrick Henry and Saquon Barkley (both clearly
-startable free-agent RBs) topped the board at $183 against a $1,166 total
-pool (80% of league remaining cap); Lamar Jackson led QBs at $102, consistent
-with superflex QB scarcity.
+Open questions / hypotheses for whoever picks this back up, informed by user
+feedback across these iterations:
 
-Explicitly deferred: League Tycoon's own `VAL`/`ADP` columns (present in the
-roster export) are intentionally not used as an input or calibration
-baseline, per explicit user decision — this model is fully independent of
-them. Weighing free-agent availability at a specific team's position of need
-(as opposed to league-wide scarcity) remains part of the still-deferred
-League Analysis/Strategy refinement, not EAV.
+- Rookie-scale contracts are cheap by fixed league rule, not by market
+  judgment, and should not be treated as comparable signal to a real
+  veteran/free-agent-market contract — ranking rostered players by salary
+  (not quality) for pricing tiers handles this automatically and should be
+  kept.
+- A rostered player's salary reflects a bet made *at the start of a season*
+  under "best of what was available" logic — the same logic that should
+  apply to a free agent being priced *now*. A since-declined but
+  legitimately-signed veteran contract (e.g. Justin Fields at $31 on a
+  29-point pace) is real signal, not noise to exclude.
+- Free agents should be compared to the current pool of what's actually
+  available, not to a full league-wide ranking that includes players no one
+  can bid on.
+- Flat per-tier pricing is the specific thing the user rejected. Whatever
+  replaces it needs within-tier (or continuous) differentiation without
+  reintroducing the individual-contract noise problems from attempts 2-3.
+- K and DST have been excluded from every attempt so far, same reasoning as
+  League Analysis's power score: kicker scoring is explicitly provisional,
+  and neither position is a scarce dynasty asset the way QB/RB/WR/TE are.
+  No feedback has challenged this; carry it forward unless told otherwise.
+- League Tycoon's own `VAL`/`ADP` columns (present in the roster export) are
+  intentionally excluded as an input or calibration baseline, per explicit
+  user decision in the original design conversation — this model is meant
+  to be fully independent of them.
 
 ## Pilot league configuration
 
@@ -864,16 +911,17 @@ The last known complete validation passed for:
 - League Analysis first pass: per-team power rank, positional starter counts,
   and salary-cap budget, plus an on-demand Claude-driven strategy label for
   the user's own team
-- EAV v1: VOR + Dynasty ECR market adjustment + positional scarcity,
-  calibrated to 80% of league remaining cap, current-season data only
-  (historical draft-history salaries were evaluated and explicitly rejected
-  as an input — see "Estimated Auction Value" above)
 
 ### Not yet implemented
 
+- EAV. Five algorithmic approaches were tried and rejected (see "Estimated
+  Auction Value" above for the full history); status is PAUSED pending
+  manual calibration data from the user. Historical draft-history salaries
+  were evaluated and explicitly rejected as an input regardless of
+  algorithm — that part is settled even though the algorithm itself isn't.
 - League Analysis/Strategy refinement that weighs free-agent availability at
-  a team's specific position of need (league-wide scarcity is in EAV; a
-  team-specific need model is not)
+  a team's specific position of need (this depends on EAV being settled
+  first, not just league-wide scarcity)
 
 Do not describe any of these as completed merely because their requirements are
 documented. The local dashboard and pipeline above are completed; do not rebuild
@@ -1148,10 +1196,11 @@ Use this as a regression checklist:
 - Our Score is league-scored Sleeper projected points only.
 - Dynasty ECR is mean of DynastyProcess 1QB and 2QB ECR.
 - Boone QB value is mean of 1QB and 2QB; other positions use PPR.
-- EAV is implemented (v1, 2026-08-02): VOR + Dynasty ECR adjustment +
-  positional scarcity, calibrated to 80% of league remaining cap. Current-
-  season data only; historical draft salaries are not comparable across
-  years (cap was raised) and are not used.
+- EAV is NOT working yet (5 rejected attempts as of 2026-08-02, status
+  PAUSED pending user's manual calibration in EAV_Manual_Calibration.xlsx —
+  see "Estimated Auction Value" for full history). Historical draft salaries
+  are not comparable across years (cap was raised) and are not used, but
+  that's the only settled part; the current-season algorithm is not.
 - Rank the complete player population before filtering free agents.
 - K/DST receive position ranks but not Overall Rank.
 - FantasyPros is not an active dependency; its scripts were removed 2026-08-01.

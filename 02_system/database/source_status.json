@@ -111,31 +111,131 @@
       "league_analysis_path": "02_system/database/league_analysis.csv"
     },
     "eav": {
-      "last_attempt_at": "2026-08-02T07:44:08",
+      "last_attempt_at": "2026-08-02T08:53:02",
       "last_attempt_status": "success",
-      "last_success_at": "2026-08-02T07:44:08",
+      "last_success_at": "2026-08-02T08:53:02",
       "last_error": "",
-      "methodology": "vor_ecr_scarcity_v1",
-      "cap_reserve_fraction": 0.8,
-      "total_pool": 1166.4,
-      "players_valued": 24,
-      "position_demand": {
-        "QB": 15.0,
-        "RB": 31.0,
-        "WR": 31.0,
-        "TE": 19.0
-      },
-      "position_replacement_score": {
-        "QB": 213.94,
-        "RB": 158.1,
-        "WR": 168.2,
-        "TE": 123.4
-      },
-      "position_scarcity_multiplier": {
-        "QB": 1.008,
-        "RB": 1.19,
-        "WR": 1.35,
-        "TE": 0.75
+      "methodology": "tiered_rank_bands_v4_no_pool_ceiling",
+      "rostered_salary_cap_multiplier": 1.15,
+      "assigned_total": 2584,
+      "players_valued": 569,
+      "position_stats": {
+        "QB": {
+          "rostered_count": 23,
+          "highest_rostered_salary": 67.0,
+          "value_cap": 77.05,
+          "free_agent_count": 83,
+          "tiers": [
+            {
+              "tier": 1,
+              "ranks": "1-4",
+              "rostered_in_tier": 4,
+              "price": 44.5
+            },
+            {
+              "tier": 2,
+              "ranks": "5-10",
+              "rostered_in_tier": 6,
+              "price": 10.83
+            },
+            {
+              "tier": 3,
+              "ranks": "11-16",
+              "rostered_in_tier": 6,
+              "price": 6.17
+            }
+          ]
+        },
+        "RB": {
+          "rostered_count": 56,
+          "highest_rostered_salary": 61.0,
+          "value_cap": 70.14999999999999,
+          "free_agent_count": 150,
+          "tiers": [
+            {
+              "tier": 1,
+              "ranks": "1-4",
+              "rostered_in_tier": 4,
+              "price": 50.0
+            },
+            {
+              "tier": 2,
+              "ranks": "5-12",
+              "rostered_in_tier": 8,
+              "price": 19.38
+            },
+            {
+              "tier": 3,
+              "ranks": "13-20",
+              "rostered_in_tier": 8,
+              "price": 10.38
+            },
+            {
+              "tier": 4,
+              "ranks": "21-+",
+              "rostered_in_tier": 36,
+              "price": 3.75
+            }
+          ]
+        },
+        "WR": {
+          "rostered_count": 71,
+          "highest_rostered_salary": 40.0,
+          "value_cap": 46.0,
+          "free_agent_count": 201,
+          "tiers": [
+            {
+              "tier": 1,
+              "ranks": "1-4",
+              "rostered_in_tier": 4,
+              "price": 33.25
+            },
+            {
+              "tier": 2,
+              "ranks": "5-12",
+              "rostered_in_tier": 8,
+              "price": 15.75
+            },
+            {
+              "tier": 3,
+              "ranks": "13-20",
+              "rostered_in_tier": 8,
+              "price": 8.62
+            },
+            {
+              "tier": 4,
+              "ranks": "21-+",
+              "rostered_in_tier": 51,
+              "price": 3.86
+            }
+          ]
+        },
+        "TE": {
+          "rostered_count": 20,
+          "highest_rostered_salary": 27.0,
+          "value_cap": 31.049999999999997,
+          "free_agent_count": 135,
+          "tiers": [
+            {
+              "tier": 1,
+              "ranks": "1-3",
+              "rostered_in_tier": 3,
+              "price": 16.33
+            },
+            {
+              "tier": 2,
+              "ranks": "4-6",
+              "rostered_in_tier": 3,
+              "price": 8.0
+            },
+            {
+              "tier": 3,
+              "ranks": "7-16",
+              "rostered_in_tier": 10,
+              "price": 3.8
+            }
+          ]
+        }
       }
     }
   }
