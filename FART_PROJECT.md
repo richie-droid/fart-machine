@@ -42,7 +42,7 @@ preserving the stale value.
 | In-dashboard source refresh, Update All, roster upload, scoring inspector | Implemented and validated |
 | Hosted deployment (Railway, GitHub auto-redeploy, persistent volume) | Implemented (2026-08-01) |
 | League Analysis (power rank, positional starters, budget, Claude strategy label) | First pass implemented (2026-08-01) |
-| EAV | v6 implemented and **enabled in the dashboard** (2026-08-02): composite-rank exponential decay reverse-engineered from user's manual calibration, reviewed and approved by the user (see "Estimated Auction Value") |
+| EAV | v6 implemented and **enabled in the dashboard** (2026-08-02): composite-rank exponential decay reverse-engineered from user's manual calibration, reviewed and approved by the user (see "Estimated Auction Value"). **Manually overridable for QB/RB/WR/TE (2026-08-02)**, same pattern as Hot/Cold — see "Estimated Auction Value manual overrides" |
 | Hot/Cold player flags | Implemented (2026-08-02): user-editable manual flag column in the FART grid, green/red font, persisted per-league to `02_system/database/<league_id>/player_flags.csv` (see "Hot/Cold player flags") |
 | Multi-league support | Implemented (2026-08-02): the pipeline and dashboard are genuinely multi-tenant — every script takes `--league`, every per-league output lives under `02_system/database/<league_id>/`, and the dashboard's league selector discovers leagues dynamically from `00_admin/leagues/*.json` (see "Multi-league architecture" and `docs/adding-a-league.md`). Two leagues live today: `rk_dynasty` and `league_of_fantasy`. Three bootstrap-ordering bugs surfaced by the first hosted deploy and by adding the second league are fixed — see "Three real bugs found and fixed after the first hosted deploy" before touching this again. |
 | League Analysis/Strategy refinement (free-agent availability at position of need) | Deferred, depends on EAV |
@@ -465,6 +465,59 @@ Implementation (`app.py`):
   disk, survives a full page reload, survives an unrelated `build_eav.py`
   rerun (simulating a projection update), and reverts cleanly to blank when
   the flag is cleared or the file is absent.
+
+### Estimated Auction Value manual overrides (implemented 2026-08-02)
+
+The same user-editable-override pattern as Hot/Cold, applied to a computed
+numeric field instead of a three-state flag — the design question flagged
+in the prior handoff ("survive `build_eav.py` recompute" + "make clear
+which values are computed vs. hand-set") is resolved as follows.
+
+- Persisted per-league to
+  `02_system/database/<league_id>/eav_overrides.csv` (`player_id,value`).
+  Same directory tier as `player_flags.csv` for the same reason: backed by
+  the Railway persistent volume, and no pipeline script (`build_eav.py`
+  included) ever reads or writes it, so a hand-set value survives every
+  local projection refresh, every `build_eav.py` recompute, and every
+  hosted redeploy.
+- Editable only for QB/RB/WR/TE in the grid — the positions `build_eav.py`
+  actually models. K/DST have no computed baseline to revert to, so an edit
+  on those rows is discarded on the next rerun rather than persisted.
+- **Merge, not decoration**: on each render, `app.py`'s `main()` loads
+  `eav_overrides.csv`, keeps the pipeline's computed value in a parallel
+  `eav_computed` column, and overwrites `estimated_auction_value` itself
+  with the override for any flagged player before the position-limit filter
+  is applied (same point Hot/Cold's flag merge happens). This is what makes
+  the override survive a `build_eav.py` recompute: the override always wins
+  for that player regardless of what the new computed number is.
+- **Computed vs. hand-set is visually distinct**: the grid's `Estimated
+  Auction Value` column is `editable=True` with an `agNumberCellEditor`
+  (ag-Grid Community, no enterprise module needed — same constraint as
+  Hot/Cold's `agSelectCellEditor`). Overridden cells render in amber
+  (`#f0b429`) via `cellClassRules`, the same mechanism Hot/Cold uses for
+  green/red.
+- **Clearing an override**: blanking the cell, or retyping the exact
+  current computed value, both clear the override and revert to computed.
+  (Retyping-clears was an explicit user decision, to avoid an override that
+  happens to numerically match today's computed value getting permanently
+  "stuck" and failing to track a future recompute.)
+- `build_grid`'s post-grid diff/save logic mirrors Hot/Cold's shape exactly
+  (compare `grid_return.data` against the previously-loaded state, save
+  only on an actual change, atomic tempfile+`os.replace` write), extended
+  with the numeric-parse/epsilon-equality/position-restriction rules above.
+- Verified in a live `streamlit run` session: seeding `eav_overrides.csv`
+  directly with an override for a real player (A.J. Brown, computed $20 →
+  override $77) rendered $77 in the grid with the amber
+  `eav-override-cell` class attached, confirming the merge and styling
+  paths. The diff/save logic itself (new override, blank-clears,
+  retype-computed-clears, K/DST edits discarded) was exercised directly
+  against the real functions imported from `app.py` with synthetic
+  AgGrid-return frames, since this sandboxed browser session could not
+  drive a genuine double-click-into-edit-mode gesture against the
+  virtualized ag-Grid cell (no screenshot compositing available, and
+  ag-Grid's dblclick-to-edit doesn't respond to synthetic DOM events). The
+  underlying `grid_return.data` round-trip mechanism itself is the same one
+  already proven live for Hot/Cold, so the untested slice is narrow.
 
 ## Multi-league architecture (implemented 2026-08-02)
 
@@ -1062,8 +1115,10 @@ The local dashboard table is interactive and supports:
 - Column hiding
 - Pinning
 - Reordering
-- One user-editable column: Hot/Cold (see "Hot/Cold player flags" above).
-  Every other column is read-only, computed by the pipeline.
+- Two user-editable columns: Hot/Cold (see "Hot/Cold player flags" above)
+  and Estimated Auction Value for QB/RB/WR/TE (see "Estimated Auction Value
+  manual overrides" above). Every other column is read-only, computed by
+  the pipeline.
 
 The settled default columns, in order, match `app.py` `DISPLAY_COLUMN_MAP`:
 
@@ -1164,6 +1219,10 @@ The last known complete validation passed for:
   five rejected earlier attempts. Historical draft-history salaries were
   evaluated and explicitly rejected as an input regardless of algorithm —
   that part was settled before v6 and remains so.
+- EAV manual overrides for QB/RB/WR/TE (2026-08-02): user-editable in the
+  FART grid, overrides `build_eav.py`'s computed value and survives its
+  recomputes, persisted independently of the pipeline — see "Estimated
+  Auction Value manual overrides".
 - Hot/Cold player flags (2026-08-02): user-editable manual annotation in
   the FART grid, persisted independently of the pipeline — see "Hot/Cold
   player flags".
@@ -1308,6 +1367,10 @@ Per-league (`02_system/database/<league_id>/`, e.g. `rk_dynasty/`):
 - `player_flags.csv` — user's manual Hot/Cold flags; not a pipeline output,
   no script writes it except `app.py` itself (see "Hot/Cold player flags").
   May not exist if nothing is flagged yet.
+- `eav_overrides.csv` — user's manual EAV overrides for QB/RB/WR/TE; not a
+  pipeline output, no script writes it except `app.py` itself (see
+  "Estimated Auction Value manual overrides"). May not exist if nothing is
+  overridden yet.
 - `02_system/database/ranking_snapshots/<league_id>/`
 
 ### Core scripts
@@ -1431,28 +1494,18 @@ feature work.
 
 ### Most likely next phase
 
-Local first deliverable, hosted deployment, EAV v6, Hot/Cold flags, and
-multi-league support are all implemented and validated as of 2026-08-02 —
-see "Status at a glance". The next requested work item is **making the
-Estimated Auction Value field manually editable**, the same pattern already
-built for Hot/Cold flags: EAV is currently a fully computed column (see
-"Estimated Auction Value" and `build_eav.py`), and the user wants to be able
-to override individual values by hand in the dashboard grid.
+Local first deliverable, hosted deployment, EAV v6, Hot/Cold flags,
+multi-league support, and EAV manual overrides are all implemented and
+validated as of 2026-08-02 — see "Status at a glance". There is no single
+obvious next work item queued; candidates carried forward from earlier
+sections include the League Analysis/Strategy refinement that weighs
+free-agent availability at a team's position of need (now unblocked since
+EAV is enabled, but still unbuilt — see "League Analysis"), and the open
+questions listed below (TE calibration tab, final hosting/branding
+decisions, midseason trade-deadline workflows). Confirm with the user
+before assuming any of these is the intended next task.
 
-Before starting, read the Hot/Cold implementation closely (`app.py`'s
-`load_player_flags`/`save_player_flags`/`build_grid`, and the "Hot/Cold
-player flags" section above) — it's the direct precedent for this feature:
-a per-league override file under `02_system/database/<league_id>/` that no
-pipeline script writes to, merged onto the computed data at render time,
-edited in-grid via AgGrid's cell editing. The open design question EAV adds
-that Hot/Cold didn't have: EAV is a single numeric value, not a three-state
-flag, and `build_eav.py` recomputes it on every pipeline rebuild — so a
-manual override needs to survive that recompute (i.e., the merge needs to
-suppress/override the computed value for any player with a manual entry,
-not just decorate it) and the UI needs to make clear which values are
-computed vs. hand-overridden.
-
-This "most likely next phase" is context, not authorization to build it in a turn
+This section is context, not authorization to build anything in a turn
 where the user asked only for documentation.
 
 ## Questions that remain open
@@ -1500,6 +1553,11 @@ Use this as a regression checklist:
   per-league to `02_system/database/<league_id>/player_flags.csv`,
   independent of every pipeline script — see "Hot/Cold player flags" for
   full detail.
+- EAV manual overrides (2026-08-02): editable for QB/RB/WR/TE, amber when
+  overridden, persisted per-league to
+  `02_system/database/<league_id>/eav_overrides.csv`, overrides
+  `build_eav.py`'s computed value and survives its recomputes — see
+  "Estimated Auction Value manual overrides" for full detail.
 - Multi-league support (2026-08-02): every pipeline script takes
   `--league`, per-league outputs live under `02_system/database/<league_id>/`,
   and the dashboard discovers leagues dynamically from
