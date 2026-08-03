@@ -197,6 +197,32 @@ def process_upload(input_path: Path, league_id: str) -> tuple[int, dict[str, Any
                 "details": steps[-1]["stdout"] or steps[-1]["stderr"],
             }
 
+        # build_fart_rankings.py needs this league's scored projections, but
+        # a brand-new league has never had "Update Sleeper" run for it --
+        # and Update Sleeper itself requires a roster to already exist, so
+        # there's no UI path to bootstrap this before the first upload.
+        # Score from whatever's already cached (global, shared across every
+        # league) so this first upload can complete on its own.
+        scored_path = league_paths.league_db_path(league_id, "scored_projections.csv")
+        if not scored_path.exists():
+            bootstrap_step = run_python_script(
+                "update_sleeper_projections.py", "--cache-only", "--league", league_id
+            )
+            steps.append(bootstrap_step)
+            if bootstrap_step["return_code"] != 0:
+                return 1, {
+                    "status": "error",
+                    "message": (
+                        "This league has no scored projections yet, and there's no "
+                        "cached Sleeper data to bootstrap them from. Run Update "
+                        "Sleeper for an existing league first, then retry this "
+                        "upload."
+                    ),
+                    "processed_at": started_at,
+                    "failed_step": bootstrap_step["script"],
+                    "details": bootstrap_step["stdout"] or bootstrap_step["stderr"],
+                }
+
         for script_name in PIPELINE_SCRIPTS:
             step = run_python_script(script_name, "--league", league_id)
             steps.append(step)
