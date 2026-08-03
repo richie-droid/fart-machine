@@ -34,6 +34,9 @@ def component_specs(
 ) -> list[dict[str, Any]]:
     scoring = league_config["scoring"]
     if position in {"QB", "RB", "WR", "TE"}:
+        completions_per_point = numeric(
+            scoring["passing"].get("completions_per_point")
+        )
         return [
             {
                 "label": "Passing yards",
@@ -60,11 +63,15 @@ def component_specs(
                 "label": "Completions",
                 "input": "pass_cmp",
                 "points": "points_completions",
-                "multiplier": 1
-                / numeric(scoring["passing"]["completions_per_point"]),
-                "rule": divide_rule(
-                    scoring["passing"]["completions_per_point"],
-                    "completions",
+                "multiplier": (
+                    1 / completions_per_point
+                    if completions_per_point > 0
+                    else 0
+                ),
+                "rule": (
+                    divide_rule(completions_per_point, "completions")
+                    if completions_per_point > 0
+                    else "No completion points"
                 ),
             },
             {
