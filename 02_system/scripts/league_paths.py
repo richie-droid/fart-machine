@@ -36,7 +36,6 @@ PLAYER_REGISTRY_PATH = DATABASE_DIR / "player_registry.csv"
 SLEEPER_PROJECTIONS_PATH = DATABASE_DIR / "sleeper_current_projections.csv"
 DYNASTYPROCESS_PATH = DATABASE_DIR / "dynastyprocess_current_rankings.csv"
 BOONE_PATH = DATABASE_DIR / "boone_dynasty_rankings.csv"
-ESPN_PATH = DATABASE_DIR / "espn_player_directory.csv"
 SOURCE_STATUS_PATH = DATABASE_DIR / "source_status.json"
 
 SNAPSHOT_ROOT = DATABASE_DIR / "ranking_snapshots"

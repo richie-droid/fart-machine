@@ -13,9 +13,9 @@ from typing import Any
 import pandas as pd
 
 import league_paths
-from sleeper_projections_poc import (
+from sleeper_projection_core import (
+    CACHE_DIR,
     FART_POSITIONS,
-    OUTPUT_DIR as POC_OUTPUT_DIR,
     fetch_or_read_cache,
     match_registry,
     normalize_name,
@@ -170,7 +170,7 @@ def assign_canonical_ids(
 ) -> tuple[pd.DataFrame, pd.DataFrame, int]:
     master = pd.read_csv(PLAYER_MASTER_PATH, dtype=str).fillna("")
     if "identity_source" not in master.columns:
-        master["identity_source"] = "legacy_fantasypros"
+        master["identity_source"] = "legacy_seed"
 
     existing_ids = set(master["player_id"])
     existing_keys = {
@@ -282,7 +282,7 @@ def main() -> int:
     try:
         league = league_paths.load_league_config(league_id)
         fart = read_json(FART_CONFIG_PATH)
-        cache_path = POC_OUTPUT_DIR / f"sleeper_{args.season}_projections.json"
+        cache_path = CACHE_DIR / f"sleeper_{args.season}_projections.json"
         if args.cache_only and not cache_path.exists():
             raise FileNotFoundError(
                 f"--cache-only requested but no cache exists: {cache_path}"

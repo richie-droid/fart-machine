@@ -432,7 +432,7 @@ def assign_canonical_ids(
 ) -> tuple[pd.DataFrame, pd.DataFrame, int]:
     master = pd.read_csv(PLAYER_MASTER_PATH, dtype=str).fillna("")
     if "identity_source" not in master.columns:
-        master["identity_source"] = "legacy_fantasypros"
+        master["identity_source"] = "legacy_seed"
 
     existing_ids = set(master["player_id"])
     existing_keys = {

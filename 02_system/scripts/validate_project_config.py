@@ -50,6 +50,42 @@ def require(
         errors.append(message)
 
 
+def validate_rk_regression(
+    league: dict[str, Any],
+    errors: list[str],
+) -> None:
+    """Pin the pilot league values that materially affect rankings and EAV."""
+    expected_starters = {
+        "QB": 1,
+        "RB": 2,
+        "WR": 2,
+        "TE": 1,
+        "FLEX": 1,
+        "SUPERFLEX": 1,
+        "DST": 1,
+        "K": 1,
+    }
+    checks = (
+        (league.get("platform") == "League Tycoon", "platform must be League Tycoon"),
+        (league.get("teams") == 12, "teams must equal 12"),
+        (league.get("salary_cap", {}).get("cap") == 250, "salary cap must equal $250"),
+        (league.get("salary_cap", {}).get("minimum_salary") == 1, "minimum salary must equal $1"),
+        (league.get("roster", {}).get("bench") == 15, "bench must equal 15"),
+        (league.get("roster", {}).get("ir") == 15, "IR slots must equal 15"),
+        (league.get("scoring", {}).get("receiving", {}).get("reception") == 0.5, "reception scoring must equal 0.5"),
+        (league.get("scoring", {}).get("passing", {}).get("touchdown") == 4, "passing TD must equal 4"),
+        (league.get("scoring", {}).get("rushing", {}).get("touchdown") == 8, "rushing TD must equal 8"),
+        (league.get("scoring", {}).get("receiving", {}).get("touchdown") == 8, "receiving TD must equal 8"),
+        (league.get("contracts", {}).get("maximum_years") == 5, "maximum contract length must equal 5"),
+        (league.get("rookie_draft", {}).get("rounds") == 3, "rookie draft must have 3 rounds"),
+        (league.get("rookie_draft", {}).get("rookie_pay_scale_start_percent_of_cap") == 4.5, "rookie pay scale must start at 4.5%"),
+        (league.get("ir", {}).get("salary_cap_percent") == 30, "IR salary cap percentage must equal 30%"),
+        (league.get("roster", {}).get("starters") == expected_starters, "starter configuration does not match RK Dynasty"),
+    )
+    for passed, message in checks:
+        require(passed, f"rk_dynasty regression: {message}", errors)
+
+
 def main() -> int:
     errors: list[str] = []
     fart = load_json(FART_PATH, errors)
@@ -89,6 +125,8 @@ def main() -> int:
             f"{league_id} and source seasons must match",
             errors,
         )
+        if league_id == "rk_dynasty":
+            validate_rk_regression(league, errors)
 
     require(
         fart.get("display_name") == "Free Agent Rankings Table",

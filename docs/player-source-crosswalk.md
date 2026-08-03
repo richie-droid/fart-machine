@@ -2,12 +2,8 @@
 
 The player source crosswalk connects the source-neutral FART player universe
 to Sleeper projections, DynastyProcess dynasty rankings, Justin Boone dynasty
-values, and League Tycoon roster status.
-
-ESPN identifier columns remain in the crosswalk schema for backward
-compatibility but are always empty as of 2026-08-01 — the ESPN depth-chart
-capture/parse scripts and canonical ESPN data were removed (unused, and
-required a Playwright browser dependency that hosting doesn't need).
+values, and League Tycoon roster status. Retired ESPN and FantasyPros fields
+are not part of the current crosswalk schema.
 
 ## Canonical identity
 
@@ -21,14 +17,13 @@ player-position records.
 
 ## Crosswalk output
 
-`02_system/database/player_source_crosswalk.csv` contains one row per canonical
-player-position record. It includes:
+`02_system/database/<league_id>/player_source_crosswalk.csv` contains one row
+per canonical player-position record. It includes:
 
 - Stable internal player ID and identity source
 - Sleeper ID, projection availability, team, and freshness
 - DynastyProcess source ID, 1QB/2QB ECR, RK Dynasty ECR, age, values, and date
 - Boone position rank, component trade values, composite value, and overall rank
-- ESPN ID, name, and NFL team (always empty; see note above)
 - League Tycoon roster status and fantasy team
 - Per-source match status
 
@@ -49,7 +44,7 @@ Confirmed source-name differences belong in:
 ## Current coverage
 
 - Canonical player-position rows: 818
-- Sleeper: 635 of 635 projected rows
+- Sleeper: 633 of 633 projected rows
 - DynastyProcess: 646 of 646 ranking rows
 - Boone: 410 of 410 ranking rows
 - League Tycoon: 181 of 182 rostered rows
@@ -61,10 +56,10 @@ Sleeper, DynastyProcess, and Boone sources have complete identity coverage.
 
 ```text
 02_system/database/player_registry.csv
-02_system/database/player_source_crosswalk.csv
-logs/player_source_crosswalk_exceptions.csv
-logs/player_source_team_mismatches.csv
-logs/player_source_crosswalk_validation.txt
+02_system/database/<league_id>/player_source_crosswalk.csv
+logs/<league_id>/player_source_crosswalk_exceptions.csv
+logs/<league_id>/player_source_team_mismatches.csv
+logs/<league_id>/player_source_crosswalk_validation.txt
 ```
 
 Refresh Boone and rebuild the full crosswalk with:

@@ -22,18 +22,14 @@ Use sources of truth in this order; do not invent a conflicting hierarchy:
 2. **This file (`FART_PROJECT.md`):** primary fresh-chat handoff for settled
    formulas, non-negotiable boundaries, failure-safety rules, dead ends, and
    current implementation status.
-3. **`fantasy-helper-project-summary.md`:** earlier broad product direction and
-   scope framing. Prefer this file when the two conflict on implementation
-   status or pipeline detail; prefer the summary only for high-level product
-   intent that is not restated here.
-4. **`README.md`:** human onboarding and launcher index. It should point here
+3. **`README.md`:** human onboarding, repository map, and launcher index. It should point here
    for handoff detail, not redefine product contracts.
 
 If a count or timestamp in this document differs from a current generated file,
 inspect the current pipeline output and update this handoff rather than blindly
 preserving the stale value.
 
-## Status at a glance (updated 2026-08-02)
+## Status at a glance (updated 2026-08-03)
 
 | Area | Status |
 |------|--------|
@@ -595,14 +591,10 @@ coverage against that league's copy of the crosswalk, so they need to know
 which one). `update_dynastyprocess_rankings.py` and
 `update_boone_rankings.py` stay global-only, no `--league`.
 
-`validate_league_config.py` (an exact-value regression pin for the pilot
-league specifically) is untouched — it's a valid "did rk_dynasty.json
-drift" smoke test, not a generic schema validator, and a second league
-doesn't invalidate it. `validate_project_config.py` changed from asserting
-one hardcoded `league_id == "rk_dynasty"` to looping over
-`list_league_ids()` and checking each config has the required structural
-fields, still asserting the global `fart_config.json`/`source_config.json`
-values exactly as before.
+`validate_project_config.py` loops over `list_league_ids()`, checks each config
+has the required structural fields, and retains the exact RK Dynasty values as
+a pilot-league regression pin. This keeps the drift protection in the normal
+validation path instead of a disconnected one-off script.
 
 `process_source_update.py` and `process_roster_upload.py` both take
 `league_id` and append `--league` to every downstream subprocess call in
@@ -933,10 +925,8 @@ This exception is documented and is not evidence that the whole import failed.
 - The capture/parse scripts, canonical ESPN data, and the Playwright
   dependency they required were deleted since they were unused and hosting
   doesn't need a browser-automation dependency.
-- The crosswalk build previously (incorrectly) hard-required the ESPN file
-  to exist, which would have broken every update on a fresh host with no
-  ESPN data. That was fixed: ESPN is now treated as genuinely optional
-  (empty match data when absent), matching this section's original intent.
+- Dormant ESPN path, matching, alias, compatibility-column, raw-data, and log
+  remnants were fully removed on 2026-08-03.
 - Do not restore ESPN capture without an explicit user request.
 
 ## FantasyPros decision history
@@ -957,8 +947,8 @@ FantasyPros as a parallel production dataset.
 Consequences:
 
 - FantasyPros is retired from the active pipeline.
-- Old canonical FantasyPros outputs were moved under
-  `02_system/archive/fantasypros_legacy`.
+- Old canonical, raw, manual-input, experimental, alias, and log artifacts were
+  fully removed on 2026-08-03.
 - The experimental scripts and manual-import tooling were deleted 2026-08-01
   (they were unused historical reference only, not active code). This
   decision history is kept as the record of why FantasyPros was evaluated
@@ -1322,7 +1312,6 @@ determine the EAV."
 
 - `README.md` — human onboarding and launcher index
 - `FART_PROJECT.md` — this fresh-chat handoff (primary agent context)
-- `fantasy-helper-project-summary.md` — earlier broad product direction
 - `app.py` — Streamlit dashboard
 - `scoring_detail.py` — pure component-level Our Score detail model
 - `RUN_DASHBOARD.cmd`
@@ -1402,8 +1391,6 @@ Source and ranking pipeline (all take `--league` except the two noted):
   parameter before the rest of the pipeline caught up
 - `02_system/scripts/validate_project_config.py` — no `--league`; loops over
   every configured league
-- `02_system/scripts/validate_league_config.py` — no `--league`; pilot-league-
-  specific regression pin, intentionally not generalized
 - `02_system/scripts/validate_sleeper_import.py`
 - `02_system/scripts/validate_dynastyprocess_import.py`
 - `02_system/scripts/validate_boone_import.py`
@@ -1462,10 +1449,8 @@ These are important product behaviors, not optional cleanup preferences:
 Before doing new work:
 
 1. Read this file completely, starting with **Status at a glance**.
-2. Skim `README.md` for launchers. Read `fantasy-helper-project-summary.md` only
-   for broad product intent; prefer this handoff for implementation status and
-   formulas. Read the relevant focused document under `docs/` when touching that
-   subsystem.
+2. Skim `README.md` for launchers and repository structure. Read the relevant
+   focused document under `docs/` when touching that subsystem.
 3. Inspect `00_admin/fart_config.json`,
    every config under `00_admin/leagues/*.json`, and
    `02_system/database/source_status.json`.

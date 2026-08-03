@@ -13,7 +13,6 @@ import league_paths
 PLAYER_MASTER_PATH = league_paths.PLAYER_MASTER_PATH
 SLEEPER_PROJECTIONS_PATH = league_paths.SLEEPER_PROJECTIONS_PATH
 DYNASTYPROCESS_PATH = league_paths.DYNASTYPROCESS_PATH
-ESPN_PATH = league_paths.ESPN_PATH
 BOONE_PATH = league_paths.BOONE_PATH
 ALIASES_PATH = league_paths.ALIASES_PATH
 ALIAS_OVERRIDES_PATH = league_paths.ALIAS_OVERRIDES_PATH
@@ -137,16 +136,8 @@ def canonical_master(
 ) -> pd.DataFrame:
     result = master.copy()
     if "identity_source" not in result.columns:
-        result["identity_source"] = "legacy_fantasypros"
+        result["identity_source"] = "legacy_seed"
     result["source_player_id"] = result["player_id"]
-    result["fantasypros_player_id"] = result.apply(
-        lambda row: (
-            row["source_player_id"]
-            if clean_text(row["identity_source"]) == "legacy_fantasypros"
-            else ""
-        ),
-        axis=1,
-    )
     result["player_id"] = result["source_player_id"].map(id_map)
     return result
 
@@ -418,20 +409,6 @@ def main() -> int:
     master = load_csv(PLAYER_MASTER_PATH)
     sleeper = load_csv(SLEEPER_PROJECTIONS_PATH)
     dynastyprocess = load_csv(DYNASTYPROCESS_PATH)
-    if ESPN_PATH.exists():
-        espn = load_csv(ESPN_PATH)
-    else:
-        espn = pd.DataFrame(
-            columns=[
-                "espn_id",
-                "player_name",
-                "normalized_name",
-                "nfl_team",
-                "position",
-                "espn_url",
-                "source",
-            ]
-        )
     boone = load_csv(BOONE_PATH)
     roster = load_csv(ROSTER_PATH)
     availability = load_csv(AVAILABILITY_PATH)
@@ -455,16 +432,6 @@ def main() -> int:
             )
         ] = canonical_id
 
-    espn_supported = espn[espn["position"].isin(SUPPORTED_POSITIONS)].copy()
-    espn_matches, espn_exceptions = source_match_map(
-        espn_supported,
-        canonical,
-        "ESPN",
-        "player_name",
-        "position",
-        "nfl_team",
-        alias_overrides,
-    )
     boone_matches, boone_exceptions = source_match_map(
         boone,
         canonical,
@@ -547,7 +514,6 @@ def main() -> int:
         [
             sleeper_exception_rows,
             dynastyprocess_exception_rows,
-            espn_exceptions,
             boone_exceptions,
             roster_exception_rows,
         ],
@@ -558,7 +524,6 @@ def main() -> int:
     crosswalk = canonical[
         [
             "player_id",
-            "fantasypros_player_id",
             "canonical_name",
             "normalized_name",
             "position",
@@ -628,23 +593,6 @@ def main() -> int:
         how="left",
     )
 
-    espn_wide = first_by_player(espn_matches)[
-        [
-            "player_id",
-            "espn_id",
-            "player_name",
-            "nfl_team",
-            "crosswalk_match_status",
-        ]
-    ].rename(
-        columns={
-            "player_name": "espn_name",
-            "nfl_team": "espn_team",
-            "crosswalk_match_status": "espn_match_status",
-        }
-    )
-    crosswalk = crosswalk.merge(espn_wide, on="player_id", how="left")
-
     boone_wide = first_by_player(boone_matches)[
         [
             "player_id",
@@ -694,9 +642,6 @@ def main() -> int:
         if crosswalk[column].dtype == object:
             crosswalk[column] = crosswalk[column].fillna("")
 
-    crosswalk["espn_match_status"] = crosswalk["espn_match_status"].map(
-        lambda value: clean_text(value) or "not_present"
-    )
     crosswalk["boone_match_status"] = crosswalk["boone_match_status"].map(
         lambda value: clean_text(value) or "not_present"
     )
@@ -739,15 +684,6 @@ def main() -> int:
     team_mismatches.extend(
         team_mismatch_rows(
             canonical,
-            "ESPN",
-            espn_matches,
-            "player_name",
-            "nfl_team",
-        )
-    )
-    team_mismatches.extend(
-        team_mismatch_rows(
-            canonical,
             "DynastyProcess",
             dynastyprocess_matches,
             "player_name",
@@ -780,7 +716,6 @@ def main() -> int:
         [
             ("Sleeper", sleeper_matches, "player_name"),
             ("DynastyProcess", dynastyprocess_matches, "player_name"),
-            ("ESPN", espn_matches, "player_name"),
             ("League Tycoon", roster_matches, "player_name"),
             ("Boone", boone_matches, "player_name"),
         ],
@@ -824,7 +759,6 @@ def main() -> int:
         "SOURCE MATCH COVERAGE",
         f"Sleeper projected rows matched: {len(sleeper_matches)} / {len(sleeper)}",
         f"DynastyProcess rows matched: {len(dynastyprocess_matches)} / {len(dynastyprocess)}",
-        f"ESPN supported rows matched: {len(espn_matches)} / {len(espn_supported)}",
         f"Boone rows matched: {len(boone_matches)} / {len(boone)}",
         f"League Tycoon roster rows matched: {len(roster_matches)} / {len(roster)}",
         "",
@@ -853,7 +787,6 @@ def main() -> int:
         "DynastyProcess matched: "
         f"{len(dynastyprocess_matches):,} / {len(dynastyprocess):,}"
     )
-    print(f"ESPN matched: {len(espn_matches):,} / {len(espn_supported):,}")
     print(f"Boone matched: {len(boone_matches):,} / {len(boone):,}")
     print(f"League Tycoon matched: {len(roster_matches):,} / {len(roster):,}")
     print(f"Out-of-registry source rows: {len(exceptions):,}")

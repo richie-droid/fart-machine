@@ -2,8 +2,8 @@
 
 Fantasy Helper is a personal fantasy-football data and rankings project. The
 current deliverable is the **Free Agent Rankings Table (FART)** for RK Dynasty.
-The local dashboard and data pipeline are implemented; hosted multi-computer
-deployment is not implemented yet.
+The local dashboard, hosted deployment, and multi-league data pipeline are
+implemented.
 
 ## Documentation hierarchy
 
@@ -12,10 +12,8 @@ deployment is not implemented yet.
 2. **[FART_PROJECT.md](FART_PROJECT.md)** is the primary fresh-chat handoff:
    settled formulas, non-negotiable boundaries, failure-safety rules, dead ends,
    and implementation status. Read it before proposing product or pipeline work.
-3. **[fantasy-helper-project-summary.md](fantasy-helper-project-summary.md)** is
-   earlier broad product direction. Prefer `FART_PROJECT.md` when the two
-   conflict on implementation status or pipeline detail.
-4. **This README** is human onboarding and the launcher index.
+3. **This README** is human onboarding, the repository map, and the launcher
+   index.
 
 ## Current state
 
@@ -25,12 +23,26 @@ projections, RK Our Score, canonical
 DynastyProcess dynasty rankings, independent source-status persistence, a
 source-neutral player registry and crosswalk, RK League Tycoon roster matching
 and availability, canonical all-player ranks, a canonical free-agent FART
-dataset, an in-dashboard single-current-roster upload workflow, and an optional
-ESPN depth-chart enrichment pipeline. Independent Sleeper, DynastyProcess, and
-Boone refresh controls plus sequential Update All orchestration are available
+dataset, and an in-dashboard single-current-roster upload workflow. Independent
+Sleeper, DynastyProcess, and Boone refresh controls plus sequential Update All
+orchestration are available
 in the dashboard. The player scoring inspector exposes every applied projection
-component, league rule, point result, approximation, and exclusion. Hosted
-deployment is not implemented yet.
+component, league rule, point result, approximation, and exclusion.
+
+## Repository structure
+
+```text
+00_admin/          Product, source, league, alias, and schema configuration
+01_input/          Current user-provided inputs, including per-league rosters
+02_system/database Canonical global and per-league application data
+02_system/raw/     Last-successful active source caches
+02_system/scripts/ Production pipeline, validation, and diagnostic code
+docs/              Focused workflow documentation and dated audits
+logs/              Reproducible validation and build diagnostics
+```
+
+Root `.cmd` files are intentional user-facing launchers. Deployment entry
+points remain at the root because the hosting platform expects them there.
 
 ## Local Python environment
 
@@ -91,11 +103,12 @@ will be an in-dashboard Update button.
 
 Never commit `.env`; it is ignored by source control.
 
-## Removed: FantasyPros and ESPN (2026-08-01)
+## Removed: FantasyPros and ESPN
 
 The manual FantasyPros CSV/API importer scripts and the ESPN depth-chart
 capture/parse scripts (and their Playwright dependency) were deleted along
-with their canonical data files. Neither was required by the projection,
+with their canonical, raw, experimental, alias, and placeholder files by
+2026-08-03. Neither was required by the projection,
 scoring, crosswalk, or FART build. See the FantasyPros decision history in
 `FART_PROJECT.md` for why FantasyPros was retired; do not restore either
 source without an explicit user request.
@@ -109,7 +122,7 @@ status/freshness, refreshes roster availability against the expanded master,
 and rebuilds the crosswalk. A failed fetch or validation preserves the last
 successful canonical projections and scores.
 
-The verified 2026 response produced 635 canonical projection and scoring rows
+The verified 2026 response produced 633 canonical projection and scoring rows
 with complete registry coverage. Offensive and supported DST scoring is
 complete. All kicker scores remain explicitly incomplete because Sleeper does
 not expose projected short field-goal makes. The endpoint is not part of
@@ -152,8 +165,8 @@ output then filters those results to league free agents. This preserves
 league-wide rank meaning while keeping the displayed table strictly free
 agents.
 
-The current build contains 818 all-player rows and 637 FART rows. It assigns
-559 offensive Overall Ranks, 635 Position Ranks, and 511
+The current RK Dynasty build contains 818 all-player rows and 637 FART rows. It
+assigns 557 offensive Overall Ranks, 633 Position Ranks, and 509
 `Dynasty ECR - Overall Rank` comparisons. Unprojected players remain visible
 with blank Our Score and ranks.
 

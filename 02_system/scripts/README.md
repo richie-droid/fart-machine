@@ -11,9 +11,8 @@
   source-status handling
 - `validate_dynastyprocess_import.py`: validates canonical DynastyProcess
   rankings, ECR methodology, source status, and crosswalk coverage
-- `validate_league_config.py`: validates the RK league configuration
 - `validate_project_config.py`: validates the aligned league, FART, and source
-  configurations
+  configurations, including RK Dynasty's exact regression pins
 - `import_league_tycoon_roster.py`: validates a League Tycoon player export,
   matches rostered players, and derives league availability
 - `update_boone_rankings.py`: discovers the current Yahoo positional pages,
@@ -40,11 +39,10 @@
 - `parse_boone_rankings.py`: retained low-level parser for historical captures;
   normal updates use `update_boone_rankings.py`
 - `build_player_source_crosswalk.py`: maintains stable player IDs and joins
-  Sleeper, DynastyProcess, Boone, League Tycoon, and retained legacy IDs. ESPN
-  columns remain in the crosswalk schema but are always empty; the ESPN
-  capture/parse scripts and ESPN player-directory data were removed
-  2026-08-01 (unused, and required Playwright browser binaries that a hosted
-  deployment doesn't need).
+  Sleeper, DynastyProcess, Boone, League Tycoon, and retained source-neutral
+  legacy IDs
+- `sleeper_projection_core.py`: shared cache, normalization, registry matching,
+  and scoring implementation used by the production updater and diagnostic CLI
 
 ## Experimental
 
@@ -52,16 +50,18 @@
   exact registry matching, RK scoring, and a position-balanced ten-player
   validation sample; never writes canonical files
 
-Sleeper proof-of-concept output remains under
-`02_system/experimental/sleeper`. Add `--refresh` only when intentionally
-requesting a fresh response; otherwise the script uses its saved cache.
+Sleeper diagnostic output is reproducible under
+`02_system/experimental/sleeper`. The active last-successful cache lives under
+`02_system/raw/sleeper`. Add `--refresh` only when intentionally requesting a
+fresh response; otherwise the script uses that saved cache.
 
-## Removed: FantasyPros scripts (2026-08-01)
+## Removed sources
 
 `inspect_fantasypros.py`, `import_fantasypros.py`,
 `validate_fantasypros_import.py`, `test_fantasypros_api.py`,
 `fantasypros_api_poc.py`, and `fetch_fantasypros_api.py` were deleted. They
 were already retired from the active workflow (see the FantasyPros decision
 history in `FART_PROJECT.md`) and were never wired into FART generation;
-removing them just drops dead code, not functionality. Do not restore them
-without an explicit user request.
+removing them dropped dead code, not functionality. FantasyPros and ESPN data,
+aliases, compatibility columns, and placeholders were fully removed on
+2026-08-03. Do not restore either source without an explicit user request.
