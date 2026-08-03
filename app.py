@@ -260,6 +260,36 @@ def save_eav_overrides(overrides: pd.DataFrame, overrides_path: Path) -> None:
             temp_path.unlink()
 
 
+def collect_eav_form_overrides(
+    edited: pd.DataFrame,
+    existing_eav_overrides: pd.DataFrame,
+) -> dict[str, float]:
+    """Apply one submitted multi-row EAV form to the complete override set."""
+    updated_overrides = dict(
+        zip(existing_eav_overrides["player_id"], existing_eav_overrides["value"])
+    )
+
+    for row in edited.itertuples(index=False):
+        player_id = str(row.player_id)
+        if str(row.position) not in EAV_OVERRIDE_POSITIONS:
+            continue
+        parsed = pd.to_numeric(
+            pd.Series([row.eav_override]), errors="coerce"
+        ).iloc[0]
+        computed_value = pd.to_numeric(
+            pd.Series([row.eav_computed]), errors="coerce"
+        ).iloc[0]
+        if pd.isna(parsed):
+            updated_overrides.pop(player_id, None)
+            continue
+        if pd.notna(computed_value) and abs(parsed - computed_value) < 0.005:
+            updated_overrides.pop(player_id, None)
+            continue
+        updated_overrides[player_id] = float(parsed)
+
+    return updated_overrides
+
+
 @st.cache_data(show_spinner=False)
 def load_player_notes(path_string: str, modified_at: float) -> pd.DataFrame:
     """Load persistent per-league My Team notes keyed by player_id."""
@@ -1132,7 +1162,6 @@ def build_grid(
     default_columns: list[str],
     existing_flags: pd.DataFrame,
     flags_path: Path,
-    existing_eav_overrides: pd.DataFrame,
     eav_overrides_path: Path,
 ) -> None:
     available_display = {
@@ -1146,8 +1175,7 @@ def build_grid(
         if source in frame.columns
     }
     # Carried through unrenamed (not part of either display map) purely so
-    # cellClassRules can style overridden EAV cells differently on load;
-    # the actual override diff/save logic below reads from `frame` directly.
+    # cellClassRules can style overridden EAV cells differently on load.
     extra_source_columns = [
         column for column in ("eav_is_override",) if column in frame.columns
     ]
@@ -1188,9 +1216,6 @@ def build_grid(
         "Estimated Auction Value",
         header_name="EAV",
         width=95,
-        editable=True,
-        cellEditor="agNumberCellEditor",
-        cellEditorParams={"precision": 0, "min": 0},
         cellClassRules={"eav-override-cell": "data.eav_is_override == true"},
     )
     builder.configure_column("Overall Rank", width=125, sort="asc")
@@ -1239,6 +1264,7 @@ def build_grid(
         fit_columns_on_grid_load=False,
         allow_unsafe_jscode=False,
         enable_enterprise_modules=False,
+        key=f"rankings_grid_{eav_overrides_path.parent.name}",
         custom_css={
             ".flag-hot-cell": {"color": "#3ddc84", "font-weight": "700"},
             ".flag-cold-cell": {"color": "#ff6b6b", "font-weight": "700"},
@@ -1271,40 +1297,102 @@ def build_grid(
                 flags_path,
             )
 
-    if "Estimated Auction Value" in grid_frame.columns:
-        computed_by_player_id = frame.set_index("player_id")["eav_computed"]
-        position_by_player_id = frame.set_index("player_id")["position"]
-        current_overrides = dict(
-            zip(existing_eav_overrides["player_id"], existing_eav_overrides["value"])
-        )
-        updated_overrides = dict(current_overrides)
-        for player_id, cell_value in zip(
-            returned["player_id"], returned["Estimated Auction Value"]
-        ):
-            if position_by_player_id.get(player_id) not in EAV_OVERRIDE_POSITIONS:
-                # K/DST have no build_eav.py baseline to revert to -- any
-                # stray edit here is simply discarded on the next rerun.
-                continue
-            parsed = pd.to_numeric(pd.Series([cell_value]), errors="coerce").iloc[0]
-            computed_value = computed_by_player_id.get(player_id)
-            if pd.isna(parsed):
-                updated_overrides.pop(player_id, None)
-                continue
-            if pd.notna(computed_value) and abs(parsed - computed_value) < 0.005:
-                updated_overrides.pop(player_id, None)
-                continue
-            updated_overrides[player_id] = float(parsed)
 
-        if updated_overrides != current_overrides:
-            save_eav_overrides(
-                pd.DataFrame(
-                    {
-                        "player_id": list(updated_overrides.keys()),
-                        "value": list(updated_overrides.values()),
-                    }
-                ),
-                eav_overrides_path,
+def render_eav_override_editor(
+    frame: pd.DataFrame,
+    existing_eav_overrides: pd.DataFrame,
+    eav_overrides_path: Path,
+) -> None:
+    """Batch-edit manual EAV overrides and persist only on form submission."""
+    eligible = frame[frame["position"].isin(EAV_OVERRIDE_POSITIONS)].copy()
+    if eligible.empty:
+        return
+
+    league_key = eav_overrides_path.parent.name
+    result_key = f"eav_batch_save_result_{league_key}"
+    save_result = st.session_state.pop(result_key, None)
+    with st.expander("Edit EAV Overrides", expanded=save_result is not None):
+        if save_result:
+            st.success(save_result)
+        st.caption(
+            "Enter overrides for any number of players, then save once. Leave an "
+            "override blank—or clear it—to use the computed EAV."
+        )
+
+        override_by_player_id = existing_eav_overrides.set_index("player_id")[
+            "value"
+        ]
+        editor = eligible[
+            ["player_id", "name", "position", "eav_computed"]
+        ].copy()
+        editor["eav_override"] = editor["player_id"].map(override_by_player_id)
+        editor = editor.sort_values(
+            ["position", "name"], ascending=[True, True]
+        ).reset_index(drop=True)
+
+        with st.form(
+            key=f"eav_override_form_{league_key}",
+            clear_on_submit=False,
+        ):
+            edited = st.data_editor(
+                editor,
+                column_config={
+                    "player_id": None,
+                    "name": st.column_config.TextColumn("Player", width="large"),
+                    "position": st.column_config.TextColumn("Position", width="small"),
+                    "eav_computed": st.column_config.NumberColumn(
+                        "Computed EAV",
+                        format="%.0f",
+                        width="small",
+                    ),
+                    "eav_override": st.column_config.NumberColumn(
+                        "EAV Override",
+                        min_value=0.0,
+                        step=1.0,
+                        format="%.0f",
+                        width="small",
+                    ),
+                },
+                disabled=["player_id", "name", "position", "eav_computed"],
+                hide_index=True,
+                width="stretch",
+                height=min(560, max(260, 36 * (len(editor) + 1))),
+                key=f"eav_override_editor_{league_key}",
             )
+            save_clicked = st.form_submit_button(
+                "Save EAV Changes",
+                type="primary",
+                width="content",
+            )
+
+        if save_clicked:
+            current_overrides = dict(
+                zip(
+                    existing_eav_overrides["player_id"],
+                    existing_eav_overrides["value"],
+                )
+            )
+            updated_overrides = collect_eav_form_overrides(
+                edited,
+                existing_eav_overrides,
+            )
+            if updated_overrides != current_overrides:
+                ordered_overrides = sorted(updated_overrides.items())
+                save_eav_overrides(
+                    pd.DataFrame(
+                        ordered_overrides,
+                        columns=["player_id", "value"],
+                    ),
+                    eav_overrides_path,
+                )
+                message = (
+                    f"Saved {len(updated_overrides):,} manual EAV override(s)."
+                )
+            else:
+                message = "No EAV changes needed saving."
+            st.session_state[result_key] = message
+            st.cache_data.clear()
+            st.rerun()
 
 
 def render_methodology(
@@ -1775,6 +1863,10 @@ def main() -> None:
                     fart_config["default_columns"],
                     player_flags,
                     player_flags_path,
+                    eav_overrides_path,
+                )
+                render_eav_override_editor(
+                    visible_rankings,
                     eav_overrides,
                     eav_overrides_path,
                 )
@@ -1792,11 +1884,11 @@ def main() -> None:
                 "against each other, not the full rostered pool, then priced by "
                 "decay from a ceiling anchored to the top of the real rostered "
                 "salary market. Historical draft salaries aren't used since a past "
-                "cap change makes them incomparable across years. Click a cell in "
-                "Hot/Cold to flag a player yourself — your setting persists "
-                "across projection updates. EAV is editable for QB/RB/WR/TE too: "
-                "type a value to override the computed number (shown in amber); "
-                "clear the cell, or retype the current computed value, to revert."
+                "cap change makes them incomparable across years. Hot/Cold is editable "
+                "directly in the ranking grid. Use Edit EAV Overrides to change any "
+                "number of QB/RB/WR/TE values, then save the batch once. Overrides "
+                "appear in amber and persist across projection updates; clear an "
+                "override to return to the computed value."
             )
 
     with my_team_tab:
