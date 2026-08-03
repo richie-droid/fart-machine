@@ -1,0 +1,819 @@
+league_id,player_id,canonical_name,normalized_name,position,nfl_team,roster_status,is_free_agent,fantasy_team,roster_imported_at
+trinity_ffl,arizona_cardinals_dst,Arizona Cardinals,arizona cardinals,DST,ARI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,atlanta_falcons_dst,Atlanta Falcons,atlanta falcons,DST,ATL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,baltimore_ravens_dst,Baltimore Ravens,baltimore ravens,DST,BAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,buffalo_bills_dst,Buffalo Bills,buffalo bills,DST,BUF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,carolina_panthers_dst,Carolina Panthers,carolina panthers,DST,CAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,chicago_bears_dst,Chicago Bears,chicago bears,DST,CHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,cincinnati_bengals_dst,Cincinnati Bengals,cincinnati bengals,DST,CIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,cleveland_browns_dst,Cleveland Browns,cleveland browns,DST,CLE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,dallas_cowboys_dst,Dallas Cowboys,dallas cowboys,DST,DAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,detroit_lions_dst,Detroit Lions,detroit lions,DST,DET,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,green_bay_packers_dst,Green Bay Packers,green bay packers,DST,GB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,houston_texans_dst,Houston Texans,houston texans,DST,HOU,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,indianapolis_colts_dst,Indianapolis Colts,indianapolis colts,DST,IND,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jacksonville_jaguars_dst,Jacksonville Jaguars,jacksonville jaguars,DST,JAX,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,kansas_city_chiefs_dst,Kansas City Chiefs,kansas city chiefs,DST,KC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,las_vegas_raiders_dst,Las Vegas Raiders,las vegas raiders,DST,LV,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,los_angeles_chargers_dst,Los Angeles Chargers,los angeles chargers,DST,LAC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,los_angeles_rams_dst,Los Angeles Rams,los angeles rams,DST,LAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,miami_dolphins_dst,Miami Dolphins,miami dolphins,DST,MIA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,minnesota_vikings_dst,Minnesota Vikings,minnesota vikings,DST,MIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,new_orleans_saints_dst,New Orleans Saints,new orleans saints,DST,NO,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,new_york_giants_dst,New York Giants,new york giants,DST,NYG,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,new_york_jets_dst,New York Jets,new york jets,DST,NYJ,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,pittsburgh_steelers_dst,Pittsburgh Steelers,pittsburgh steelers,DST,PIT,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,seattle_seahawks_dst,Seattle Seahawks,seattle seahawks,DST,SEA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tampa_bay_buccaneers_dst,Tampa Bay Buccaneers,tampa bay buccaneers,DST,TB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tennessee_titans_dst,Tennessee Titans,tennessee titans,DST,TEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,washington_commanders_dst,Washington Commanders,washington commanders,DST,WAS,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,andre_szmyt_k,Andre Szmyt,andre szmyt,K,CLE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,andy_borregales_k,Andy Borregales,andy borregales,K,NE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,ben_sauls_k,Ben Sauls,ben sauls,K,NYG,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,blake_grupe_k,Blake Grupe,blake grupe,K,IND,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,brandon_mcmanus_k,Brandon McManus,brandon mcmanus,K,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,cade_york_k,Cade York,cade york,K,NYJ,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,cairo_santos_k,Cairo Santos,cairo santos,K,CHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,cam_little_k,Cam Little,cam little,K,JAX,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,cameron_dicker_k,Cameron Dicker,cameron dicker,K,LAC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,chad_ryland_k,Chad Ryland,chad ryland,K,ARI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,charlie_smyth_k,Charlie Smyth,charlie smyth,K,NO,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,chris_boswell_k,Chris Boswell,chris boswell,K,PIT,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,daniel_carlson_k,Daniel Carlson,daniel carlson,K,LV,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,dominic_zvada_k,Dominic Zvada,dominic zvada,K,NYG,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,drew_stevens_k,Drew Stevens,drew stevens,K,WAS,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,eddy_pineiro_k,Eddy Pineiro,eddy pineiro,K,SF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,graham_gano_k,Graham Gano,graham gano,K,,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,harrison_mevis_k,Harrison Mevis,harrison mevis,K,LAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jake_bates_k,Jake Bates,jake bates,K,DET,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jake_elliott_k,Jake Elliott,jake elliott,K,PHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jake_moody_k,Jake Moody,jake moody,K,WAS,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jason_myers_k,Jason Myers,jason myers,K,SEA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jason_sanders_k,Jason Sanders,jason sanders,K,NYJ,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,joey_slye_k,Joey Slye,joey slye,K,TEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,joshua_karty_k,Joshua Karty,joshua karty,K,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,ka_imi_fairbairn_k,Ka'imi Fairbairn,ka imi fairbairn,K,HOU,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,lenny_krieg_k,Lenny Krieg,lenny krieg,K,GB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,matt_gay_k,Matt Gay,matt gay,K,LV,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,matt_prater_k,Matt Prater,matt prater,K,,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,michael_badgley_k,Michael Badgley,michael badgley,K,,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,nick_folk_k,Nick Folk,nick folk,K,ATL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,riley_patterson_k,Riley Patterson,riley patterson,K,MIA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,ryan_fitzgerald_k,Ryan Fitzgerald,ryan fitzgerald,K,CAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,spencer_shrader_k,Spencer Shrader,spencer shrader,K,IND,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tanner_brown_k,Tanner Brown,tanner brown,K,NO,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,trey_smack_k,Trey Smack,trey smack,K,GB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tyler_bass_k,Tyler Bass,tyler bass,K,BUF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tyler_loop_k,Tyler Loop,tyler loop,K,BAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,wil_lutz_k,Wil Lutz,wil lutz,K,DEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,will_ferrin_k,Will Ferrin,will ferrin,K,,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,will_reichard_k,Will Reichard,will reichard,K,MIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,younghoe_koo_k,Younghoe Koo,younghoe koo,K,,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,zane_gonzalez_k,Zane Gonzalez,zane gonzalez,K,MIA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,aaron_rodgers_qb,Aaron Rodgers,aaron rodgers,QB,PIT,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,adrian_martinez_qb,Adrian Martinez,adrian martinez,QB,SF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,aidan_o_connell_qb,Aidan O'Connell,aidan o connell,QB,LV,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,andy_dalton_qb,Andy Dalton,andy dalton,QB,PHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,athan_kaliakmanis_qb,Athan Kaliakmanis,athan kaliakmanis,QB,,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,bailey_zappe_qb,Bailey Zappe,bailey zappe,QB,NYJ,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,baker_mayfield_qb,Baker Mayfield,baker mayfield,QB,TB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,behren_morton_qb,Behren Morton,behren morton,QB,NE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,brady_cook_qb,Brady Cook,brady cook,QB,NYJ,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,cade_klubnik_qb,Cade Klubnik,cade klubnik,QB,NYJ,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,carson_beck_qb,Carson Beck,carson beck,QB,ARI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,carson_wentz_qb,Carson Wentz,carson wentz,QB,MIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,case_keenum_qb,Case Keenum,case keenum,QB,CHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,chris_oladokun_qb,Chris Oladokun,chris oladokun,QB,KC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,clayton_tune_qb,Clayton Tune,clayton tune,QB,,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,cole_payton_qb,Cole Payton,cole payton,QB,PHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,daniel_jones_qb,Daniel Jones,daniel jones,QB,IND,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,davis_mills_qb,Davis Mills,davis mills,QB,HOU,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,derek_carr_qb,Derek Carr,derek carr,QB,,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,deshaun_watson_qb,Deshaun Watson,deshaun watson,QB,CLE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,desmond_ridder_qb,Desmond Ridder,desmond ridder,QB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,diego_pavia_qb,Diego Pavia,diego pavia,QB,,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,dillon_gabriel_qb,Dillon Gabriel,dillon gabriel,QB,CLE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,drew_allar_qb,Drew Allar,drew allar,QB,PIT,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,drew_lock_qb,Drew Lock,drew lock,QB,SEA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,fernando_mendoza_qb,Fernando Mendoza,fernando mendoza,QB,LV,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,gardner_minshew_qb,Gardner Minshew II,gardner minshew,QB,ARI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,garrett_nussmeier_qb,Garrett Nussmeier,garrett nussmeier,QB,KC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,geno_smith_qb,Geno Smith,geno smith,QB,NYJ,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,haynes_king_qb,Haynes King,haynes king,QB,CAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,hendon_hooker_qb,Hendon Hooker,hendon hooker,QB,TEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,j_j_mccarthy_qb,J.J. McCarthy,j j mccarthy,QB,MIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jacoby_brissett_qb,Jacoby Brissett,jacoby brissett,QB,ARI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jake_browning_qb,Jake Browning,jake browning,QB,TB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jalen_milroe_qb,Jalen Milroe,jalen milroe,QB,SEA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jalon_daniels_qb,Jalon Daniels,jalon daniels,QB,,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jameis_winston_qb,Jameis Winston,jameis winston,QB,NYG,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jarrett_stidham_qb,Jarrett Stidham,jarrett stidham,QB,DEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jimmy_garoppolo_qb,Jimmy Garoppolo,jimmy garoppolo,QB,LAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,joe_flacco_qb,Joe Flacco,joe flacco,QB,CIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,joe_milton_qb,Joe Milton III,joe milton,QB,DAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,joey_aguilar_qb,Joey Aguilar,joey aguilar,QB,JAC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,josh_allen_qb,Josh Allen,josh allen,QB,BUF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,josh_johnson_qb,Josh Johnson,josh johnson,QB,CIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,joshua_dobbs_qb,Joshua Dobbs,joshua dobbs,QB,,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,justin_fields_qb,Justin Fields,justin fields,QB,KC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,justin_herbert_qb,Justin Herbert,justin herbert,QB,LAC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,kenny_pickett_qb,Kenny Pickett,kenny pickett,QB,CAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,kirk_cousins_qb,Kirk Cousins,kirk cousins,QB,LV,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,kurtis_rourke_qb,Kurtis Rourke,kurtis rourke,QB,SF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,kyle_allen_qb,Kyle Allen,kyle allen,QB,BUF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,kyle_mccord_qb,Kyle McCord,kyle mccord,QB,GB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,luke_altmyer_qb,Luke Altmyer,luke altmyer,QB,DET,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,mac_jones_qb,Mac Jones,mac jones,QB,SF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,malik_willis_qb,Malik Willis,malik willis,QB,MIA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,marcus_mariota_qb,Marcus Mariota,marcus mariota,QB,WAS,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,mason_rudolph_qb,Mason Rudolph,mason rudolph,QB,PIT,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,matthew_stafford_qb,Matthew Stafford,matthew stafford,QB,LAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,max_brosmer_qb,Max Brosmer,max brosmer,QB,MIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,mitchell_trubisky_qb,Mitchell Trubisky,mitchell trubisky,QB,TEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,nick_mullens_qb,Nick Mullens,nick mullens,QB,JAC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,quinn_ewers_qb,Quinn Ewers,quinn ewers,QB,MIA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,riley_leonard_qb,Riley Leonard,riley leonard,QB,IND,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,sam_darnold_qb,Sam Darnold,sam darnold,QB,SEA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,sam_ehlinger_qb,Sam Ehlinger,sam ehlinger,QB,DEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,sam_howell_qb,Sam Howell,sam howell,QB,DAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,sean_clifford_qb,Sean Clifford,sean clifford,QB,CIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,shane_buechele_qb,Shane Buechele,shane buechele,QB,BUF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,shedeur_sanders_qb,Shedeur Sanders,shedeur sanders,QB,CLE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,skylar_thompson_qb,Skylar Thompson,skylar thompson,QB,BAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,spencer_rattler_qb,Spencer Rattler,spencer rattler,QB,NO,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,stetson_bennett_qb,Stetson Bennett IV,stetson bennett,QB,LAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tanner_mckee_qb,Tanner McKee,tanner mckee,QB,PHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,taylen_green_qb,Taylen Green,taylen green,QB,CLE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,teddy_bridgewater_qb,Teddy Bridgewater,teddy bridgewater,QB,DET,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tommy_devito_qb,Tommy DeVito,tommy devito,QB,NE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,trey_lance_qb,Trey Lance,trey lance,QB,LAC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tua_tagovailoa_qb,Tua Tagovailoa,tua tagovailoa,QB,ATL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,ty_simpson_qb,Ty Simpson,ty simpson,QB,LAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tyler_huntley_qb,Tyler Huntley,tyler huntley,QB,BAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tyler_shough_qb,Tyler Shough,tyler shough,QB,NO,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tyrod_taylor_qb,Tyrod Taylor,tyrod taylor,QB,GB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tyson_bagent_qb,Tyson Bagent,tyson bagent,QB,CHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,will_howard_qb,Will Howard,will howard,QB,PIT,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,will_levis_qb,Will Levis,will levis,QB,TEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,zach_wilson_qb,Zach Wilson,zach wilson,QB,NO,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,aaron_jones_rb,Aaron Jones Sr.,aaron jones,RB,MIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,adam_prentice_rb,Adam Prentice,adam prentice,RB,DEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,adam_randall_rb,Adam Randall,adam randall,RB,BAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,alec_ingold_rb,Alec Ingold,alec ingold,RB,LAC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,alexander_mattison_rb,Alexander Mattison,alexander mattison,RB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,alvin_kamara_rb,Alvin Kamara,alvin kamara,RB,NO,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,ameer_abdullah_rb,Ameer Abdullah,ameer abdullah,RB,JAC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,andrew_beck_rb,Andrew Beck,andrew beck,RB,NYJ,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,antonio_gibson_rb,Antonio Gibson,antonio gibson,RB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,audric_estime_rb,Audric Estime,audric estime,RB,NO,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,austin_ekeler_rb,Austin Ekeler,austin ekeler,RB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,bam_knight_rb,Bam Knight,bam knight,RB,ARI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,blake_corum_rb,Blake Corum,blake corum,RB,LAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,blake_watson_rb,Blake Watson,blake watson,RB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,brashard_smith_rb,Brashard Smith,brashard smith,RB,KC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,brian_robinson_rb,Brian Robinson Jr.,brian robinson,RB,ATL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,british_brooks_rb,British Brooks,british brooks,RB,HOU,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,cj_donaldson_rb,CJ Donaldson,cj donaldson,RB,NO,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,cam_akers_rb,Cam Akers,cam akers,RB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,carlos_washington_rb,Carlos Washington Jr.,carlos washington,RB,MIA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,carson_steele_rb,Carson Steele,carson steele,RB,PHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,cash_jones_rb,Cash Jones,cash jones,RB,ATL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,chase_edmonds_rb,Chase Edmonds,chase edmonds,RB,WAS,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,chip_trayanum_rb,Chip Trayanum,chip trayanum,RB,NYJ,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,chris_brooks_rb,Chris Brooks,chris brooks,RB,GB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,chris_collier_rb,Chris Collier,chris collier,RB,LV,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,chris_rodriguez_rb,Chris Rodriguez Jr.,chris rodriguez,RB,JAC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,chuba_hubbard_rb,Chuba Hubbard,chuba hubbard,RB,CAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,clyde_edwards_helaire_rb,Clyde Edwards-Helaire,clyde edwards helaire,RB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,cody_schrader_rb,Cody Schrader,cody schrader,RB,DEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,connor_heyward_rb,Connor Heyward,connor heyward,RB,LV,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,cordarrelle_patterson_rb,Cordarrelle Patterson,cordarrelle patterson,RB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,craig_reynolds_rb,Craig Reynolds,craig reynolds,RB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,d_ernest_johnson_rb,D'Ernest Johnson,d ernest johnson,RB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,dj_giddens_rb,DJ Giddens,dj giddens,RB,IND,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,dameon_pierce_rb,Dameon Pierce,dameon pierce,RB,PHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,damien_martinez_rb,Damien Martinez,damien martinez,RB,GB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,dare_ogunbowale_rb,Dare Ogunbowale,dare ogunbowale,RB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,darrynton_evans_rb,Darrynton Evans,darrynton evans,RB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,david_montgomery_rb,David Montgomery,david montgomery,RB,HOU,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,dean_connors_rb,Dean Connors,dean connors,RB,LAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,deejay_dallas_rb,DeeJay Dallas,deejay dallas,RB,JAC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,demond_claiborne_rb,Demond Claiborne,demond claiborne,RB,MIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,deneric_prince_rb,Deneric Prince,deneric prince,RB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,derrick_henry_rb,Derrick Henry,derrick henry,RB,BAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,desmond_reid_rb,Desmond Reid,desmond reid,RB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,deuce_vaughn_rb,Deuce Vaughn,deuce vaughn,RB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,devin_neal_rb,Devin Neal,devin neal,RB,NO,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,devin_singletary_rb,Devin Singletary,devin singletary,RB,NYG,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,donovan_edwards_rb,Donovan Edwards,donovan edwards,RB,MIA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,dylan_laube_rb,Dylan Laube,dylan laube,RB,LV,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,dylan_sampson_rb,Dylan Sampson,dylan sampson,RB,CLE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,eli_heidenreich_rb,Eli Heidenreich,eli heidenreich,RB,PIT,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,elijah_mitchell_rb,Elijah Mitchell,elijah mitchell,RB,PHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,elijah_tau_tolliver_rb,Elijah Tau-Tolliver,elijah tau tolliver,RB,BAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,emanuel_wilson_rb,Emanuel Wilson,emanuel wilson,RB,SEA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,emari_demercado_rb,Emari Demercado,emari demercado,RB,KC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,emmett_johnson_rb,Emmett Johnson,emmett johnson,RB,KC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,eric_gray_rb,Eric Gray,eric gray,RB,NYG,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,evan_hull_rb,Evan Hull,evan hull,RB,HOU,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,frank_gore_rb,Frank Gore Jr.,frank gore,RB,BUF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,gary_brightwell_rb,Gary Brightwell,gary brightwell,RB,CIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,george_holani_rb,George Holani,george holani,RB,SEA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,gus_edwards_rb,Gus Edwards,gus edwards,RB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,hassan_haskins_rb,Hassan Haskins,hassan haskins,RB,LAC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,hunter_luepke_rb,Hunter Luepke,hunter luepke,RB,DAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,isaac_guerendo_rb,Isaac Guerendo,isaac guerendo,RB,SF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,isaiah_davis_rb,Isaiah Davis,isaiah davis,RB,NYJ,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,israel_abanikanda_rb,Israel Abanikanda,israel abanikanda,RB,DAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,j_mari_taylor_rb,J'Mari Taylor,j mari taylor,RB,JAC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,j_k_dobbins_rb,J.K. Dobbins,j k dobbins,RB,DEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jamycal_hasty_rb,JaMycal Hasty,jamycal hasty,RB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jacardia_wright_rb,Jacardia Wright,jacardia wright,RB,SEA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jacob_saylors_rb,Jacob Saylors,jacob saylors,RB,DET,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jadarian_price_rb,Jadarian Price,jadarian price,RB,SEA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jaleel_mclaughlin_rb,Jaleel McLaughlin,jaleel mclaughlin,RB,DEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jam_miller_rb,Jam Miller,jam miller,RB,NE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jamal_haynes_rb,Jamal Haynes,jamal haynes,RB,CIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,james_conner_rb,James Conner,james conner,RB,ARI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jaret_patterson_rb,Jaret Patterson,jaret patterson,RB,LAC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jarquez_hunter_rb,Jarquez Hunter,jarquez hunter,RB,LAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jashaun_corbin_rb,Jashaun Corbin,jashaun corbin,RB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,javonte_williams_rb,Javonte Williams,javonte williams,RB,DAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jawhar_jordan_rb,Jawhar Jordan,jawhar jordan,RB,HOU,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jaydn_ott_rb,Jaydn Ott,jaydn ott,RB,KC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jeff_wilson_rb,Jeff Wilson Jr.,jeff wilson,RB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jeremiyah_love_rb,Jeremiyah Love,jeremiyah love,RB,ARI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jeremy_mcnichols_rb,Jeremy McNichols,jeremy mcnichols,RB,WAS,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jerome_ford_rb,Jerome Ford,jerome ford,RB,WAS,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jonah_coleman_rb,Jonah Coleman,jonah coleman,RB,DEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jordan_james_rb,Jordan James,jordan james,RB,SF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,josh_williams_rb,Josh Williams,josh williams,RB,TB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,julius_chestnut_rb,Julius Chestnut,julius chestnut,RB,TEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,justice_hill_rb,Justice Hill,justice hill,RB,BAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,kaelon_black_rb,Kaelon Black,kaelon black,RB,SF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,kalel_mullings_rb,Kalel Mullings,kalel mullings,RB,TEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,kareem_hunt_rb,Kareem Hunt,kareem hunt,RB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,kaytron_allen_rb,Kaytron Allen,kaytron allen,RB,WAS,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,keaontay_ingram_rb,Keaontay Ingram,keaontay ingram,RB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,keaton_mitchell_rb,Keaton Mitchell,keaton mitchell,RB,LAC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,keilan_robinson_rb,Keilan Robinson,keilan robinson,RB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,kendall_milton_rb,Kendall Milton,kendall milton,RB,CIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,kene_nwangwu_rb,Kene Nwangwu,kene nwangwu,RB,NYJ,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,kenny_gainwell_rb,Kenny Gainwell,kenny gainwell,RB,TB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,kenny_mcintosh_rb,Kenny McIntosh,kenny mcintosh,RB,SEA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,khalil_herbert_rb,Khalil Herbert,khalil herbert,RB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,kimani_vidal_rb,Kimani Vidal,kimani vidal,RB,LAC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,kyle_juszczyk_rb,Kyle Juszczyk,kyle juszczyk,RB,SF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,lequint_allen_rb,LeQuint Allen Jr.,lequint allen,RB,JAC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,lew_nichols_rb,Lew Nichols III,lew nichols,RB,PIT,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,malik_davis_rb,Malik Davis,malik davis,RB,DAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,marshawn_lloyd_rb,MarShawn Lloyd,marshawn lloyd,RB,GB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,marcus_yarns_rb,Marcus Yarns,marcus yarns,RB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,max_bredeson_rb,Max Bredeson,max bredeson,RB,MIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,michael_burton_rb,Michael Burton,michael burton,RB,CLE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,michael_carter_rb,Michael Carter,michael carter,RB,TEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,michael_wiley_rb,Michael Wiley,michael wiley,RB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,mike_washington_rb,Mike Washington Jr.,mike washington,RB,LV,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,miles_sanders_rb,Miles Sanders,miles sanders,RB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,myles_montgomery_rb,Myles Montgomery,myles montgomery,RB,NE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,nicholas_singleton_rb,Nicholas Singleton,nicholas singleton,RB,TEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,nick_chubb_rb,Nick Chubb,nick chubb,RB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,noah_whittington_rb,Noah Whittington,noah whittington,RB,HOU,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,nyheim_miller_hines_rb,Nyheim Miller-Hines,nyheim miller hines,RB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,patrick_ricard_rb,Patrick Ricard,patrick ricard,RB,NYG,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,phil_mafah_rb,Phil Mafah,phil mafah,RB,DAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,pierre_strong_rb,Pierre Strong,pierre strong,RB,GB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,raheem_mostert_rb,Raheem Mostert,raheem mostert,RB,LV,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,raheim_sanders_rb,Raheim Sanders,raheim sanders,RB,CLE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,rasheen_ali_rb,Rasheen Ali,rasheen ali,RB,BAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,reggie_gilliam_rb,Reggie Gilliam,reggie gilliam,RB,NE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,rhamondre_stevenson_rb,Rhamondre Stevenson,rhamondre stevenson,RB,NE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,riley_nowakowski_rb,Riley Nowakowski,riley nowakowski,RB,PIT,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,robert_henry_rb,Robert Henry Jr.,robert henry,RB,WAS,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,roman_hemby_rb,Roman Hemby,roman hemby,RB,LV,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,ronnie_rivers_rb,Ronnie Rivers,ronnie rivers,RB,LAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,roschon_johnson_rb,Roschon Johnson,roschon johnson,RB,CHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,salvon_ahmed_rb,Salvon Ahmed,salvon ahmed,RB,CHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,samaje_perine_rb,Samaje Perine,samaje perine,RB,CIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,sean_tucker_rb,Sean Tucker,sean tucker,RB,TB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,seth_mcgowan_rb,Seth McGowan,seth mcgowan,RB,IND,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,sincere_mccormick_rb,Sincere McCormick,sincere mccormick,RB,SF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,sione_vaki_rb,Sione Vaki,sione vaki,RB,DET,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tahj_brooks_rb,Tahj Brooks,tahj brooks,RB,CIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tank_bigsby_rb,Tank Bigsby,tank bigsby,RB,PHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,terion_stewart_rb,Terion Stewart,terion stewart,RB,KC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,terrell_jennings_rb,Terrell Jennings,terrell jennings,RB,NE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tony_pollard_rb,Tony Pollard,tony pollard,RB,TEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,travis_etienne_rb,Travis Etienne Jr.,travis etienne,RB,NO,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,travis_homer_rb,Travis Homer,travis homer,RB,PIT,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,trayveon_williams_rb,Trayveon Williams,trayveon williams,RB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,trevor_etienne_rb,Trevor Etienne,trevor etienne,RB,CAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,trey_sermon_rb,Trey Sermon,trey sermon,RB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,ty_chandler_rb,Ty Chandler,ty chandler,RB,NO,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,ty_johnson_rb,Ty Johnson,ty johnson,RB,BUF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tyler_badie_rb,Tyler Badie,tyler badie,RB,DEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tyler_goodson_rb,Tyler Goodson,tyler goodson,RB,ATL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tyrone_tracy_rb,Tyrone Tracy Jr.,tyrone tracy,RB,NYG,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,zack_moss_rb,Zack Moss,zack moss,RB,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,zamir_white_rb,Zamir White,zamir white,RB,LV,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,zavier_scott_rb,Zavier Scott,zavier scott,RB,MIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,aj_barner_te,AJ Barner,aj barner,TE,SEA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,adam_trautman_te,Adam Trautman,adam trautman,TE,DEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,austin_hooper_te,Austin Hooper,austin hooper,TE,ATL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,bauer_sharp_te,Bauer Sharp,bauer sharp,TE,TB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,ben_sims_te,Ben Sims,ben sims,TE,MIA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,ben_sinnott_te,Ben Sinnott,ben sinnott,TE,WAS,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,ben_yurosek_te,Ben Yurosek,ben yurosek,TE,MIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,blake_whiteheart_te,Blake Whiteheart,blake whiteheart,TE,CLE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,brevin_jordan_te,Brevin Jordan,brevin jordan,TE,HOU,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,brevyn_spann_ford_te,Brevyn Spann-Ford,brevyn spann ford,TE,DAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,brock_wright_te,Brock Wright,brock wright,TE,DET,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,cj_dippre_te,CJ Dippre,cj dippre,TE,NE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,cade_otton_te,Cade Otton,cade otton,TE,TB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,cade_stover_te,Cade Stover,cade stover,TE,HOU,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,cam_grandy_te,Cam Grandy,cam grandy,TE,CIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,cameron_latu_te,Cameron Latu,cameron latu,TE,PHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,carsen_ryan_te,Carsen Ryan,carsen ryan,TE,CLE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,charlie_kolar_te,Charlie Kolar,charlie kolar,TE,LAC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,charlie_woerner_te,Charlie Woerner,charlie woerner,TE,ATL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,chig_okonkwo_te,Chig Okonkwo,chig okonkwo,TE,WAS,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,chris_manhertz_te,Chris Manhertz,chris manhertz,TE,NYG,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,colby_parkinson_te,Colby Parkinson,colby parkinson,TE,LAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,cole_turner_te,Cole Turner,cole turner,TE,MIA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,connor_heyward_te,Connor Heyward,connor heyward,TE,LV,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,dae_quan_wright_te,Dae'Quan Wright,dae quan wright,TE,PHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,dallen_bentley_te,Dallen Bentley,dallen bentley,TE,DEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,dallin_holker_te,Dallin Holker,dallin holker,TE,,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,dalton_schultz_te,Dalton Schultz,dalton schultz,TE,HOU,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,daniel_bellinger_te,Daniel Bellinger,daniel bellinger,TE,TEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,darnell_washington_te,Darnell Washington,darnell washington,TE,PIT,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,darren_waller_te,Darren Waller,darren waller,TE,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,davis_allen_te,Davis Allen,davis allen,TE,LAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,dawson_knox_te,Dawson Knox,dawson knox,TE,BUF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,devin_culp_te,Devin Culp,devin culp,TE,TB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,donald_parham_te,Donald Parham Jr.,donald parham,TE,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,drake_dabney_te,Drake Dabney,drake dabney,TE,GB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,drew_ogletree_te,Drew Ogletree,drew ogletree,TE,IND,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,drew_sample_te,Drew Sample,drew sample,TE,CIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,durham_smythe_te,Durham Smythe,durham smythe,TE,BAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,eli_raridon_te,Eli Raridon,eli raridon,TE,NE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,eli_stowers_te,Eli Stowers,eli stowers,TE,PHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,elijah_arroyo_te,Elijah Arroyo,elijah arroyo,TE,SEA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,elijah_higgins_te,Elijah Higgins,elijah higgins,TE,ARI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,eric_saubert_te,Eric Saubert,eric saubert,TE,SEA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,erick_all_te,Erick All Jr.,erick all,TE,CIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,feleipe_franks_te,Feleipe Franks,feleipe franks,TE,CAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,foster_moreau_te,Foster Moreau,foster moreau,TE,HOU,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,george_kittle_te,George Kittle,george kittle,TE,SF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,grant_calcaterra_te,Grant Calcaterra,grant calcaterra,TE,PHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,greg_dulcich_te,Greg Dulcich,greg dulcich,TE,MIA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,gunnar_helm_te,Gunnar Helm,gunnar helm,TE,TEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,harrison_bryant_te,Harrison Bryant,harrison bryant,TE,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,hunter_henry_te,Hunter Henry,hunter henry,TE,NE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,hunter_long_te,Hunter Long,hunter long,TE,JAC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,ian_thomas_te,Ian Thomas,ian thomas,TE,LV,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,ja_tavion_sanders_te,Ja'Tavion Sanders,ja tavion sanders,TE,CAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jack_endries_te,Jack Endries,jack endries,TE,CIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jack_stoll_te,Jack Stoll,jack stoll,TE,CLE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jack_velling_te,Jack Velling,jack velling,TE,ATL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jackson_hawes_te,Jackson Hawes,jackson hawes,TE,BUF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jaheim_bell_te,Jaheim Bell,jaheim bell,TE,PIT,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jake_briningstool_te,Jake Briningstool,jake briningstool,TE,KC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jake_ferguson_te,Jake Ferguson,jake ferguson,TE,DAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jake_tonges_te,Jake Tonges,jake tonges,TE,SF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jalin_conyers_te,Jalin Conyers,jalin conyers,TE,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,james_mitchell_te,James Mitchell,james mitchell,TE,CAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jared_wiley_te,Jared Wiley,jared wiley,TE,KC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jaren_kanak_te,Jaren Kanak,jaren kanak,TE,TEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jelani_woods_te,Jelani Woods,jelani woods,TE,NYJ,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jeremy_ruckert_te,Jeremy Ruckert,jeremy ruckert,TE,NYJ,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,joe_royer_te,Joe Royer,joe royer,TE,CLE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,john_bates_te,John Bates,john bates,TE,WAS,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,john_michael_gyllenborg_te,John Michael Gyllenborg,john michael gyllenborg,TE,KC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,johnny_mundt_te,Johnny Mundt,johnny mundt,TE,PHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jonnu_smith_te,Jonnu Smith,jonnu smith,TE,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,josh_cuevas_te,Josh Cuevas,josh cuevas,TE,BAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,josh_oliver_te,Josh Oliver,josh oliver,TE,MIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,josh_whyle_te,Josh Whyle,josh whyle,TE,GB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,julian_hill_te,Julian Hill,julian hill,TE,NE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,justin_joly_te,Justin Joly,justin joly,TE,DEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,juwan_johnson_te,Juwan Johnson,juwan johnson,TE,NO,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,kenyon_sadiq_te,Kenyon Sadiq,kenyon sadiq,TE,NYJ,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,ko_kieft_te,Ko Kieft,ko kieft,TE,TB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,kylen_granson_te,Kylen Granson,kylen granson,TE,TEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,lance_mason_te,Lance Mason,lance mason,TE,SEA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,lucas_krull_te,Lucas Krull,lucas krull,TE,DEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,luke_farrell_te,Luke Farrell,luke farrell,TE,SF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,luke_musgrave_te,Luke Musgrave,luke musgrave,TE,GB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,luke_schoonmaker_te,Luke Schoonmaker,luke schoonmaker,TE,DAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,marlin_klein_te,Marlin Klein,marlin klein,TE,HOU,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,mason_taylor_te,Mason Taylor,mason taylor,TE,NYJ,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,matt_hibner_te,Matt Hibner,matt hibner,TE,BAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,max_bredeson_te,Max Bredeson,max bredeson,TE,MIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,max_klare_te,Max Klare,max klare,TE,LAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,michael_mayer_te,Michael Mayer,michael mayer,TE,LV,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,michael_trigg_te,Michael Trigg,michael trigg,TE,DAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,mike_gesicki_te,Mike Gesicki,mike gesicki,TE,CIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,miles_kitselman_te,Miles Kitselman,miles kitselman,TE,DET,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,mitchell_evans_te,Mitchell Evans,mitchell evans,TE,CAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,mo_alie_cox_te,Mo Alie-Cox,mo alie cox,TE,IND,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,moliki_matavao_te,Moliki Matavao,moliki matavao,TE,NO,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,nate_adkins_te,Nate Adkins,nate adkins,TE,DEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,nate_boerkircher_te,Nate Boerkircher,nate boerkircher,TE,JAC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,nick_vannett_te,Nick Vannett,nick vannett,TE,SEA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,noah_fant_te,Noah Fant,noah fant,TE,NO,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,noah_gray_te,Noah Gray,noah gray,TE,KC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,oronde_gadsden_te,Oronde Gadsden II,oronde gadsden,TE,LAC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,oscar_delp_te,Oscar Delp,oscar delp,TE,NO,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,pat_freiermuth_te,Pat Freiermuth,pat freiermuth,TE,PIT,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,payne_durham_te,Payne Durham,payne durham,TE,TB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,quintin_morris_te,Quintin Morris,quintin morris,TE,JAX,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,rj_maryland_te,RJ Maryland,rj maryland,TE,GB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,riley_nowakowski_te,Riley Nowakowski,riley nowakowski,TE,PIT,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,rivaldo_fairweather_te,Rivaldo Fairweather,rivaldo fairweather,TE,ARI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,robert_tonyan_te,Robert Tonyan,robert tonyan,TE,PIT,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,sam_roush_te,Sam Roush,sam roush,TE,CHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,seydou_traore_te,Seydou Traore,seydou traore,TE,MIA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,shane_zylstra_te,Shane Zylstra,shane zylstra,TE,BUF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,stone_smartt_te,Stone Smartt,stone smartt,TE,PHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tanner_hudson_te,Tanner Hudson,tanner hudson,TE,CIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tanner_koziol_te,Tanner Koziol,tanner koziol,TE,JAC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,taysom_hill_te,Taysom Hill,taysom hill,TE,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,teagan_quitoriano_te,Teagan Quitoriano,teagan quitoriano,TE,ARI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,terrance_ferguson_te,Terrance Ferguson,terrance ferguson,TE,LAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,theo_johnson_te,Theo Johnson,theo johnson,TE,NYG,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,thomas_fidone_te,Thomas Fidone II,thomas fidone,TE,NYG,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tip_reiman_te,Tip Reiman,tip reiman,TE,ARI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tommy_myers_te,Tommy Myers,tommy myers,TE,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tommy_tremble_te,Tommy Tremble,tommy tremble,TE,CAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,travis_kelce_te,Travis Kelce,travis kelce,TE,KC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tucker_fisk_te,Tucker Fisk,tucker fisk,TE,,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tyler_conklin_te,Tyler Conklin,tyler conklin,TE,DET,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tyler_higbee_te,Tyler Higbee,tyler higbee,TE,LAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,will_dissly_te,Will Dissly,will dissly,TE,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,will_kacmarek_te,Will Kacmarek,will kacmarek,TE,MIA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,will_mallory_te,Will Mallory,will mallory,TE,IND,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,zach_ertz_te,Zach Ertz,zach ertz,TE,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,zaire_mitchell_paden_te,Zaire Mitchell-Paden,zaire mitchell paden,TE,NO,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,a_t_perry_wr,A.T. Perry,a t perry,WR,PIT,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,aaron_anderson_wr,Aaron Anderson,aaron anderson,WR,CLE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,ainias_smith_wr,Ainias Smith,ainias smith,WR,CAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,alec_pierce_wr,Alec Pierce,alec pierce,WR,IND,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,allen_lazard_wr,Allen Lazard,allen lazard,WR,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,amon_ra_st_brown_wr,Amon-Ra St. Brown,amon ra st brown,WR,DET,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,andrei_iosivas_wr,Andrei Iosivas,andrei iosivas,WR,CIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,anthony_gould_wr,Anthony Gould,anthony gould,WR,IND,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,antonio_williams_wr,Antonio Williams,antonio williams,WR,WAS,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,arian_smith_wr,Arian Smith,arian smith,WR,NYJ,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,ashton_dulin_wr,Ashton Dulin,ashton dulin,WR,IND,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,barion_brown_wr,Barion Brown,barion brown,WR,NO,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,ben_skowronek_wr,Ben Skowronek,ben skowronek,WR,PIT,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,bo_melton_wr,Bo Melton,bo melton,WR,GB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,brandin_cooks_wr,Brandin Cooks,brandin cooks,WR,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,brandon_aiyuk_wr,Brandon Aiyuk,brandon aiyuk,WR,SF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,braxton_berrios_wr,Braxton Berrios,braxton berrios,WR,NYG,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,brenen_thompson_wr,Brenen Thompson,brenen thompson,WR,LAC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,britain_covey_wr,Britain Covey,britain covey,WR,PHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,bryce_lance_wr,Bryce Lance,bryce lance,WR,NO,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,brycen_tremayne_wr,Brycen Tremayne,brycen tremayne,WR,CAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,bub_means_wr,Bub Means,bub means,WR,NO,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,cj_daniels_wr,CJ Daniels,cj daniels,WR,LAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,caleb_douglas_wr,Caleb Douglas,caleb douglas,WR,MIA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,calvin_austin_wr,Calvin Austin III,calvin austin,WR,NYG,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,carnell_tate_wr,Carnell Tate,carnell tate,WR,TEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,cedrick_wilson_wr,Cedrick Wilson Jr.,cedrick wilson,WR,DET,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,charlie_jones_wr,Charlie Jones,charlie jones,WR,CIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,chase_roberts_wr,Chase Roberts,chase roberts,WR,LV,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,chimere_dike_wr,Chimere Dike,chimere dike,WR,TEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,chris_bell_wr,Chris Bell,chris bell,WR,MIA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,chris_brazzell_wr,Chris Brazzell II,chris brazzell,WR,CAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,chris_hilton_wr,Chris Hilton Jr.,chris hilton,WR,WAS,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,chris_moore_wr,Chris Moore,chris moore,WR,BAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,christian_kirk_wr,Christian Kirk,christian kirk,WR,SF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,cody_white_wr,Cody White,cody white,WR,SEA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,colbie_young_wr,Colbie Young,colbie young,WR,CIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,cooper_kupp_wr,Cooper Kupp,cooper kupp,WR,SEA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,curtis_samuel_wr,Curtis Samuel,curtis samuel,WR,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,cyrus_allen_wr,Cyrus Allen,cyrus allen,WR,KC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,dj_moore_wr,DJ Moore,dj moore,WR,BUF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,dk_metcalf_wr,DK Metcalf,dk metcalf,WR,PIT,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,damien_alford_wr,Damien Alford,damien alford,WR,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,dane_key_wr,Dane Key,dane key,WR,DEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,danny_gray_wr,Danny Gray,danny gray,WR,PHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,dante_pettis_wr,Dante Pettis,dante pettis,WR,BUF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,dareke_young_wr,Dareke Young,dareke young,WR,LV,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,darius_cooper_wr,Darius Cooper,darius cooper,WR,PHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,darius_slayton_wr,Darius Slayton,darius slayton,WR,NYG,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,darnell_mooney_wr,Darnell Mooney,darnell mooney,WR,NYG,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,david_moore_wr,David Moore,david moore,WR,CAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,david_sills_wr,David Sills,david sills,WR,TB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,de_zhaun_stribling_wr,De'Zhaun Stribling,de zhaun stribling,WR,SF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,deandre_carter_wr,DeAndre Carter,deandre carter,WR,,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,deandre_hopkins_wr,DeAndre Hopkins,deandre hopkins,WR,BAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,demario_douglas_wr,DeMario Douglas,demario douglas,WR,NE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,dee_eskridge_wr,Dee Eskridge,dee eskridge,WR,,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,deebo_samuel_wr,Deebo Samuel Sr.,deebo samuel,WR,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,deion_burks_wr,Deion Burks,deion burks,WR,IND,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,demarcus_robinson_wr,Demarcus Robinson,demarcus robinson,WR,SF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,denzel_boston_wr,Denzel Boston,denzel boston,WR,CLE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,derius_davis_wr,Derius Davis,derius davis,WR,LAC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,devaughn_vele_wr,Devaughn Vele,devaughn vele,WR,NO,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,devin_duvernay_wr,Devin Duvernay,devin duvernay,WR,ARI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,devonte_boyd_wr,Devonte Boyd,devonte boyd,WR,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,devontez_walker_wr,Devontez Walker,devontez walker,WR,BAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,diontae_johnson_wr,Diontae Johnson,diontae johnson,WR,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,dominic_lovett_wr,Dominic Lovett,dominic lovett,WR,DET,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,dontayvion_wicks_wr,Dontayvion Wicks,dontayvion wicks,WR,PHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,dyami_brown_wr,Dyami Brown,dyami brown,WR,WAS,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,efton_chism_wr,Efton Chism III,efton chism,WR,NE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,elic_ayomanor_wr,Elic Ayomanor,elic ayomanor,WR,TEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,elijah_moore_wr,Elijah Moore,elijah moore,WR,PHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,elijah_sarratt_wr,Elijah Sarratt,elijah sarratt,WR,BAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,eric_mcalister_wr,Eric McAlister,eric mcalister,WR,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,eric_rivers_wr,Eric Rivers Jr.,eric rivers,WR,TB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,gabe_davis_wr,Gabe Davis,gabe davis,WR,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,gage_larvadain_wr,Gage Larvadain,gage larvadain,WR,CLE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,germie_bernard_wr,Germie Bernard,germie bernard,WR,PIT,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,greg_dortch_wr,Greg Dortch,greg dortch,WR,DET,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,henry_ruggs_wr,Henry Ruggs III,henry ruggs,WR,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,hollywood_brown_wr,Hollywood Brown,hollywood brown,WR,PHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,hunter_renfrow_wr,Hunter Renfrow,hunter renfrow,WR,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,isaac_teslaa_wr,Isaac TeSlaa,isaac teslaa,WR,DET,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,isaiah_bond_wr,Isaiah Bond,isaiah bond,WR,CLE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,isaiah_hodgins_wr,Isaiah Hodgins,isaiah hodgins,WR,NYG,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,isaiah_williams_wr,Isaiah Williams,isaiah williams,WR,NYJ,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,j_michael_sturdivant_wr,J. Michael Sturdivant,j michael sturdivant,WR,GB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,ja_kobi_lane_wr,Ja'Kobi Lane,ja kobi lane,WR,BAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,ja_lynn_polk_wr,Ja'Lynn Polk,ja lynn polk,WR,NO,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jacob_cowing_wr,Jacob Cowing,jacob cowing,WR,SF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jahdae_walker_wr,Jahdae Walker,jahdae walker,WR,CHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jake_bobo_wr,Jake Bobo,jake bobo,WR,SEA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jakobi_meyers_wr,Jakobi Meyers,jakobi meyers,WR,JAC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jalen_brooks_wr,Jalen Brooks,jalen brooks,WR,ARI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jalen_coker_wr,Jalen Coker,jalen coker,WR,CAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jalen_nailor_wr,Jalen Nailor,jalen nailor,WR,LV,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jalen_royals_wr,Jalen Royals,jalen royals,WR,KC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jalin_hyatt_wr,Jalin Hyatt,jalin hyatt,WR,NYG,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jamari_thrash_wr,Jamari Thrash,jamari thrash,WR,CLE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,james_proche_wr,James Proche,james proche,WR,,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jason_brownlee_wr,Jason Brownlee,jason brownlee,WR,KC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,javon_baker_wr,Javon Baker,javon baker,WR,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jaylin_lane_wr,Jaylin Lane,jaylin lane,WR,WAS,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jeff_caldwell_wr,Jeff Caldwell,jeff caldwell,WR,KC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jermaine_burton_wr,Jermaine Burton,jermaine burton,WR,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jerry_jeudy_wr,Jerry Jeudy,jerry jeudy,WR,CLE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jeshaun_jones_wr,Jeshaun Jones,jeshaun jones,WR,MIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jimmy_horn_wr,Jimmy Horn Jr.,jimmy horn,WR,CAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,john_metchie_wr,John Metchie III,john metchie,WR,CAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,johnny_wilson_wr,Johnny Wilson,johnny wilson,WR,PHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jordan_watkins_wr,Jordan Watkins,jordan watkins,WR,SF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jordan_whittington_wr,Jordan Whittington,jordan whittington,WR,LAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,jordyn_tyson_wr,Jordyn Tyson,jordyn tyson,WR,NO,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,josh_cameron_wr,Josh Cameron,josh cameron,WR,JAC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,josh_reynolds_wr,Josh Reynolds,josh reynolds,WR,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,juju_smith_schuster_wr,JuJu Smith-Schuster,juju smith schuster,WR,NYG,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,justin_watson_wr,Justin Watson,justin watson,WR,HOU,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,k_j_osborn_wr,K.J. Osborn,k j osborn,WR,TEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,kc_concepcion_wr,KC Concepcion,kc concepcion,WR,CLE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,kavontae_turpin_wr,KaVontae Turpin,kavontae turpin,WR,DAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,kaden_wetjen_wr,Kaden Wetjen,kaden wetjen,WR,PIT,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,kalif_raymond_wr,Kalif Raymond,kalif raymond,WR,CHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,kameron_johnson_wr,Kameron Johnson,kameron johnson,WR,TB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,kayshon_boutte_wr,Kayshon Boutte,kayshon boutte,WR,NE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,ke_shawn_williams_wr,Ke'Shawn Williams,ke shawn williams,WR,CIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,keandre_lambert_smith_wr,KeAndre Lambert-Smith,keandre lambert smith,WR,LAC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,kendrick_bourne_wr,Kendrick Bourne,kendrick bourne,WR,ARI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,kendrick_law_wr,Kendrick Law,kendrick law,WR,DET,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,kevin_austin_wr,Kevin Austin,kevin austin,WR,NO,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,kevin_coleman_wr,Kevin Coleman Jr.,kevin coleman,WR,MIA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,khalil_shakir_wr,Khalil Shakir,khalil shakir,WR,BUF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,konata_mumpfield_wr,Konata Mumpfield,konata mumpfield,WR,LAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,lajohntay_wester_wr,LaJohntay Wester,lajohntay wester,WR,BAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,lil_jordan_humphrey_wr,Lil'Jordan Humphrey,lil jordan humphrey,WR,DEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,luke_mccaffrey_wr,Luke McCaffrey,luke mccaffrey,WR,WAS,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,mack_hollins_wr,Mack Hollins,mack hollins,WR,NE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,makai_lemon_wr,Makai Lemon,makai lemon,WR,PHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,malachi_corley_wr,Malachi Corley,malachi corley,WR,CLE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,malachi_fields_wr,Malachi Fields,malachi fields,WR,NYG,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,malik_benson_wr,Malik Benson,malik benson,WR,LV,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,malik_washington_wr,Malik Washington,malik washington,WR,MIA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,marquez_valdes_scantling_wr,Marquez Valdes-Scantling,marquez valdes scantling,WR,DAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,mason_kinsey_wr,Mason Kinsey,mason kinsey,WR,TEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,mason_tipton_wr,Mason Tipton,mason tipton,WR,NO,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,mecole_hardman_wr,Mecole Hardman Jr.,mecole hardman,WR,BUF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,michael_bandy_wr,Michael Bandy,michael bandy,WR,DEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,michael_wilson_wr,Michael Wilson,michael wilson,WR,ARI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,michael_woods_wr,Michael Woods II,michael woods,WR,DEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,mike_evans_wr,Mike Evans,mike evans,WR,SF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,mitch_tinsley_wr,Mitch Tinsley,mitch tinsley,WR,CIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,myles_price_wr,Myles Price,myles price,WR,MIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,nick_nash_wr,Nick Nash,nick nash,WR,WAS,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,nick_westbrook_ikhine_wr,Nick Westbrook-Ikhine,nick westbrook ikhine,WR,IND,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,nico_collins_wr,Nico Collins,nico collins,WR,HOU,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,nikko_remigio_wr,Nikko Remigio,nikko remigio,WR,KC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,noah_brown_wr,Noah Brown,noah brown,WR,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,noah_thomas_wr,Noah Thomas,noah thomas,WR,CIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,odell_beckham_wr,Odell Beckham Jr.,odell beckham,WR,NYG,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,olamide_zaccheaus_wr,Olamide Zaccheaus,olamide zaccheaus,WR,ATL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,omar_cooper_wr,Omar Cooper Jr.,omar cooper,WR,NYJ,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,parker_washington_wr,Parker Washington,parker washington,WR,JAC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,quez_watkins_wr,Quez Watkins,quez watkins,WR,PHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,rashid_shaheed_wr,Rashid Shaheed,rashid shaheed,WR,SEA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,rashod_bateman_wr,Rashod Bateman,rashod bateman,WR,BAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,ray_ray_mccloud_wr,Ray-Ray McCloud III,ray ray mccloud,WR,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,reggie_virgil_wr,Reggie Virgil,reggie virgil,WR,ARI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,ricky_white_wr,Ricky White,ricky white,WR,SEA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,roman_wilson_wr,Roman Wilson,roman wilson,WR,PIT,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,ryan_flournoy_wr,Ryan Flournoy,ryan flournoy,WR,DAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,savion_williams_wr,Savion Williams,savion williams,WR,GB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,scotty_miller_wr,Scotty Miller,scotty miller,WR,CHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,skyler_bell_wr,Skyler Bell,skyler bell,WR,BUF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,skyy_moore_wr,Skyy Moore,skyy moore,WR,GB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,stefon_diggs_wr,Stefon Diggs,stefon diggs,WR,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,sterling_shepard_wr,Sterling Shepard,sterling shepard,WR,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tahj_washington_wr,Tahj Washington,tahj washington,WR,MIA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tai_felton_wr,Tai Felton,tai felton,WR,MIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tank_dell_wr,Tank Dell,tank dell,WR,HOU,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,ted_hurst_wr,Ted Hurst III,ted hurst,WR,TB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tee_higgins_wr,Tee Higgins,tee higgins,WR,CIN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tejhaun_palmer_wr,Tejhaun Palmer,tejhaun palmer,WR,ARI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,terrace_marshall_wr,Terrace Marshall Jr.,terrace marshall,WR,MIA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tez_johnson_wr,Tez Johnson,tez johnson,WR,TB,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,theo_wease_wr,Theo Wease Jr.,theo wease,WR,MIA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tim_patrick_wr,Tim Patrick,tim patrick,WR,NYJ,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tre_tucker_wr,Tre Tucker,tre tucker,WR,LV,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,trebor_pena_wr,Trebor Pena,trebor pena,WR,JAC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,trent_sherfield_wr,Trent Sherfield,trent sherfield,WR,BUF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,trey_palmer_wr,Trey Palmer,trey palmer,WR,NO,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,treylon_burks_wr,Treylon Burks,treylon burks,WR,WAS,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tutu_atwell_wr,Tutu Atwell,tutu atwell,WR,MIA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tylan_wallace_wr,Tylan Wallace,tylan wallace,WR,CLE,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tyler_johnson_wr,Tyler Johnson,tyler johnson,WR,DAL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tyler_lockett_wr,Tyler Lockett,tyler lockett,WR,LV,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tyler_scott_wr,Tyler Scott,tyler scott,WR,LAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tyquan_thornton_wr,Tyquan Thornton,tyquan thornton,WR,KC,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tyreek_hill_wr,Tyreek Hill,tyreek hill,WR,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tyrell_shavers_wr,Tyrell Shavers,tyrell shavers,WR,BUF,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,tyren_montgomery_wr,Tyren Montgomery,tyren montgomery,WR,TEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,van_jefferson_wr,Van Jefferson,van jefferson,WR,WAS,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,velus_jones_wr,Velus Jones Jr.,velus jones,WR,SEA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,vinny_anthony_wr,Vinny Anthony II,vinny anthony,WR,ATL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,xavier_gipson_wr,Xavier Gipson,xavier gipson,WR,NYG,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,xavier_hutchinson_wr,Xavier Hutchinson,xavier hutchinson,WR,HOU,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,xavier_restrepo_wr,Xavier Restrepo,xavier restrepo,WR,TEN,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,xavier_smith_wr,Xavier Smith,xavier smith,WR,LAR,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,xavier_weaver_wr,Xavier Weaver,xavier weaver,WR,ARI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,zachariah_branch_wr,Zachariah Branch,zachariah branch,WR,ATL,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,zavion_thomas_wr,Zavion Thomas,zavion thomas,WR,CHI,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,zay_jones_wr,Zay Jones,zay jones,WR,FA,free_agent,True,,2026-08-03T11:09:15
+trinity_ffl,cam_ward_qb,Cam Ward,cam ward,QB,TEN,rostered,False,#FREETYREEK,2026-08-03T11:09:15
+trinity_ffl,kyler_murray_qb,Kyler Murray,kyler murray,QB,MIN,rostered,False,#FREETYREEK,2026-08-03T11:09:15
+trinity_ffl,bijan_robinson_rb,Bijan Robinson,bijan robinson,RB,ATL,rostered,False,#FREETYREEK,2026-08-03T11:09:15
+trinity_ffl,cam_skattebo_rb,Cam Skattebo,cam skattebo,RB,NYG,rostered,False,#FREETYREEK,2026-08-03T11:09:15
+trinity_ffl,jaydon_blue_rb,Jaydon Blue,jaydon blue,RB,DAL,rostered,False,#FREETYREEK,2026-08-03T11:09:15
+trinity_ffl,jonathan_taylor_rb,Jonathan Taylor,jonathan taylor,RB,IND,rostered,False,#FREETYREEK,2026-08-03T11:09:15
+trinity_ffl,dalton_kincaid_te,Dalton Kincaid,dalton kincaid,TE,BUF,rostered,False,#FREETYREEK,2026-08-03T11:09:15
+trinity_ffl,ricky_pearsall_wr,Ricky Pearsall,ricky pearsall,WR,SF,rostered,False,#FREETYREEK,2026-08-03T11:09:15
+trinity_ffl,xavier_worthy_wr,Xavier Worthy,xavier worthy,WR,KC,rostered,False,#FREETYREEK,2026-08-03T11:09:15
+trinity_ffl,brian_thomas_wr,Brian Thomas Jr.,brian thomas,WR,JAC,rostered,False,BrockHard,2026-08-03T11:09:15
+trinity_ffl,tre_harris_wr,Tre' Harris,tre harris,WR,LAC,rostered,False,BrockHard,2026-08-03T11:09:15
+trinity_ffl,jalen_hurts_qb,Jalen Hurts,jalen hurts,QB,PHI,rostered,False,Commichie,2026-08-03T11:09:15
+trinity_ffl,michael_penix_qb,Michael Penix Jr.,michael penix,QB,ATL,rostered,False,Commichie,2026-08-03T11:09:15
+trinity_ffl,breece_hall_rb,Breece Hall,breece hall,RB,NYJ,rostered,False,Commichie,2026-08-03T11:09:15
+trinity_ffl,kyren_williams_rb,Kyren Williams,kyren williams,RB,LAR,rostered,False,Commichie,2026-08-03T11:09:15
+trinity_ffl,tyler_allgeier_rb,Tyler Allgeier,tyler allgeier,RB,ARI,rostered,False,Commichie,2026-08-03T11:09:15
+trinity_ffl,woody_marks_rb,Woody Marks,woody marks,RB,HOU,rostered,False,Commichie,2026-08-03T11:09:15
+trinity_ffl,zach_charbonnet_rb,Zach Charbonnet,zach charbonnet,RB,SEA,rostered,False,Commichie,2026-08-03T11:09:15
+trinity_ffl,brock_bowers_te,Brock Bowers,brock bowers,TE,LV,rostered,False,Commichie,2026-08-03T11:09:15
+trinity_ffl,isaiah_likely_te,Isaiah Likely,isaiah likely,TE,NYG,rostered,False,Commichie,2026-08-03T11:09:15
+trinity_ffl,a_j_brown_wr,A.J. Brown,a j brown,WR,NE,rostered,False,Commichie,2026-08-03T11:09:15
+trinity_ffl,jauan_jennings_wr,Jauan Jennings,jauan jennings,WR,MIN,rostered,False,Commichie,2026-08-03T11:09:15
+trinity_ffl,jayden_higgins_wr,Jayden Higgins,jayden higgins,WR,HOU,rostered,False,Commichie,2026-08-03T11:09:15
+trinity_ffl,justin_jefferson_wr,Justin Jefferson,justin jefferson,WR,MIN,rostered,False,Commichie,2026-08-03T11:09:15
+trinity_ffl,matthew_golden_wr,Matthew Golden,matthew golden,WR,GB,rostered,False,Commichie,2026-08-03T11:09:15
+trinity_ffl,michael_pittman_wr,Michael Pittman Jr.,michael pittman,WR,PIT,rostered,False,Commichie,2026-08-03T11:09:15
+trinity_ffl,quentin_johnston_wr,Quentin Johnston,quentin johnston,WR,LAC,rostered,False,Commichie,2026-08-03T11:09:15
+trinity_ffl,travis_hunter_wr,Travis Hunter,travis hunter,WR,JAC,rostered,False,Commichie,2026-08-03T11:09:15
+trinity_ffl,jaxson_dart_qb,Jaxson Dart,jaxson dart,QB,NYG,rostered,False,Deskins Dynasty,2026-08-03T11:09:15
+trinity_ffl,aj_dillon_rb,AJ Dillon,aj dillon,RB,CAR,rostered,False,Deskins Dynasty,2026-08-03T11:09:15
+trinity_ffl,kendre_miller_rb,Kendre Miller,kendre miller,RB,NO,rostered,False,Deskins Dynasty,2026-08-03T11:09:15
+trinity_ffl,kenneth_walker_rb,Kenneth Walker III,kenneth walker,RB,KC,rostered,False,Deskins Dynasty,2026-08-03T11:09:15
+trinity_ffl,quinshon_judkins_rb,Quinshon Judkins,quinshon judkins,RB,CLE,rostered,False,Deskins Dynasty,2026-08-03T11:09:15
+trinity_ffl,jahan_dotson_wr,Jahan Dotson,jahan dotson,WR,ATL,rostered,False,Deskins Dynasty,2026-08-03T11:09:15
+trinity_ffl,jalen_tolbert_wr,Jalen Tolbert,jalen tolbert,WR,MIA,rostered,False,Deskins Dynasty,2026-08-03T11:09:15
+trinity_ffl,jonathan_mingo_wr,Jonathan Mingo,jonathan mingo,WR,DAL,rostered,False,Deskins Dynasty,2026-08-03T11:09:15
+trinity_ffl,marvin_mims_wr,Marvin Mims Jr.,marvin mims,WR,DEN,rostered,False,Deskins Dynasty,2026-08-03T11:09:15
+trinity_ffl,denver_broncos_dst,Denver Broncos,denver broncos,DST,DEN,rostered,False,Judge Jeudy,2026-08-03T11:09:15
+trinity_ffl,chase_mclaughlin_k,Chase McLaughlin,chase mclaughlin,K,TB,rostered,False,Judge Jeudy,2026-08-03T11:09:15
+trinity_ffl,anthony_richardson_qb,Anthony Richardson Sr.,anthony richardson,QB,IND,rostered,False,Judge Jeudy,2026-08-03T11:09:15
+trinity_ffl,bo_nix_qb,Bo Nix,bo nix,QB,DEN,rostered,False,Judge Jeudy,2026-08-03T11:09:15
+trinity_ffl,patrick_mahomes_qb,Patrick Mahomes II,patrick mahomes,QB,KC,rostered,False,Judge Jeudy,2026-08-03T11:09:15
+trinity_ffl,rj_harvey_rb,RJ Harvey,rj harvey,RB,DEN,rostered,False,Judge Jeudy,2026-08-03T11:09:15
+trinity_ffl,cole_kmet_te,Cole Kmet,cole kmet,TE,CHI,rostered,False,Judge Jeudy,2026-08-03T11:09:15
+trinity_ffl,colston_loveland_te,Colston Loveland,colston loveland,TE,CHI,rostered,False,Judge Jeudy,2026-08-03T11:09:15
+trinity_ffl,trey_mcbride_te,Trey McBride,trey mcbride,TE,ARI,rostered,False,Judge Jeudy,2026-08-03T11:09:15
+trinity_ffl,adonai_mitchell_wr,Adonai Mitchell,adonai mitchell,WR,NYJ,rostered,False,Judge Jeudy,2026-08-03T11:09:15
+trinity_ffl,cedric_tillman_wr,Cedric Tillman,cedric tillman,WR,CLE,rostered,False,Judge Jeudy,2026-08-03T11:09:15
+trinity_ffl,courtland_sutton_wr,Courtland Sutton,courtland sutton,WR,DEN,rostered,False,Judge Jeudy,2026-08-03T11:09:15
+trinity_ffl,garrett_wilson_wr,Garrett Wilson,garrett wilson,WR,NYJ,rostered,False,Judge Jeudy,2026-08-03T11:09:15
+trinity_ffl,jack_bech_wr,Jack Bech,jack bech,WR,LV,rostered,False,Judge Jeudy,2026-08-03T11:09:15
+trinity_ffl,jordan_addison_wr,Jordan Addison,jordan addison,WR,MIN,rostered,False,Judge Jeudy,2026-08-03T11:09:15
+trinity_ffl,pat_bryant_wr,Pat Bryant,pat bryant,WR,DEN,rostered,False,Judge Jeudy,2026-08-03T11:09:15
+trinity_ffl,rome_odunze_wr,Rome Odunze,rome odunze,WR,CHI,rostered,False,Judge Jeudy,2026-08-03T11:09:15
+trinity_ffl,harrison_butker_k,Harrison Butker,harrison butker,K,KC,rostered,False,Njigbas In Paris,2026-08-03T11:09:15
+trinity_ffl,bryce_young_qb,Bryce Young,bryce young,QB,CAR,rostered,False,Njigbas In Paris,2026-08-03T11:09:15
+trinity_ffl,jayden_daniels_qb,Jayden Daniels,jayden daniels,QB,WAS,rostered,False,Njigbas In Paris,2026-08-03T11:09:15
+trinity_ffl,trevor_lawrence_qb,Trevor Lawrence,trevor lawrence,QB,JAC,rostered,False,Njigbas In Paris,2026-08-03T11:09:15
+trinity_ffl,isiah_pacheco_rb,Isiah Pacheco,isiah pacheco,RB,DET,rostered,False,Njigbas In Paris,2026-08-03T11:09:15
+trinity_ffl,jahmyr_gibbs_rb,Jahmyr Gibbs,jahmyr gibbs,RB,DET,rostered,False,Njigbas In Paris,2026-08-03T11:09:15
+trinity_ffl,jonathon_brooks_rb,Jonathon Brooks,jonathon brooks,RB,CAR,rostered,False,Njigbas In Paris,2026-08-03T11:09:15
+trinity_ffl,jordan_mason_rb,Jordan Mason,jordan mason,RB,MIN,rostered,False,Njigbas In Paris,2026-08-03T11:09:15
+trinity_ffl,omarion_hampton_rb,Omarion Hampton,omarion hampton,RB,LAC,rostered,False,Njigbas In Paris,2026-08-03T11:09:15
+trinity_ffl,saquon_barkley_rb,Saquon Barkley,saquon barkley,RB,PHI,rostered,False,Njigbas In Paris,2026-08-03T11:09:15
+trinity_ffl,treveyon_henderson_rb,TreVeyon Henderson,treveyon henderson,RB,NE,rostered,False,Njigbas In Paris,2026-08-03T11:09:15
+trinity_ffl,dallas_goedert_te,Dallas Goedert,dallas goedert,TE,PHI,rostered,False,Njigbas In Paris,2026-08-03T11:09:15
+trinity_ffl,mark_andrews_te,Mark Andrews,mark andrews,TE,BAL,rostered,False,Njigbas In Paris,2026-08-03T11:09:15
+trinity_ffl,t_j_hockenson_te,T.J. Hockenson,t j hockenson,TE,MIN,rostered,False,Njigbas In Paris,2026-08-03T11:09:15
+trinity_ffl,ceedee_lamb_wr,CeeDee Lamb,ceedee lamb,WR,DAL,rostered,False,Njigbas In Paris,2026-08-03T11:09:15
+trinity_ffl,chris_godwin_wr,Chris Godwin Jr.,chris godwin,WR,TB,rostered,False,Njigbas In Paris,2026-08-03T11:09:15
+trinity_ffl,christian_watson_wr,Christian Watson,christian watson,WR,GB,rostered,False,Njigbas In Paris,2026-08-03T11:09:15
+trinity_ffl,devonta_smith_wr,DeVonta Smith,devonta smith,WR,PHI,rostered,False,Njigbas In Paris,2026-08-03T11:09:15
+trinity_ffl,jaxon_smith_njigba_wr,Jaxon Smith-Njigba,jaxon smith njigba,WR,SEA,rostered,False,Njigbas In Paris,2026-08-03T11:09:15
+trinity_ffl,kyle_williams_wr,Kyle Williams,kyle williams,WR,NE,rostered,False,Njigbas In Paris,2026-08-03T11:09:15
+trinity_ffl,luther_burden_wr,Luther Burden III,luther burden,WR,CHI,rostered,False,Njigbas In Paris,2026-08-03T11:09:15
+trinity_ffl,marvin_harrison_wr,Marvin Harrison Jr.,marvin harrison,WR,ARI,rostered,False,Njigbas In Paris,2026-08-03T11:09:15
+trinity_ffl,rashee_rice_wr,Rashee Rice,rashee rice,WR,KC,rostered,False,Njigbas In Paris,2026-08-03T11:09:15
+trinity_ffl,new_england_patriots_dst,New England Patriots,new england patriots,DST,NE,rostered,False,"Rashid ""Hot Hands"" Hanon",2026-08-03T11:09:15
+trinity_ffl,philadelphia_eagles_dst,Philadelphia Eagles,philadelphia eagles,DST,PHI,rostered,False,"Rashid ""Hot Hands"" Hanon",2026-08-03T11:09:15
+trinity_ffl,brock_purdy_qb,Brock Purdy,brock purdy,QB,SF,rostered,False,"Rashid ""Hot Hands"" Hanon",2026-08-03T11:09:15
+trinity_ffl,jordan_love_qb,Jordan Love,jordan love,QB,GB,rostered,False,"Rashid ""Hot Hands"" Hanon",2026-08-03T11:09:15
+trinity_ffl,bucky_irving_rb,Bucky Irving,bucky irving,RB,TB,rostered,False,"Rashid ""Hot Hands"" Hanon",2026-08-03T11:09:15
+trinity_ffl,christian_mccaffrey_rb,Christian McCaffrey,christian mccaffrey,RB,SF,rostered,False,"Rashid ""Hot Hands"" Hanon",2026-08-03T11:09:15
+trinity_ffl,najee_harris_rb,Najee Harris,najee harris,RB,LAC,rostered,False,"Rashid ""Hot Hands"" Hanon",2026-08-03T11:09:15
+trinity_ffl,rachaad_white_rb,Rachaad White,rachaad white,RB,WAS,rostered,False,"Rashid ""Hot Hands"" Hanon",2026-08-03T11:09:15
+trinity_ffl,rico_dowdle_rb,Rico Dowdle,rico dowdle,RB,PIT,rostered,False,"Rashid ""Hot Hands"" Hanon",2026-08-03T11:09:15
+trinity_ffl,david_njoku_te,David Njoku,david njoku,TE,LAC,rostered,False,"Rashid ""Hot Hands"" Hanon",2026-08-03T11:09:15
+trinity_ffl,evan_engram_te,Evan Engram,evan engram,TE,DEN,rostered,False,"Rashid ""Hot Hands"" Hanon",2026-08-03T11:09:15
+trinity_ffl,calvin_ridley_wr,Calvin Ridley,calvin ridley,WR,TEN,rostered,False,"Rashid ""Hot Hands"" Hanon",2026-08-03T11:09:15
+trinity_ffl,davante_adams_wr,Davante Adams,davante adams,WR,LAR,rostered,False,"Rashid ""Hot Hands"" Hanon",2026-08-03T11:09:15
+trinity_ffl,george_pickens_wr,George Pickens,george pickens,WR,DAL,rostered,False,"Rashid ""Hot Hands"" Hanon",2026-08-03T11:09:15
+trinity_ffl,ja_marr_chase_wr,Ja'Marr Chase,ja marr chase,WR,CIN,rostered,False,"Rashid ""Hot Hands"" Hanon",2026-08-03T11:09:15
+trinity_ffl,keenan_allen_wr,Keenan Allen,keenan allen,WR,LAC,rostered,False,"Rashid ""Hot Hands"" Hanon",2026-08-03T11:09:15
+trinity_ffl,tetairoa_mcmillan_wr,Tetairoa McMillan,tetairoa mcmillan,WR,CAR,rostered,False,"Rashid ""Hot Hands"" Hanon",2026-08-03T11:09:15
+trinity_ffl,san_francisco_49ers_dst,San Francisco 49ers,san francisco 49ers,DST,SF,rostered,False,TBD,2026-08-03T11:09:15
+trinity_ffl,brandon_aubrey_k,Brandon Aubrey,brandon aubrey,K,DAL,rostered,False,TBD,2026-08-03T11:09:15
+trinity_ffl,dak_prescott_qb,Dak Prescott,dak prescott,QB,DAL,rostered,False,TBD,2026-08-03T11:09:15
+trinity_ffl,joe_burrow_qb,Joe Burrow,joe burrow,QB,CIN,rostered,False,TBD,2026-08-03T11:09:15
+trinity_ffl,braelon_allen_rb,Braelon Allen,braelon allen,RB,NYJ,rostered,False,TBD,2026-08-03T11:09:15
+trinity_ffl,jaylen_wright_rb,Jaylen Wright,jaylen wright,RB,MIA,rostered,False,TBD,2026-08-03T11:09:15
+trinity_ffl,kyle_monangai_rb,Kyle Monangai,kyle monangai,RB,CHI,rostered,False,TBD,2026-08-03T11:09:15
+trinity_ffl,ollie_gordon_rb,Ollie Gordon II,ollie gordon,RB,MIA,rostered,False,TBD,2026-08-03T11:09:15
+trinity_ffl,will_shipley_rb,Will Shipley,will shipley,RB,PHI,rostered,False,TBD,2026-08-03T11:09:15
+trinity_ffl,brenton_strange_te,Brenton Strange,brenton strange,TE,JAC,rostered,False,TBD,2026-08-03T11:09:15
+trinity_ffl,tucker_kraft_te,Tucker Kraft,tucker kraft,TE,GB,rostered,False,TBD,2026-08-03T11:09:15
+trinity_ffl,emeka_egbuka_wr,Emeka Egbuka,emeka egbuka,WR,TB,rostered,False,TBD,2026-08-03T11:09:15
+trinity_ffl,jayden_reed_wr,Jayden Reed,jayden reed,WR,GB,rostered,False,TBD,2026-08-03T11:09:15
+trinity_ffl,jaylin_noel_wr,Jaylin Noel,jaylin noel,WR,HOU,rostered,False,TBD,2026-08-03T11:09:15
+trinity_ffl,joshua_palmer_wr,Joshua Palmer,joshua palmer,WR,BUF,rostered,False,TBD,2026-08-03T11:09:15
+trinity_ffl,terry_mclaurin_wr,Terry McLaurin,terry mclaurin,WR,WAS,rostered,False,TBD,2026-08-03T11:09:15
+trinity_ffl,wan_dale_robinson_wr,Wan'Dale Robinson,wan dale robinson,WR,TEN,rostered,False,TBD,2026-08-03T11:09:15
+trinity_ffl,xavier_legette_wr,Xavier Legette,xavier legette,WR,CAR,rostered,False,TBD,2026-08-03T11:09:15
+trinity_ffl,evan_mcpherson_k,Evan McPherson,evan mcpherson,K,CIN,rostered,False,The Jackson 5,2026-08-03T11:09:15
+trinity_ffl,jared_goff_qb,Jared Goff,jared goff,QB,DET,rostered,False,The Jackson 5,2026-08-03T11:09:15
+trinity_ffl,lamar_jackson_qb,Lamar Jackson,lamar jackson,QB,BAL,rostered,False,The Jackson 5,2026-08-03T11:09:15
+trinity_ffl,chase_brown_rb,Chase Brown,chase brown,RB,CIN,rostered,False,The Jackson 5,2026-08-03T11:09:15
+trinity_ffl,de_von_achane_rb,De'Von Achane,de von achane,RB,MIA,rostered,False,The Jackson 5,2026-08-03T11:09:15
+trinity_ffl,jacory_croskey_merritt_rb,Jacory Croskey-Merritt,jacory croskey merritt,RB,WAS,rostered,False,The Jackson 5,2026-08-03T11:09:15
+trinity_ffl,kaleb_johnson_rb,Kaleb Johnson,kaleb johnson,RB,PIT,rostered,False,The Jackson 5,2026-08-03T11:09:15
+trinity_ffl,ray_davis_rb,Ray Davis,ray davis,RB,BUF,rostered,False,The Jackson 5,2026-08-03T11:09:15
+trinity_ffl,harold_fannin_te,Harold Fannin Jr.,harold fannin,TE,CLE,rostered,False,The Jackson 5,2026-08-03T11:09:15
+trinity_ffl,kyle_pitts_te,Kyle Pitts Sr.,kyle pitts,TE,ATL,rostered,False,The Jackson 5,2026-08-03T11:09:15
+trinity_ffl,sam_laporta_te,Sam LaPorta,sam laporta,TE,DET,rostered,False,The Jackson 5,2026-08-03T11:09:15
+trinity_ffl,chris_olave_wr,Chris Olave,chris olave,WR,NO,rostered,False,The Jackson 5,2026-08-03T11:09:15
+trinity_ffl,dont_e_thornton_wr,Dont'e Thornton Jr.,dont e thornton,WR,LV,rostered,False,The Jackson 5,2026-08-03T11:09:15
+trinity_ffl,drake_london_wr,Drake London,drake london,WR,ATL,rostered,False,The Jackson 5,2026-08-03T11:09:15
+trinity_ffl,jalen_mcmillan_wr,Jalen McMillan,jalen mcmillan,WR,TB,rostered,False,The Jackson 5,2026-08-03T11:09:15
+trinity_ffl,jaylen_waddle_wr,Jaylen Waddle,jaylen waddle,WR,DEN,rostered,False,The Jackson 5,2026-08-03T11:09:15
+trinity_ffl,keon_coleman_wr,Keon Coleman,keon coleman,WR,BUF,rostered,False,The Jackson 5,2026-08-03T11:09:15
+trinity_ffl,romeo_doubs_wr,Romeo Doubs,romeo doubs,WR,NE,rostered,False,The Jackson 5,2026-08-03T11:09:15
+trinity_ffl,tory_horton_wr,Tory Horton,tory horton,WR,SEA,rostered,False,The Jackson 5,2026-08-03T11:09:15
+trinity_ffl,c_j_stroud_qb,C.J. Stroud,c j stroud,QB,HOU,rostered,False,Usurp,2026-08-03T11:09:15
+trinity_ffl,caleb_williams_qb,Caleb Williams,caleb williams,QB,CHI,rostered,False,Usurp,2026-08-03T11:09:15
+trinity_ffl,drake_maye_qb,Drake Maye,drake maye,QB,NE,rostered,False,Usurp,2026-08-03T11:09:15
+trinity_ffl,ashton_jeanty_rb,Ashton Jeanty,ashton jeanty,RB,LV,rostered,False,Usurp,2026-08-03T11:09:15
+trinity_ffl,bhayshul_tuten_rb,Bhayshul Tuten,bhayshul tuten,RB,JAC,rostered,False,Usurp,2026-08-03T11:09:15
+trinity_ffl,d_andre_swift_rb,D'Andre Swift,d andre swift,RB,CHI,rostered,False,Usurp,2026-08-03T11:09:15
+trinity_ffl,james_cook_rb,James Cook III,james cook,RB,BUF,rostered,False,Usurp,2026-08-03T11:09:15
+trinity_ffl,jaylen_warren_rb,Jaylen Warren,jaylen warren,RB,PIT,rostered,False,Usurp,2026-08-03T11:09:15
+trinity_ffl,joe_mixon_rb,Joe Mixon,joe mixon,RB,FA,rostered,False,Usurp,2026-08-03T11:09:15
+trinity_ffl,josh_jacobs_rb,Josh Jacobs,josh jacobs,RB,GB,rostered,False,Usurp,2026-08-03T11:09:15
+trinity_ffl,trey_benson_rb,Trey Benson,trey benson,RB,ARI,rostered,False,Usurp,2026-08-03T11:09:15
+trinity_ffl,tyjae_spears_rb,Tyjae Spears,tyjae spears,RB,TEN,rostered,False,Usurp,2026-08-03T11:09:15
+trinity_ffl,tyler_warren_te,Tyler Warren,tyler warren,TE,IND,rostered,False,Usurp,2026-08-03T11:09:15
+trinity_ffl,jameson_williams_wr,Jameson Williams,jameson williams,WR,DET,rostered,False,Usurp,2026-08-03T11:09:15
+trinity_ffl,josh_downs_wr,Josh Downs,josh downs,WR,IND,rostered,False,Usurp,2026-08-03T11:09:15
+trinity_ffl,ladd_mcconkey_wr,Ladd McConkey,ladd mcconkey,WR,LAC,rostered,False,Usurp,2026-08-03T11:09:15
+trinity_ffl,malik_nabers_wr,Malik Nabers,malik nabers,WR,NYG,rostered,False,Usurp,2026-08-03T11:09:15
+trinity_ffl,puka_nacua_wr,Puka Nacua,puka nacua,WR,LAR,rostered,False,Usurp,2026-08-03T11:09:15
+trinity_ffl,troy_franklin_wr,Troy Franklin,troy franklin,WR,DEN,rostered,False,Usurp,2026-08-03T11:09:15
+trinity_ffl,zay_flowers_wr,Zay Flowers,zay flowers,WR,BAL,rostered,False,Usurp,2026-08-03T11:09:15

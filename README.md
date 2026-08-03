@@ -96,6 +96,8 @@ will be an in-dashboard Update button.
 - `00_admin/fart_config.json`: FART calculation, ranking, and display rules
 - `00_admin/source_config.json`: required sources and safe-update behavior
 - `00_admin/leagues/rk_dynasty.json`: RK league and scoring rules
+- `00_admin/leagues/league_of_fantasy.json`: League of Fantasy rules
+- `00_admin/leagues/trinity_ffl.json`: Trinity_FFL's 10-team, full-PPR rules
 - `00_admin/player_aliases.csv`: durable source-name mappings
 - `00_admin/player_alias_overrides.csv`: reviewed source-name differences
 - `00_admin/schemas/league_tycoon_player_export.json`: accepted roster-export

@@ -19,6 +19,7 @@ import league_paths
 
 PROJECT_ROOT = league_paths.PROJECT_ROOT
 SCRIPT_DIR = PROJECT_ROOT / "02_system" / "scripts"
+SLEEPER_CACHE_DIR = PROJECT_ROOT / "02_system" / "raw" / "sleeper"
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 PIPELINE_SCRIPTS = [
@@ -201,15 +202,19 @@ def process_upload(input_path: Path, league_id: str) -> tuple[int, dict[str, Any
         # a brand-new league has never had "Update Sleeper" run for it --
         # and Update Sleeper itself requires a roster to already exist, so
         # there's no UI path to bootstrap this before the first upload.
-        # Deliberately NOT --cache-only: the Sleeper cache lives outside the
-        # Railway persistent volume (02_system/experimental/, not
-        # 02_system/database/), so a fresh container has no cache to fall
-        # back on either -- this needs to be able to do one live fetch to
-        # unblock the very first upload on a new deployment.
+        # Prefer the last-successful cache when it exists. A fresh hosted
+        # container can still make one live request when no cache is present.
         scored_path = league_paths.league_db_path(league_id, "scored_projections.csv")
         if not scored_path.exists():
+            league_config = league_paths.load_league_config(league_id)
+            cache_path = SLEEPER_CACHE_DIR / (
+                f"sleeper_{league_config['season']}_projections.json"
+            )
+            bootstrap_args = ["--league", league_id]
+            if cache_path.exists():
+                bootstrap_args.append("--cache-only")
             bootstrap_step = run_python_script(
-                "update_sleeper_projections.py", "--league", league_id
+                "update_sleeper_projections.py", *bootstrap_args
             )
             steps.append(bootstrap_step)
             if bootstrap_step["return_code"] != 0:
@@ -217,7 +222,7 @@ def process_upload(input_path: Path, league_id: str) -> tuple[int, dict[str, Any
                     "status": "error",
                     "message": (
                         "This league has no scored projections yet, and "
-                        "bootstrapping them with a live Sleeper fetch failed."
+                        "bootstrapping them from Sleeper projections failed."
                     ),
                     "processed_at": started_at,
                     "failed_step": bootstrap_step["script"],

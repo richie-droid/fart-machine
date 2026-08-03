@@ -326,12 +326,15 @@ def score_row(
             "points_interceptions",
             numeric(scoring["passing"]["interception"]),
         )
+        completions_per_point = numeric(
+            scoring["passing"].get("completions_per_point")
+        )
         add_component(
             result,
             stats,
             "pass_cmp",
             "points_completions",
-            1 / numeric(scoring["passing"]["completions_per_point"]),
+            1 / completions_per_point if completions_per_point > 0 else 0,
         )
         add_component(
             result,

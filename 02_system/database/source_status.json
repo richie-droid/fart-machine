@@ -458,6 +458,199 @@
           }
         }
       }
+    },
+    "trinity_ffl": {
+      "fart_rankings": {
+        "last_attempt_at": "2026-08-03T11:12:03",
+        "last_attempt_status": "success",
+        "last_success_at": "2026-08-03T11:12:03",
+        "last_error": "",
+        "league_id": "trinity_ffl",
+        "rank_scope": "all_players_with_our_score",
+        "display_pool": "league_free_agents",
+        "tie_method": "shared_min_rank",
+        "all_player_rows": 818,
+        "free_agent_rows": 667,
+        "scored_rows": 633,
+        "overall_ranked_rows": 557,
+        "position_ranked_rows": 633,
+        "ecr_comparison_rows": 509,
+        "current_snapshot_id": "20260803T160918225162Z",
+        "current_snapshot_at": "2026-08-03T16:09:18Z",
+        "snapshot_created": false,
+        "snapshot_count": 1,
+        "prior_snapshot_id": "",
+        "seven_day_snapshot_id": "",
+        "preseason_baseline_snapshot_id": "20260803T160918225162Z",
+        "all_player_path": "02_system/database/trinity_ffl/all_player_rankings.csv",
+        "fart_path": "02_system/database/trinity_ffl/fart_rankings.csv"
+      },
+      "league_analysis": {
+        "last_attempt_at": "2026-08-03T11:12:07",
+        "last_attempt_status": "success",
+        "last_success_at": "2026-08-03T11:12:07",
+        "last_error": "",
+        "league_id": "trinity_ffl",
+        "team_count": 10,
+        "salary_cap": 200.0,
+        "offensive_slots_evaluated": 8,
+        "teams_with_underfilled_starters": 3,
+        "league_analysis_path": "02_system/database/trinity_ffl/league_analysis.csv"
+      },
+      "eav": {
+        "last_attempt_at": "2026-08-03T11:12:10",
+        "last_attempt_status": "success",
+        "last_success_at": "2026-08-03T11:12:10",
+        "last_error": "",
+        "methodology": "composite_rank_decay_v6",
+        "composite_rank_os_weight": 0.78,
+        "decay_rate": {
+          "QB": 0.253,
+          "RB": 0.195,
+          "WR": 0.178,
+          "TE": 0.209
+        },
+        "assigned_total": 1171,
+        "players_valued": 596,
+        "position_stats": {
+          "QB": {
+            "rostered_count": 20,
+            "highest_rostered_salary": 19.0,
+            "ceiling": 18.67,
+            "decay_rate": 0.253,
+            "free_agent_count": 86,
+            "top_values": [
+              {
+                "player_id": "josh_allen_qb",
+                "composite_rank": 1.0,
+                "value": 20
+              },
+              {
+                "player_id": "justin_herbert_qb",
+                "composite_rank": 2.0,
+                "value": 15
+              },
+              {
+                "player_id": "matthew_stafford_qb",
+                "composite_rank": 4.1,
+                "value": 9
+              },
+              {
+                "player_id": "baker_mayfield_qb",
+                "composite_rank": 4.56,
+                "value": 8
+              },
+              {
+                "player_id": "malik_willis_qb",
+                "composite_rank": 4.66,
+                "value": 7
+              }
+            ]
+          },
+          "RB": {
+            "rostered_count": 45,
+            "highest_rostered_salary": 49.0,
+            "ceiling": 39.0,
+            "decay_rate": 0.195,
+            "free_agent_count": 161,
+            "top_values": [
+              {
+                "player_id": "jeremiyah_love_rb",
+                "composite_rank": 1.78,
+                "value": 40
+              },
+              {
+                "player_id": "derrick_henry_rb",
+                "composite_rank": 1.88,
+                "value": 40
+              },
+              {
+                "player_id": "javonte_williams_rb",
+                "composite_rank": 3.0,
+                "value": 30
+              },
+              {
+                "player_id": "travis_etienne_rb",
+                "composite_rank": 3.56,
+                "value": 30
+              },
+              {
+                "player_id": "david_montgomery_rb",
+                "composite_rank": 5.22,
+                "value": 20
+              }
+            ]
+          },
+          "WR": {
+            "rostered_count": 61,
+            "highest_rostered_salary": 44.0,
+            "ceiling": 39.0,
+            "decay_rate": 0.178,
+            "free_agent_count": 211,
+            "top_values": [
+              {
+                "player_id": "amon_ra_st_brown_wr",
+                "composite_rank": 1.0,
+                "value": 40
+              },
+              {
+                "player_id": "nico_collins_wr",
+                "composite_rank": 2.0,
+                "value": 35
+              },
+              {
+                "player_id": "tee_higgins_wr",
+                "composite_rank": 4.44,
+                "value": 20
+              },
+              {
+                "player_id": "carnell_tate_wr",
+                "composite_rank": 4.56,
+                "value": 20
+              },
+              {
+                "player_id": "mike_evans_wr",
+                "composite_rank": 5.42,
+                "value": 20
+              }
+            ]
+          },
+          "TE": {
+            "rostered_count": 17,
+            "highest_rostered_salary": 25.0,
+            "ceiling": 17.0,
+            "decay_rate": 0.209,
+            "free_agent_count": 138,
+            "top_values": [
+              {
+                "player_id": "travis_kelce_te",
+                "composite_rank": 2.54,
+                "value": 15
+              },
+              {
+                "player_id": "george_kittle_te",
+                "composite_rank": 2.66,
+                "value": 15
+              },
+              {
+                "player_id": "jake_ferguson_te",
+                "composite_rank": 3.22,
+                "value": 15
+              },
+              {
+                "player_id": "chig_okonkwo_te",
+                "composite_rank": 5.22,
+                "value": 10
+              },
+              {
+                "player_id": "hunter_henry_te",
+                "composite_rank": 5.98,
+                "value": 8
+              }
+            ]
+          }
+        }
+      }
     }
   }
 }

@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "league_id": "trinity_ffl",
+  "league_name": "Trinity_FFL",
+  "platform": "League Tycoon",
+  "season": 2026,
+  "league_type": "contract_league",
+  "teams": 10,
+  "user_fantasy_team": "Commichie",
+  "scoring_format": "full_ppr",
+  "roster": {
+    "starters": {
+      "QB": 1,
+      "RB": 2,
+      "WR": 2,
+      "TE": 1,
+      "FLEX": 2,
+      "SUPERFLEX": 0,
+      "DST": 1,
+      "K": 1
+    },
+    "flex_eligibility": [
+      "RB",
+      "WR",
+      "TE"
+    ],
+    "superflex_eligibility": [
+      "QB",
+      "RB",
+      "WR",
+      "TE"
+    ],
+    "bench": 15,
+    "ir": 15,
+    "dual_position_eligibility": false
+  },
+  "salary_cap": {
+    "cap": 200,
+    "minimum_salary": 1,
+    "holdback": 0,
+    "maximum_rollover": 0
+  },
+  "contracts": {
+    "minimum_years": 1,
+    "maximum_years": 5,
+    "contract_inventory_limits_apply": true,
+    "inventory_limits": {
+      "2_year": 25,
+      "3_year": 25,
+      "4_year": 25,
+      "5_year": 25
+    },
+    "salary_increase_percent_per_year": 0,
+    "extensions": {
+      "allowed": true,
+      "maximum_per_team": 2
+    },
+    "franchise_tag": {
+      "allowed": true,
+      "maximum_per_team": 1
+    },
+    "cuts": {
+      "current_year_salary_percent": 100,
+      "future_year_salary_percent_per_remaining_year": 25
+    }
+  },
+  "auction": {
+    "annual_veteran_auction": true,
+    "player_pool": "all_remaining_free_agents",
+    "minimum_bid": 1,
+    "minimum_bid_increment": 1,
+    "winning_bid_becomes_annual_salary": true,
+    "team_may_spend_full_remaining_cap": true
+  },
+  "free_agency": {
+    "budget_source": "remaining_salary_cap",
+    "minimum_salary": 1
+  },
+  "scoring": {
+    "passing": {
+      "yards_per_point": 25,
+      "touchdown": 4,
+      "interception": -2,
+      "two_point_conversion": 2,
+      "completions_per_point": 0
+    },
+    "rushing": {
+      "yards_per_point": 10,
+      "touchdown": 6,
+      "two_point_conversion": 2
+    },
+    "receiving": {
+      "reception": 1,
+      "yards_per_point": 10,
+      "touchdown": 6,
+      "two_point_conversion": 2
+    },
+    "misc": {
+      "fumble_lost": -2,
+      "kick_return_touchdown": 6,
+      "punt_return_touchdown": 6,
+      "fumble_return_touchdown": 6,
+      "interception_return_touchdown": 6,
+      "field_goal_return_touchdown": 6,
+      "blocked_kick_return_touchdown": 6,
+      "two_point_return": 2
+    },
+    "kicking": {
+      "extra_point_made": 1,
+      "extra_point_missed": -1,
+      "field_goal_0_to_19": 3,
+      "field_goal_20_to_29": 3,
+      "field_goal_30_to_39": 3,
+      "field_goal_40_to_49": 4,
+      "field_goal_50_to_59": 5,
+      "field_goal_60_plus": 6,
+      "field_goal_miss_0_to_19": -1,
+      "field_goal_miss_20_to_29": -1,
+      "field_goal_miss_30_to_39": -1,
+      "field_goal_miss_40_to_49": -1,
+      "field_goal_miss_50_to_59": -1,
+      "field_goal_miss_60_plus": -1
+    },
+    "dst": {
+      "points_allowed_0": 5,
+      "points_allowed_1_to_6": 4,
+      "points_allowed_7_to_13": 3,
+      "points_allowed_14_to_17": 1,
+      "points_allowed_28_to_34": -1,
+      "points_allowed_35_to_45": -3,
+      "points_allowed_46_plus": -5,
+      "yards_allowed_under_100": 5,
+      "yards_allowed_100_to_199": 3,
+      "yards_allowed_200_to_299": 2,
+      "yards_allowed_350_to_399": -1,
+      "yards_allowed_400_to_449": -3,
+      "yards_allowed_450_to_499": -5,
+      "yards_allowed_500_to_549": -6,
+      "yards_allowed_550_plus": -7,
+      "sack": 1,
+      "fumble_recovery": 2,
+      "interception": 2,
+      "safety": 2,
+      "fumble_return_touchdown": 6,
+      "interception_return_touchdown": 6,
+      "punt_return_touchdown": 6,
+      "kick_return_touchdown": 6,
+      "blocked_punt_or_field_goal_touchdown": 6,
+      "blocked_kick": 2,
+      "two_point_return": 2
+    }
+  }
+}

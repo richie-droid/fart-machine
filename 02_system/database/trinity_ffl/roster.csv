@@ -1,0 +1,154 @@
+league_id,fantasy_team,player_name,normalized_name,position_raw,position,nfl_team,real_salary,source,source_file,imported_at,player_id,match_status
+trinity_ffl,#FREETYREEK,Jonathan Taylor,jonathan taylor,RB,RB,IND,49.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,jonathan_taylor_rb,exact_name_position
+trinity_ffl,Commichie,Justin Jefferson,justin jefferson,WR,WR,MIN,44.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,justin_jefferson_wr,exact_name_position
+trinity_ffl,"Rashid ""Hot Hands"" Hanon",Ja'Marr Chase,ja marr chase,WR,WR,CIN,41.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,ja_marr_chase_wr,exact_name_position
+trinity_ffl,"Rashid ""Hot Hands"" Hanon",Christian McCaffrey,christian mccaffrey,RB,RB,SF,39.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,christian_mccaffrey_rb,exact_name_position
+trinity_ffl,Njigbas In Paris,CeeDee Lamb,ceedee lamb,WR,WR,DAL,32.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,ceedee_lamb_wr,exact_name_position
+trinity_ffl,"Rashid ""Hot Hands"" Hanon",Davante Adams,davante adams,WR,WR,LAR,30.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,davante_adams_wr,exact_name_position
+trinity_ffl,Commichie,A.J. Brown,a j brown,WR,WR,NE,29.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,a_j_brown_wr,exact_name_position
+trinity_ffl,Commichie,Kyren Williams,kyren williams,RB,RB,LAR,29.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,kyren_williams_rb,exact_name_position
+trinity_ffl,Usurp,Josh Jacobs,josh jacobs,RB,RB,GB,28.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,josh_jacobs_rb,exact_name_position
+trinity_ffl,Commichie,Breece Hall,breece hall,RB,RB,NYJ,27.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,breece_hall_rb,exact_name_position
+trinity_ffl,The Jackson 5,Kyle Pitts Sr.,kyle pitts,TE,TE,ATL,25.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,kyle_pitts_te,exact_name_position
+trinity_ffl,Usurp,Puka Nacua,puka nacua,WR,WR,LAR,23.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,puka_nacua_wr,exact_name_position
+trinity_ffl,The Jackson 5,Jaylen Waddle,jaylen waddle,WR,WR,DEN,22.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,jaylen_waddle_wr,exact_name_position
+trinity_ffl,Usurp,D'Andre Swift,d andre swift,RB,RB,CHI,21.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,d_andre_swift_rb,exact_name_position
+trinity_ffl,Usurp,Joe Mixon,joe mixon,RB,RB,,20.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,joe_mixon_rb,exact_name_position
+trinity_ffl,Njigbas In Paris,Saquon Barkley,saquon barkley,RB,RB,PHI,19.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,saquon_barkley_rb,exact_name_position
+trinity_ffl,Judge Jeudy,Patrick Mahomes,patrick mahomes,QB,QB,KC,19.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,patrick_mahomes_qb,exact_name_position
+trinity_ffl,#FREETYREEK,Kyler Murray,kyler murray,QB,QB,MIN,19.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,kyler_murray_qb,exact_name_position
+trinity_ffl,The Jackson 5,Lamar Jackson,lamar jackson,QB,QB,BAL,18.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,lamar_jackson_qb,exact_name_position
+trinity_ffl,The Jackson 5,Drake London,drake london,WR,WR,ATL,16.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,drake_london_wr,exact_name_position
+trinity_ffl,Commichie,Jalen Hurts,jalen hurts,QB,QB,PHI,15.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,jalen_hurts_qb,exact_name_position
+trinity_ffl,"Rashid ""Hot Hands"" Hanon",Evan Engram,evan engram,TE,TE,DEN,15.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,evan_engram_te,exact_name_position
+trinity_ffl,TBD,Terry McLaurin,terry mclaurin,WR,WR,WAS,14.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,terry_mclaurin_wr,exact_name_position
+trinity_ffl,Njigbas In Paris,Chris Godwin Jr.,chris godwin,WR,WR,TB,13.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,chris_godwin_wr,exact_name_position
+trinity_ffl,Judge Jeudy,Courtland Sutton,courtland sutton,WR,WR,DEN,11.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,courtland_sutton_wr,exact_name_position
+trinity_ffl,Njigbas In Paris,T.J. Hockenson,t j hockenson,TE,TE,MIN,11.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,t_j_hockenson_te,exact_name_position
+trinity_ffl,#FREETYREEK,Bijan Robinson,bijan robinson,RB,RB,ATL,9.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,bijan_robinson_rb,exact_name_position
+trinity_ffl,Usurp,Ashton Jeanty,ashton jeanty,RB,RB,LV,9.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,ashton_jeanty_rb,exact_name_position
+trinity_ffl,The Jackson 5,Chase Brown,chase brown,RB,RB,CIN,9.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,chase_brown_rb,exact_name_position
+trinity_ffl,Njigbas In Paris,DeVonta Smith,devonta smith,WR,WR,PHI,9.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,devonta_smith_wr,exact_name_position
+trinity_ffl,Njigbas In Paris,Marvin Harrison Jr.,marvin harrison,WR,WR,ARI,9.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,marvin_harrison_wr,exact_name_position
+trinity_ffl,Njigbas In Paris,Mark Andrews,mark andrews,TE,TE,BAL,9.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,mark_andrews_te,exact_name_position
+trinity_ffl,Njigbas In Paris,Jahmyr Gibbs,jahmyr gibbs,RB,RB,DET,8.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,jahmyr_gibbs_rb,exact_name_position
+trinity_ffl,Njigbas In Paris,Jaxon Smith-Njigba,jaxon smith njigba,WR,WR,SEA,8.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,jaxon_smith_njigba_wr,exact_name_position
+trinity_ffl,Njigbas In Paris,Omarion Hampton,omarion hampton,RB,RB,LAC,8.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,omarion_hampton_rb,exact_name_position
+trinity_ffl,Deskins Dynasty,Kenneth Walker III,kenneth walker,RB,RB,KC,8.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,kenneth_walker_rb,exact_name_position
+trinity_ffl,Usurp,Malik Nabers,malik nabers,WR,WR,NYG,8.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,malik_nabers_wr,exact_name_position
+trinity_ffl,Judge Jeudy,Garrett Wilson,garrett wilson,WR,WR,NYJ,8.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,garrett_wilson_wr,exact_name_position
+trinity_ffl,Njigbas In Paris,TreVeyon Henderson,treveyon henderson,RB,RB,NE,8.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,treveyon_henderson_rb,exact_name_position
+trinity_ffl,Usurp,Jameson Williams,jameson williams,WR,WR,DET,8.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,jameson_williams_wr,exact_name_position
+trinity_ffl,The Jackson 5,Keon Coleman,keon coleman,WR,WR,BUF,8.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,keon_coleman_wr,exact_name_position
+trinity_ffl,Deskins Dynasty,AJ Dillon,aj dillon,RB,RB,CAR,8.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,aj_dillon_rb,exact_name_position
+trinity_ffl,Commichie,Brock Bowers,brock bowers,TE,TE,LV,7.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,brock_bowers_te,exact_name_position
+trinity_ffl,"Rashid ""Hot Hands"" Hanon",Tetairoa McMillan,tetairoa mcmillan,WR,WR,CAR,7.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,tetairoa_mcmillan_wr,exact_name_position
+trinity_ffl,TBD,Emeka Egbuka,emeka egbuka,WR,WR,TB,7.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,emeka_egbuka_wr,exact_name_position
+trinity_ffl,Judge Jeudy,Rome Odunze,rome odunze,WR,WR,CHI,7.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,rome_odunze_wr,exact_name_position
+trinity_ffl,Judge Jeudy,RJ Harvey,rj harvey,RB,RB,DEN,7.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,rj_harvey_rb,exact_name_position
+trinity_ffl,TBD,Tucker Kraft,tucker kraft,TE,TE,GB,7.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,tucker_kraft_te,exact_name_position
+trinity_ffl,Usurp,Caleb Williams,caleb williams,QB,QB,CHI,7.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,caleb_williams_qb,exact_name_position
+trinity_ffl,Judge Jeudy,Jordan Addison,jordan addison,WR,WR,MIN,7.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,jordan_addison_wr,exact_name_position
+trinity_ffl,Deskins Dynasty,Kendre Miller,kendre miller,RB,RB,NO,7.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,kendre_miller_rb,exact_name_position
+trinity_ffl,Judge Jeudy,Cole Kmet,cole kmet,TE,TE,CHI,7.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,cole_kmet_te,exact_name_position
+trinity_ffl,Judge Jeudy,Anthony Richardson Sr.,anthony richardson,QB,QB,IND,7.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,anthony_richardson_qb,exact_name_position
+trinity_ffl,The Jackson 5,De'Von Achane,de von achane,RB,RB,MIA,6.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,de_von_achane_rb,exact_name_position
+trinity_ffl,Usurp,Zay Flowers,zay flowers,WR,WR,BAL,6.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,zay_flowers_wr,exact_name_position
+trinity_ffl,Njigbas In Paris,Jayden Daniels,jayden daniels,QB,QB,WAS,6.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,jayden_daniels_qb,exact_name_position
+trinity_ffl,BrockHard,Brian Thomas Jr.,brian thomas,WR,WR,JAX,6.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,brian_thomas_wr,exact_name_position
+trinity_ffl,The Jackson 5,Jacory Croskey-Merritt,jacory croskey merritt,RB,RB,WAS,6.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,jacory_croskey_merritt_rb,exact_name_position
+trinity_ffl,Commichie,Matthew Golden,matthew golden,WR,WR,GB,6.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,matthew_golden_wr,exact_name_position
+trinity_ffl,#FREETYREEK,Xavier Worthy,xavier worthy,WR,WR,KC,6.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,xavier_worthy_wr,exact_name_position
+trinity_ffl,Commichie,Jauan Jennings,jauan jennings,WR,WR,MIN,6.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,jauan_jennings_wr,exact_name_position
+trinity_ffl,Commichie,Travis Hunter,travis hunter,"WR,CB",WR,JAX,6.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,travis_hunter_wr,exact_name_position
+trinity_ffl,The Jackson 5,Kaleb Johnson,kaleb johnson,RB,RB,PIT,6.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,kaleb_johnson_rb,exact_name_position
+trinity_ffl,"Rashid ""Hot Hands"" Hanon",Najee Harris,najee harris,RB,RB,,6.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,najee_harris_rb,exact_name_position
+trinity_ffl,"Rashid ""Hot Hands"" Hanon",George Pickens,george pickens,WR,WR,DAL,5.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,george_pickens_wr,exact_name_position
+trinity_ffl,The Jackson 5,Chris Olave,chris olave,WR,WR,NO,5.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,chris_olave_wr,exact_name_position
+trinity_ffl,The Jackson 5,Romeo Doubs,romeo doubs,WR,WR,NE,5.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,romeo_doubs_wr,exact_name_position
+trinity_ffl,Usurp,James Cook III,james cook,RB,RB,BUF,4.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,james_cook_rb,exact_name_position
+trinity_ffl,Njigbas In Paris,Jonathon Brooks,jonathon brooks,RB,RB,CAR,4.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,jonathon_brooks_rb,exact_name_position
+trinity_ffl,TBD,Brandon Aubrey,brandon aubrey,K,K,DAL,4.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,brandon_aubrey_k,exact_name_position
+trinity_ffl,Commichie,Zach Charbonnet,zach charbonnet,RB,RB,SEA,4.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,zach_charbonnet_rb,exact_name_position
+trinity_ffl,#FREETYREEK,Cam Ward,cam ward,QB,QB,TEN,4.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,cam_ward_qb,exact_name_position
+trinity_ffl,Judge Jeudy,Denver Broncos,denver broncos,DST,DST,DEN,4.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,denver_broncos_dst,exact_name_position
+trinity_ffl,Judge Jeudy,Trey McBride,trey mcbride,TE,TE,ARI,3.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,trey_mcbride_te,exact_name_position
+trinity_ffl,#FREETYREEK,Cam Skattebo,cam skattebo,RB,RB,NYG,3.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,cam_skattebo_rb,exact_name_position
+trinity_ffl,Judge Jeudy,Colston Loveland,colston loveland,TE,TE,CHI,3.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,colston_loveland_te,exact_name_position
+trinity_ffl,Njigbas In Paris,Luther Burden III,luther burden,WR,WR,CHI,3.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,luther_burden_wr,exact_name_position
+trinity_ffl,"Rashid ""Hot Hands"" Hanon",Bucky Irving,bucky irving,RB,RB,TB,3.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,bucky_irving_rb,exact_name_position
+trinity_ffl,Usurp,Ladd McConkey,ladd mcconkey,WR,WR,LAC,3.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,ladd_mcconkey_wr,exact_name_position
+trinity_ffl,Deskins Dynasty,Quinshon Judkins,quinshon judkins,RB,RB,CLE,3.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,quinshon_judkins_rb,exact_name_position
+trinity_ffl,Usurp,Tyler Warren,tyler warren,TE,TE,IND,3.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,tyler_warren_te,exact_name_position
+trinity_ffl,Usurp,Drake Maye,drake maye,QB,QB,NE,3.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,drake_maye_qb,exact_name_position
+trinity_ffl,The Jackson 5,Sam LaPorta,sam laporta,TE,TE,DET,3.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,sam_laporta_te,exact_name_position
+trinity_ffl,Commichie,Michael Pittman Jr.,michael pittman,WR,WR,PIT,3.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,michael_pittman_wr,exact_name_position
+trinity_ffl,#FREETYREEK,Dalton Kincaid,dalton kincaid,TE,TE,BUF,3.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,dalton_kincaid_te,exact_name_position
+trinity_ffl,The Jackson 5,Jared Goff,jared goff,QB,QB,DET,3.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,jared_goff_qb,exact_name_position
+trinity_ffl,Commichie,Jayden Higgins,jayden higgins,WR,WR,HOU,3.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,jayden_higgins_wr,exact_name_position
+trinity_ffl,"Rashid ""Hot Hands"" Hanon",Jordan Love,jordan love,QB,QB,GB,3.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,jordan_love_qb,exact_name_position
+trinity_ffl,Usurp,Tyjae Spears,tyjae spears,RB,RB,TEN,3.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,tyjae_spears_rb,exact_name_position
+trinity_ffl,Usurp,C.J. Stroud,c j stroud,QB,QB,HOU,3.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,c_j_stroud_qb,exact_name_position
+trinity_ffl,BrockHard,Tre' Harris,tre harris,WR,WR,LAC,3.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,tre_harris_wr,exact_name_position
+trinity_ffl,Judge Jeudy,Adonai Mitchell,adonai mitchell,WR,WR,NYJ,3.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,adonai_mitchell_wr,exact_name_position
+trinity_ffl,Njigbas In Paris,Bryce Young,bryce young,QB,QB,CAR,3.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,bryce_young_qb,exact_name_position
+trinity_ffl,"Rashid ""Hot Hands"" Hanon",Philadelphia Eagles,philadelphia eagles,DST,DST,PHI,3.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,philadelphia_eagles_dst,exact_name_position
+trinity_ffl,Commichie,Michael Penix Jr.,michael penix,QB,QB,ATL,3.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,michael_penix_qb,exact_name_position
+trinity_ffl,Usurp,Trey Benson,trey benson,RB,RB,ARI,3.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,trey_benson_rb,exact_name_position
+trinity_ffl,TBD,Jaylin Noel,jaylin noel,WR,WR,HOU,3.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,jaylin_noel_wr,exact_name_position
+trinity_ffl,Judge Jeudy,Pat Bryant,pat bryant,WR,WR,DEN,3.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,pat_bryant_wr,exact_name_position
+trinity_ffl,Judge Jeudy,Jack Bech,jack bech,WR,WR,LV,3.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,jack_bech_wr,exact_name_position
+trinity_ffl,#FREETYREEK,Ricky Pearsall,ricky pearsall,WR,WR,SF,3.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,ricky_pearsall_wr,exact_name_position
+trinity_ffl,TBD,Joe Burrow,joe burrow,QB,QB,CIN,2.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,joe_burrow_qb,exact_name_position
+trinity_ffl,Usurp,Bhayshul Tuten,bhayshul tuten,RB,RB,JAX,2.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,bhayshul_tuten_rb,exact_name_position
+trinity_ffl,TBD,Dak Prescott,dak prescott,QB,QB,DAL,2.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,dak_prescott_qb,exact_name_position
+trinity_ffl,"Rashid ""Hot Hands"" Hanon",Rico Dowdle,rico dowdle,RB,RB,PIT,2.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,rico_dowdle_rb,exact_name_position
+trinity_ffl,Njigbas In Paris,Trevor Lawrence,trevor lawrence,QB,QB,JAX,2.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,trevor_lawrence_qb,exact_name_position
+trinity_ffl,Deskins Dynasty,Jaxson Dart,jaxson dart,QB,QB,NYG,2.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,jaxson_dart_qb,exact_name_position
+trinity_ffl,TBD,Kyle Monangai,kyle monangai,RB,RB,CHI,2.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,kyle_monangai_rb,exact_name_position
+trinity_ffl,Judge Jeudy,Bo Nix,bo nix,QB,QB,DEN,2.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,bo_nix_qb,exact_name_position
+trinity_ffl,Usurp,Josh Downs,josh downs,WR,WR,IND,2.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,josh_downs_wr,exact_name_position
+trinity_ffl,TBD,Jayden Reed,jayden reed,WR,WR,GB,2.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,jayden_reed_wr,exact_name_position
+trinity_ffl,Commichie,Isaiah Likely,isaiah likely,TE,TE,NYG,2.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,isaiah_likely_te,exact_name_position
+trinity_ffl,Njigbas In Paris,Dallas Goedert,dallas goedert,TE,TE,PHI,2.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,dallas_goedert_te,exact_name_position
+trinity_ffl,TBD,Braelon Allen,braelon allen,RB,RB,NYJ,2.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,braelon_allen_rb,exact_name_position
+trinity_ffl,Usurp,Troy Franklin,troy franklin,WR,WR,DEN,2.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,troy_franklin_wr,exact_name_position
+trinity_ffl,The Jackson 5,Ray Davis,ray davis,RB,RB,BUF,2.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,ray_davis_rb,exact_name_position
+trinity_ffl,Njigbas In Paris,Harrison Butker,harrison butker,K,K,KC,2.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,harrison_butker_k,exact_name_position
+trinity_ffl,#FREETYREEK,Jaydon Blue,jaydon blue,RB,RB,DAL,2.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,jaydon_blue_rb,exact_name_position
+trinity_ffl,TBD,Jaylen Wright,jaylen wright,RB,RB,MIA,2.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,jaylen_wright_rb,exact_name_position
+trinity_ffl,The Jackson 5,Tory Horton,tory horton,WR,WR,SEA,2.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,tory_horton_wr,exact_name_position
+trinity_ffl,Njigbas In Paris,Kyle Williams,kyle williams,WR,WR,NE,2.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,kyle_williams_wr,exact_name_position
+trinity_ffl,Deskins Dynasty,Marvin Mims Jr.,marvin mims,WR,WR,DEN,2.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,marvin_mims_wr,exact_name_position
+trinity_ffl,Deskins Dynasty,Jahan Dotson,jahan dotson,WR,WR,ATL,2.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,jahan_dotson_wr,exact_name_position
+trinity_ffl,TBD,Ollie Gordon II,ollie gordon,RB,RB,MIA,2.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,ollie_gordon_rb,exact_name_position
+trinity_ffl,TBD,Xavier Legette,xavier legette,WR,WR,CAR,2.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,xavier_legette_wr,exact_name_position
+trinity_ffl,Deskins Dynasty,Jonathan Mingo,jonathan mingo,WR,WR,DAL,2.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,jonathan_mingo_wr,exact_name_position
+trinity_ffl,Judge Jeudy,Cedric Tillman,cedric tillman,WR,WR,CLE,2.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,cedric_tillman_wr,exact_name_position
+trinity_ffl,Njigbas In Paris,Rashee Rice,rashee rice,WR,WR,KC,1.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,rashee_rice_wr,exact_name_position
+trinity_ffl,Njigbas In Paris,Christian Watson,christian watson,WR,WR,GB,1.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,christian_watson_wr,exact_name_position
+trinity_ffl,The Jackson 5,Harold Fannin Jr.,harold fannin,TE,TE,CLE,1.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,harold_fannin_te,exact_name_position
+trinity_ffl,Usurp,Jaylen Warren,jaylen warren,RB,RB,PIT,1.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,jaylen_warren_rb,exact_name_position
+trinity_ffl,TBD,Wan'Dale Robinson,wan dale robinson,WR,WR,TEN,1.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,wan_dale_robinson_wr,exact_name_position
+trinity_ffl,Commichie,Quentin Johnston,quentin johnston,WR,WR,LAC,1.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,quentin_johnston_wr,exact_name_position
+trinity_ffl,"Rashid ""Hot Hands"" Hanon",Brock Purdy,brock purdy,QB,QB,SF,1.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,brock_purdy_qb,exact_name_position
+trinity_ffl,"Rashid ""Hot Hands"" Hanon",Rachaad White,rachaad white,RB,RB,WAS,1.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,rachaad_white_rb,exact_name_position
+trinity_ffl,Njigbas In Paris,Jordan Mason,jordan mason,RB,RB,MIN,1.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,jordan_mason_rb,exact_name_position
+trinity_ffl,Commichie,Woody Marks,woody marks,RB,RB,HOU,1.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,woody_marks_rb,exact_name_position
+trinity_ffl,Commichie,Tyler Allgeier,tyler allgeier,RB,RB,ARI,1.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,tyler_allgeier_rb,exact_name_position
+trinity_ffl,TBD,Brenton Strange,brenton strange,TE,TE,JAX,1.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,brenton_strange_te,exact_name_position
+trinity_ffl,Njigbas In Paris,Isiah Pacheco,isiah pacheco,RB,RB,DET,1.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,isiah_pacheco_rb,exact_name_position
+trinity_ffl,The Jackson 5,Jalen McMillan,jalen mcmillan,WR,WR,TB,1.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,jalen_mcmillan_wr,exact_name_position
+trinity_ffl,"Rashid ""Hot Hands"" Hanon",New England Patriots,new england patriots,DST,DST,NE,1.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,new_england_patriots_dst,exact_name_position
+trinity_ffl,"Rashid ""Hot Hands"" Hanon",David Njoku,david njoku,TE,TE,LAC,1.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,david_njoku_te,exact_name_position
+trinity_ffl,"Rashid ""Hot Hands"" Hanon",Calvin Ridley,calvin ridley,WR,WR,TEN,1.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,calvin_ridley_wr,exact_name_position
+trinity_ffl,The Jackson 5,Evan McPherson,evan mcpherson,K,K,CIN,1.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,evan_mcpherson_k,exact_name_position
+trinity_ffl,TBD,San Francisco 49ers,san francisco 49ers,DST,DST,SF,1.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,san_francisco_49ers_dst,exact_name_position
+trinity_ffl,Judge Jeudy,Chase McLaughlin,chase mclaughlin,K,K,TB,1.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,chase_mclaughlin_k,exact_name_position
+trinity_ffl,Deskins Dynasty,Jalen Tolbert,jalen tolbert,WR,WR,MIA,1.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,jalen_tolbert_wr,exact_name_position
+trinity_ffl,TBD,Joshua Palmer,joshua palmer,WR,WR,BUF,1.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,joshua_palmer_wr,exact_name_position
+trinity_ffl,The Jackson 5,Dont'e Thornton Jr.,dont e thornton,WR,WR,LV,1.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,dont_e_thornton_wr,exact_name_position
+trinity_ffl,TBD,Will Shipley,will shipley,RB,RB,PHI,1.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,will_shipley_rb,exact_name_position
+trinity_ffl,"Rashid ""Hot Hands"" Hanon",Keenan Allen,keenan allen,WR,WR,,1.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,keenan_allen_wr,exact_name_position
+trinity_ffl,Usurp,River Cracraft,river cracraft,WR,WR,WAS,1.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,,not_in_player_master
+trinity_ffl,"Rashid ""Hot Hands"" Hanon",Rondale Moore,rondale moore,WR,WR,,1.00,League Tycoon,current_roster.csv,2026-08-03T11:09:15,,not_in_player_master
