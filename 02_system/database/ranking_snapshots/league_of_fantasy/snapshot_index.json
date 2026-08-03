@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "league_id": "league_of_fantasy",
+  "preseason_baseline_snapshot_id": "20260803T015155674385Z",
+  "snapshots": [
+    {
+      "snapshot_id": "20260803T015155674385Z",
+      "snapshot_at": "2026-08-03T01:51:55Z",
+      "path": "02_system/database/ranking_snapshots/league_of_fantasy/20260803T015155674385Z.csv",
+      "rank_fingerprint": "40b533e31a4aa0b688568daed10d758c2e9fdeee495d7187efdb4b6ce28e2655",
+      "complete": true,
+      "player_rows": 818,
+      "ranked_rows": 635,
+      "source_data_as_of": {
+        "sleeper_projections": "2026-07-30T07:50:33Z",
+        "dynastyprocess": "2026-07-24",
+        "boone": "Wed, Jul 15, 2026"
+      },
+      "preseason_baseline": true
+    }
+  ]
+}

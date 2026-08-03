@@ -1,0 +1,819 @@
+league_id,player_id,canonical_name,normalized_name,position,nfl_team,roster_status,is_free_agent,fantasy_team,roster_imported_at
+league_of_fantasy,arizona_cardinals_dst,Arizona Cardinals,arizona cardinals,DST,ARI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,atlanta_falcons_dst,Atlanta Falcons,atlanta falcons,DST,ATL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,baltimore_ravens_dst,Baltimore Ravens,baltimore ravens,DST,BAL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,buffalo_bills_dst,Buffalo Bills,buffalo bills,DST,BUF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,carolina_panthers_dst,Carolina Panthers,carolina panthers,DST,CAR,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,chicago_bears_dst,Chicago Bears,chicago bears,DST,CHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,cincinnati_bengals_dst,Cincinnati Bengals,cincinnati bengals,DST,CIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,cleveland_browns_dst,Cleveland Browns,cleveland browns,DST,CLE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,dallas_cowboys_dst,Dallas Cowboys,dallas cowboys,DST,DAL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,denver_broncos_dst,Denver Broncos,denver broncos,DST,DEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,detroit_lions_dst,Detroit Lions,detroit lions,DST,DET,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,green_bay_packers_dst,Green Bay Packers,green bay packers,DST,GB,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,houston_texans_dst,Houston Texans,houston texans,DST,HOU,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,indianapolis_colts_dst,Indianapolis Colts,indianapolis colts,DST,IND,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jacksonville_jaguars_dst,Jacksonville Jaguars,jacksonville jaguars,DST,JAX,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,kansas_city_chiefs_dst,Kansas City Chiefs,kansas city chiefs,DST,KC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,las_vegas_raiders_dst,Las Vegas Raiders,las vegas raiders,DST,LV,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,los_angeles_chargers_dst,Los Angeles Chargers,los angeles chargers,DST,LAC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,los_angeles_rams_dst,Los Angeles Rams,los angeles rams,DST,LAR,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,miami_dolphins_dst,Miami Dolphins,miami dolphins,DST,MIA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,minnesota_vikings_dst,Minnesota Vikings,minnesota vikings,DST,MIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,new_england_patriots_dst,New England Patriots,new england patriots,DST,NE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,new_orleans_saints_dst,New Orleans Saints,new orleans saints,DST,NO,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,new_york_giants_dst,New York Giants,new york giants,DST,NYG,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,new_york_jets_dst,New York Jets,new york jets,DST,NYJ,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,philadelphia_eagles_dst,Philadelphia Eagles,philadelphia eagles,DST,PHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,pittsburgh_steelers_dst,Pittsburgh Steelers,pittsburgh steelers,DST,PIT,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,san_francisco_49ers_dst,San Francisco 49ers,san francisco 49ers,DST,SF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,seattle_seahawks_dst,Seattle Seahawks,seattle seahawks,DST,SEA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tampa_bay_buccaneers_dst,Tampa Bay Buccaneers,tampa bay buccaneers,DST,TB,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tennessee_titans_dst,Tennessee Titans,tennessee titans,DST,TEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,washington_commanders_dst,Washington Commanders,washington commanders,DST,WAS,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,andre_szmyt_k,Andre Szmyt,andre szmyt,K,CLE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,andy_borregales_k,Andy Borregales,andy borregales,K,NE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,ben_sauls_k,Ben Sauls,ben sauls,K,NYG,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,blake_grupe_k,Blake Grupe,blake grupe,K,IND,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,brandon_aubrey_k,Brandon Aubrey,brandon aubrey,K,DAL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,brandon_mcmanus_k,Brandon McManus,brandon mcmanus,K,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,cade_york_k,Cade York,cade york,K,NYJ,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,cairo_santos_k,Cairo Santos,cairo santos,K,CHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,cam_little_k,Cam Little,cam little,K,JAX,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,cameron_dicker_k,Cameron Dicker,cameron dicker,K,LAC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,chad_ryland_k,Chad Ryland,chad ryland,K,ARI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,charlie_smyth_k,Charlie Smyth,charlie smyth,K,NO,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,chase_mclaughlin_k,Chase McLaughlin,chase mclaughlin,K,TB,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,chris_boswell_k,Chris Boswell,chris boswell,K,PIT,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,daniel_carlson_k,Daniel Carlson,daniel carlson,K,LV,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,dominic_zvada_k,Dominic Zvada,dominic zvada,K,NYG,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,drew_stevens_k,Drew Stevens,drew stevens,K,WAS,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,eddy_pineiro_k,Eddy Pineiro,eddy pineiro,K,SF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,evan_mcpherson_k,Evan McPherson,evan mcpherson,K,CIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,graham_gano_k,Graham Gano,graham gano,K,,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,harrison_butker_k,Harrison Butker,harrison butker,K,KC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,harrison_mevis_k,Harrison Mevis,harrison mevis,K,LAR,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jake_bates_k,Jake Bates,jake bates,K,DET,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jake_elliott_k,Jake Elliott,jake elliott,K,PHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jake_moody_k,Jake Moody,jake moody,K,WAS,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jason_myers_k,Jason Myers,jason myers,K,SEA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jason_sanders_k,Jason Sanders,jason sanders,K,NYJ,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,joey_slye_k,Joey Slye,joey slye,K,TEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,joshua_karty_k,Joshua Karty,joshua karty,K,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,ka_imi_fairbairn_k,Ka'imi Fairbairn,ka imi fairbairn,K,HOU,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,lenny_krieg_k,Lenny Krieg,lenny krieg,K,GB,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,matt_gay_k,Matt Gay,matt gay,K,LV,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,matt_prater_k,Matt Prater,matt prater,K,,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,michael_badgley_k,Michael Badgley,michael badgley,K,,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,nick_folk_k,Nick Folk,nick folk,K,ATL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,riley_patterson_k,Riley Patterson,riley patterson,K,MIA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,ryan_fitzgerald_k,Ryan Fitzgerald,ryan fitzgerald,K,CAR,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,spencer_shrader_k,Spencer Shrader,spencer shrader,K,IND,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tanner_brown_k,Tanner Brown,tanner brown,K,NO,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,trey_smack_k,Trey Smack,trey smack,K,GB,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tyler_bass_k,Tyler Bass,tyler bass,K,BUF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tyler_loop_k,Tyler Loop,tyler loop,K,BAL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,wil_lutz_k,Wil Lutz,wil lutz,K,DEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,will_ferrin_k,Will Ferrin,will ferrin,K,,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,will_reichard_k,Will Reichard,will reichard,K,MIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,younghoe_koo_k,Younghoe Koo,younghoe koo,K,,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,zane_gonzalez_k,Zane Gonzalez,zane gonzalez,K,MIA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,aaron_rodgers_qb,Aaron Rodgers,aaron rodgers,QB,PIT,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,adrian_martinez_qb,Adrian Martinez,adrian martinez,QB,SF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,aidan_o_connell_qb,Aidan O'Connell,aidan o connell,QB,LV,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,andy_dalton_qb,Andy Dalton,andy dalton,QB,PHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,anthony_richardson_qb,Anthony Richardson Sr.,anthony richardson,QB,IND,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,athan_kaliakmanis_qb,Athan Kaliakmanis,athan kaliakmanis,QB,,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,bailey_zappe_qb,Bailey Zappe,bailey zappe,QB,NYJ,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,behren_morton_qb,Behren Morton,behren morton,QB,NE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,brady_cook_qb,Brady Cook,brady cook,QB,NYJ,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,cade_klubnik_qb,Cade Klubnik,cade klubnik,QB,NYJ,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,carson_beck_qb,Carson Beck,carson beck,QB,ARI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,carson_wentz_qb,Carson Wentz,carson wentz,QB,MIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,case_keenum_qb,Case Keenum,case keenum,QB,CHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,chris_oladokun_qb,Chris Oladokun,chris oladokun,QB,KC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,clayton_tune_qb,Clayton Tune,clayton tune,QB,,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,cole_payton_qb,Cole Payton,cole payton,QB,PHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,dak_prescott_qb,Dak Prescott,dak prescott,QB,DAL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,davis_mills_qb,Davis Mills,davis mills,QB,HOU,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,derek_carr_qb,Derek Carr,derek carr,QB,,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,deshaun_watson_qb,Deshaun Watson,deshaun watson,QB,CLE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,desmond_ridder_qb,Desmond Ridder,desmond ridder,QB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,diego_pavia_qb,Diego Pavia,diego pavia,QB,,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,drew_allar_qb,Drew Allar,drew allar,QB,PIT,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,drew_lock_qb,Drew Lock,drew lock,QB,SEA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,fernando_mendoza_qb,Fernando Mendoza,fernando mendoza,QB,LV,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,gardner_minshew_qb,Gardner Minshew II,gardner minshew,QB,ARI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,garrett_nussmeier_qb,Garrett Nussmeier,garrett nussmeier,QB,KC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,geno_smith_qb,Geno Smith,geno smith,QB,NYJ,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,haynes_king_qb,Haynes King,haynes king,QB,CAR,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,hendon_hooker_qb,Hendon Hooker,hendon hooker,QB,TEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jacoby_brissett_qb,Jacoby Brissett,jacoby brissett,QB,ARI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jake_browning_qb,Jake Browning,jake browning,QB,TB,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jalon_daniels_qb,Jalon Daniels,jalon daniels,QB,,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jameis_winston_qb,Jameis Winston,jameis winston,QB,NYG,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jarrett_stidham_qb,Jarrett Stidham,jarrett stidham,QB,DEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jimmy_garoppolo_qb,Jimmy Garoppolo,jimmy garoppolo,QB,LAR,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,joe_flacco_qb,Joe Flacco,joe flacco,QB,CIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,joe_milton_qb,Joe Milton III,joe milton,QB,DAL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,joey_aguilar_qb,Joey Aguilar,joey aguilar,QB,JAC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,josh_allen_qb,Josh Allen,josh allen,QB,BUF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,josh_johnson_qb,Josh Johnson,josh johnson,QB,CIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,joshua_dobbs_qb,Joshua Dobbs,joshua dobbs,QB,,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,kenny_pickett_qb,Kenny Pickett,kenny pickett,QB,CAR,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,kurtis_rourke_qb,Kurtis Rourke,kurtis rourke,QB,SF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,kyle_allen_qb,Kyle Allen,kyle allen,QB,BUF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,kyle_mccord_qb,Kyle McCord,kyle mccord,QB,GB,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,luke_altmyer_qb,Luke Altmyer,luke altmyer,QB,DET,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,mac_jones_qb,Mac Jones,mac jones,QB,SF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,malik_willis_qb,Malik Willis,malik willis,QB,MIA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,marcus_mariota_qb,Marcus Mariota,marcus mariota,QB,WAS,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,mason_rudolph_qb,Mason Rudolph,mason rudolph,QB,PIT,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,matthew_stafford_qb,Matthew Stafford,matthew stafford,QB,LAR,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,max_brosmer_qb,Max Brosmer,max brosmer,QB,MIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,mitchell_trubisky_qb,Mitchell Trubisky,mitchell trubisky,QB,TEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,nick_mullens_qb,Nick Mullens,nick mullens,QB,JAX,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,patrick_mahomes_qb,Patrick Mahomes II,patrick mahomes,QB,KC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,sam_darnold_qb,Sam Darnold,sam darnold,QB,SEA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,sam_ehlinger_qb,Sam Ehlinger,sam ehlinger,QB,DEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,sam_howell_qb,Sam Howell,sam howell,QB,DAL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,sean_clifford_qb,Sean Clifford,sean clifford,QB,CIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,shane_buechele_qb,Shane Buechele,shane buechele,QB,BUF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,skylar_thompson_qb,Skylar Thompson,skylar thompson,QB,BAL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tanner_mckee_qb,Tanner McKee,tanner mckee,QB,PHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,taylen_green_qb,Taylen Green,taylen green,QB,CLE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,teddy_bridgewater_qb,Teddy Bridgewater,teddy bridgewater,QB,DET,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tommy_devito_qb,Tommy DeVito,tommy devito,QB,NE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,trey_lance_qb,Trey Lance,trey lance,QB,LAC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,ty_simpson_qb,Ty Simpson,ty simpson,QB,LAR,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tyler_huntley_qb,Tyler Huntley,tyler huntley,QB,BAL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tyrod_taylor_qb,Tyrod Taylor,tyrod taylor,QB,GB,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tyson_bagent_qb,Tyson Bagent,tyson bagent,QB,CHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,will_levis_qb,Will Levis,will levis,QB,TEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,zach_wilson_qb,Zach Wilson,zach wilson,QB,NO,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,aj_dillon_rb,AJ Dillon,aj dillon,RB,CAR,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,aaron_jones_rb,Aaron Jones Sr.,aaron jones,RB,MIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,adam_prentice_rb,Adam Prentice,adam prentice,RB,DEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,adam_randall_rb,Adam Randall,adam randall,RB,BAL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,alec_ingold_rb,Alec Ingold,alec ingold,RB,LAC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,alexander_mattison_rb,Alexander Mattison,alexander mattison,RB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,alvin_kamara_rb,Alvin Kamara,alvin kamara,RB,NO,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,ameer_abdullah_rb,Ameer Abdullah,ameer abdullah,RB,JAX,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,andrew_beck_rb,Andrew Beck,andrew beck,RB,NYJ,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,audric_estime_rb,Audric Estime,audric estime,RB,NO,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,austin_ekeler_rb,Austin Ekeler,austin ekeler,RB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,bam_knight_rb,Bam Knight,bam knight,RB,ARI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,blake_watson_rb,Blake Watson,blake watson,RB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,british_brooks_rb,British Brooks,british brooks,RB,HOU,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,cj_donaldson_rb,CJ Donaldson,cj donaldson,RB,NO,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,cam_akers_rb,Cam Akers,cam akers,RB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,carlos_washington_rb,Carlos Washington Jr.,carlos washington,RB,MIA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,carson_steele_rb,Carson Steele,carson steele,RB,PHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,cash_jones_rb,Cash Jones,cash jones,RB,ATL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,chase_edmonds_rb,Chase Edmonds,chase edmonds,RB,WAS,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,chip_trayanum_rb,Chip Trayanum,chip trayanum,RB,NYJ,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,chris_brooks_rb,Chris Brooks,chris brooks,RB,GB,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,chris_collier_rb,Chris Collier,chris collier,RB,LV,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,christian_mccaffrey_rb,Christian McCaffrey,christian mccaffrey,RB,SF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,clyde_edwards_helaire_rb,Clyde Edwards-Helaire,clyde edwards helaire,RB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,connor_heyward_rb,Connor Heyward,connor heyward,RB,LV,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,cordarrelle_patterson_rb,Cordarrelle Patterson,cordarrelle patterson,RB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,craig_reynolds_rb,Craig Reynolds,craig reynolds,RB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,d_andre_swift_rb,D'Andre Swift,d andre swift,RB,CHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,d_ernest_johnson_rb,D'Ernest Johnson,d ernest johnson,RB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,dare_ogunbowale_rb,Dare Ogunbowale,dare ogunbowale,RB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,darrynton_evans_rb,Darrynton Evans,darrynton evans,RB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,david_montgomery_rb,David Montgomery,david montgomery,RB,HOU,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,dean_connors_rb,Dean Connors,dean connors,RB,LAR,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,deejay_dallas_rb,DeeJay Dallas,deejay dallas,RB,JAC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,demond_claiborne_rb,Demond Claiborne,demond claiborne,RB,MIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,deneric_prince_rb,Deneric Prince,deneric prince,RB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,derrick_henry_rb,Derrick Henry,derrick henry,RB,BAL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,desmond_reid_rb,Desmond Reid,desmond reid,RB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,deuce_vaughn_rb,Deuce Vaughn,deuce vaughn,RB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,devin_singletary_rb,Devin Singletary,devin singletary,RB,NYG,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,eli_heidenreich_rb,Eli Heidenreich,eli heidenreich,RB,PIT,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,elijah_mitchell_rb,Elijah Mitchell,elijah mitchell,RB,PHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,elijah_tau_tolliver_rb,Elijah Tau-Tolliver,elijah tau tolliver,RB,BAL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,emari_demercado_rb,Emari Demercado,emari demercado,RB,KC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,emmett_johnson_rb,Emmett Johnson,emmett johnson,RB,KC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,eric_gray_rb,Eric Gray,eric gray,RB,NYG,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,evan_hull_rb,Evan Hull,evan hull,RB,HOU,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,frank_gore_rb,Frank Gore Jr.,frank gore,RB,BUF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,gary_brightwell_rb,Gary Brightwell,gary brightwell,RB,CIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,george_holani_rb,George Holani,george holani,RB,SEA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,gus_edwards_rb,Gus Edwards,gus edwards,RB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,hassan_haskins_rb,Hassan Haskins,hassan haskins,RB,LAC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,hunter_luepke_rb,Hunter Luepke,hunter luepke,RB,DAL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,israel_abanikanda_rb,Israel Abanikanda,israel abanikanda,RB,DAL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,j_mari_taylor_rb,J'Mari Taylor,j mari taylor,RB,JAX,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,j_k_dobbins_rb,J.K. Dobbins,j k dobbins,RB,DEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jamycal_hasty_rb,JaMycal Hasty,jamycal hasty,RB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jacardia_wright_rb,Jacardia Wright,jacardia wright,RB,SEA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jacob_saylors_rb,Jacob Saylors,jacob saylors,RB,DET,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jadarian_price_rb,Jadarian Price,jadarian price,RB,SEA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jaleel_mclaughlin_rb,Jaleel McLaughlin,jaleel mclaughlin,RB,DEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jam_miller_rb,Jam Miller,jam miller,RB,NE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jamal_haynes_rb,Jamal Haynes,jamal haynes,RB,CIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,james_conner_rb,James Conner,james conner,RB,ARI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jaret_patterson_rb,Jaret Patterson,jaret patterson,RB,LAC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jashaun_corbin_rb,Jashaun Corbin,jashaun corbin,RB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,javonte_williams_rb,Javonte Williams,javonte williams,RB,DAL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jawhar_jordan_rb,Jawhar Jordan,jawhar jordan,RB,HOU,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jaydn_ott_rb,Jaydn Ott,jaydn ott,RB,KC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jeff_wilson_rb,Jeff Wilson Jr.,jeff wilson,RB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jeremiyah_love_rb,Jeremiyah Love,jeremiyah love,RB,ARI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jeremy_mcnichols_rb,Jeremy McNichols,jeremy mcnichols,RB,WAS,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jerome_ford_rb,Jerome Ford,jerome ford,RB,WAS,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,joe_mixon_rb,Joe Mixon,joe mixon,RB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jonah_coleman_rb,Jonah Coleman,jonah coleman,RB,DEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,josh_jacobs_rb,Josh Jacobs,josh jacobs,RB,GB,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,josh_williams_rb,Josh Williams,josh williams,RB,TB,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,julius_chestnut_rb,Julius Chestnut,julius chestnut,RB,TEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,justice_hill_rb,Justice Hill,justice hill,RB,BAL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,kaelon_black_rb,Kaelon Black,kaelon black,RB,SF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,kareem_hunt_rb,Kareem Hunt,kareem hunt,RB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,kaytron_allen_rb,Kaytron Allen,kaytron allen,RB,WAS,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,keaontay_ingram_rb,Keaontay Ingram,keaontay ingram,RB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,keilan_robinson_rb,Keilan Robinson,keilan robinson,RB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,kendall_milton_rb,Kendall Milton,kendall milton,RB,CIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,kene_nwangwu_rb,Kene Nwangwu,kene nwangwu,RB,NYJ,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,kenny_gainwell_rb,Kenny Gainwell,kenny gainwell,RB,TB,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,kenny_mcintosh_rb,Kenny McIntosh,kenny mcintosh,RB,SEA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,khalil_herbert_rb,Khalil Herbert,khalil herbert,RB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,kyle_juszczyk_rb,Kyle Juszczyk,kyle juszczyk,RB,SF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,lew_nichols_rb,Lew Nichols III,lew nichols,RB,PIT,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,malik_davis_rb,Malik Davis,malik davis,RB,DAL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,marcus_yarns_rb,Marcus Yarns,marcus yarns,RB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,max_bredeson_rb,Max Bredeson,max bredeson,RB,MIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,michael_burton_rb,Michael Burton,michael burton,RB,CLE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,michael_carter_rb,Michael Carter,michael carter,RB,TEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,michael_wiley_rb,Michael Wiley,michael wiley,RB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,mike_washington_rb,Mike Washington Jr.,mike washington,RB,LV,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,miles_sanders_rb,Miles Sanders,miles sanders,RB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,myles_montgomery_rb,Myles Montgomery,myles montgomery,RB,NE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,najee_harris_rb,Najee Harris,najee harris,RB,LAC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,nicholas_singleton_rb,Nicholas Singleton,nicholas singleton,RB,TEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,nick_chubb_rb,Nick Chubb,nick chubb,RB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,noah_whittington_rb,Noah Whittington,noah whittington,RB,HOU,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,nyheim_miller_hines_rb,Nyheim Miller-Hines,nyheim miller hines,RB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,patrick_ricard_rb,Patrick Ricard,patrick ricard,RB,NYG,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,pierre_strong_rb,Pierre Strong,pierre strong,RB,GB,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,raheem_mostert_rb,Raheem Mostert,raheem mostert,RB,LV,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,reggie_gilliam_rb,Reggie Gilliam,reggie gilliam,RB,NE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,riley_nowakowski_rb,Riley Nowakowski,riley nowakowski,RB,PIT,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,robert_henry_rb,Robert Henry Jr.,robert henry,RB,WAS,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,roman_hemby_rb,Roman Hemby,roman hemby,RB,LV,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,ronnie_rivers_rb,Ronnie Rivers,ronnie rivers,RB,LAR,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,salvon_ahmed_rb,Salvon Ahmed,salvon ahmed,RB,CHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,samaje_perine_rb,Samaje Perine,samaje perine,RB,CIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,saquon_barkley_rb,Saquon Barkley,saquon barkley,RB,PHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,seth_mcgowan_rb,Seth McGowan,seth mcgowan,RB,IND,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,sincere_mccormick_rb,Sincere McCormick,sincere mccormick,RB,SF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,terion_stewart_rb,Terion Stewart,terion stewart,RB,KC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,terrell_jennings_rb,Terrell Jennings,terrell jennings,RB,NE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tony_pollard_rb,Tony Pollard,tony pollard,RB,TEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,travis_homer_rb,Travis Homer,travis homer,RB,PIT,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,trayveon_williams_rb,Trayveon Williams,trayveon williams,RB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,trey_sermon_rb,Trey Sermon,trey sermon,RB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,ty_chandler_rb,Ty Chandler,ty chandler,RB,NO,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,ty_johnson_rb,Ty Johnson,ty johnson,RB,BUF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tyler_badie_rb,Tyler Badie,tyler badie,RB,DEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tyler_goodson_rb,Tyler Goodson,tyler goodson,RB,ATL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,zack_moss_rb,Zack Moss,zack moss,RB,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,zamir_white_rb,Zamir White,zamir white,RB,LV,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,zavier_scott_rb,Zavier Scott,zavier scott,RB,MIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,aj_barner_te,AJ Barner,aj barner,TE,SEA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,adam_trautman_te,Adam Trautman,adam trautman,TE,DEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,austin_hooper_te,Austin Hooper,austin hooper,TE,ATL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,bauer_sharp_te,Bauer Sharp,bauer sharp,TE,TB,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,ben_sims_te,Ben Sims,ben sims,TE,MIA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,ben_yurosek_te,Ben Yurosek,ben yurosek,TE,MIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,blake_whiteheart_te,Blake Whiteheart,blake whiteheart,TE,CLE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,brevin_jordan_te,Brevin Jordan,brevin jordan,TE,HOU,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,brevyn_spann_ford_te,Brevyn Spann-Ford,brevyn spann ford,TE,DAL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,brock_wright_te,Brock Wright,brock wright,TE,DET,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,cj_dippre_te,CJ Dippre,cj dippre,TE,NE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,cam_grandy_te,Cam Grandy,cam grandy,TE,CIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,cameron_latu_te,Cameron Latu,cameron latu,TE,PHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,carsen_ryan_te,Carsen Ryan,carsen ryan,TE,CLE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,charlie_kolar_te,Charlie Kolar,charlie kolar,TE,LAC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,charlie_woerner_te,Charlie Woerner,charlie woerner,TE,ATL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,chris_manhertz_te,Chris Manhertz,chris manhertz,TE,NYG,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,colby_parkinson_te,Colby Parkinson,colby parkinson,TE,LAR,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,cole_turner_te,Cole Turner,cole turner,TE,MIA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,connor_heyward_te,Connor Heyward,connor heyward,TE,LV,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,dae_quan_wright_te,Dae'Quan Wright,dae quan wright,TE,PHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,dallas_goedert_te,Dallas Goedert,dallas goedert,TE,PHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,dallen_bentley_te,Dallen Bentley,dallen bentley,TE,DEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,dallin_holker_te,Dallin Holker,dallin holker,TE,,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,dalton_schultz_te,Dalton Schultz,dalton schultz,TE,HOU,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,daniel_bellinger_te,Daniel Bellinger,daniel bellinger,TE,TEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,darnell_washington_te,Darnell Washington,darnell washington,TE,PIT,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,darren_waller_te,Darren Waller,darren waller,TE,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,david_njoku_te,David Njoku,david njoku,TE,LAC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,davis_allen_te,Davis Allen,davis allen,TE,LAR,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,devin_culp_te,Devin Culp,devin culp,TE,TB,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,donald_parham_te,Donald Parham Jr.,donald parham,TE,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,drake_dabney_te,Drake Dabney,drake dabney,TE,GB,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,drew_ogletree_te,Drew Ogletree,drew ogletree,TE,IND,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,drew_sample_te,Drew Sample,drew sample,TE,CIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,durham_smythe_te,Durham Smythe,durham smythe,TE,BAL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,eli_raridon_te,Eli Raridon,eli raridon,TE,NE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,eli_stowers_te,Eli Stowers,eli stowers,TE,PHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,elijah_higgins_te,Elijah Higgins,elijah higgins,TE,ARI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,eric_saubert_te,Eric Saubert,eric saubert,TE,SEA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,feleipe_franks_te,Feleipe Franks,feleipe franks,TE,CAR,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,foster_moreau_te,Foster Moreau,foster moreau,TE,HOU,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,george_kittle_te,George Kittle,george kittle,TE,SF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,grant_calcaterra_te,Grant Calcaterra,grant calcaterra,TE,PHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,greg_dulcich_te,Greg Dulcich,greg dulcich,TE,MIA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,harrison_bryant_te,Harrison Bryant,harrison bryant,TE,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,hunter_henry_te,Hunter Henry,hunter henry,TE,NE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,hunter_long_te,Hunter Long,hunter long,TE,JAC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,ian_thomas_te,Ian Thomas,ian thomas,TE,LV,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jack_endries_te,Jack Endries,jack endries,TE,CIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jack_stoll_te,Jack Stoll,jack stoll,TE,CLE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jack_velling_te,Jack Velling,jack velling,TE,ATL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jackson_hawes_te,Jackson Hawes,jackson hawes,TE,BUF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jaheim_bell_te,Jaheim Bell,jaheim bell,TE,PIT,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jake_briningstool_te,Jake Briningstool,jake briningstool,TE,KC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jake_tonges_te,Jake Tonges,jake tonges,TE,SF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jalin_conyers_te,Jalin Conyers,jalin conyers,TE,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,james_mitchell_te,James Mitchell,james mitchell,TE,CAR,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jared_wiley_te,Jared Wiley,jared wiley,TE,KC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jaren_kanak_te,Jaren Kanak,jaren kanak,TE,TEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jelani_woods_te,Jelani Woods,jelani woods,TE,NYJ,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jeremy_ruckert_te,Jeremy Ruckert,jeremy ruckert,TE,NYJ,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,joe_royer_te,Joe Royer,joe royer,TE,CLE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,john_bates_te,John Bates,john bates,TE,WAS,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,john_michael_gyllenborg_te,John Michael Gyllenborg,john michael gyllenborg,TE,KC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,johnny_mundt_te,Johnny Mundt,johnny mundt,TE,PHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,josh_cuevas_te,Josh Cuevas,josh cuevas,TE,BAL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,josh_oliver_te,Josh Oliver,josh oliver,TE,MIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,josh_whyle_te,Josh Whyle,josh whyle,TE,GB,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,julian_hill_te,Julian Hill,julian hill,TE,NE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,justin_joly_te,Justin Joly,justin joly,TE,DEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,juwan_johnson_te,Juwan Johnson,juwan johnson,TE,NO,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,kenyon_sadiq_te,Kenyon Sadiq,kenyon sadiq,TE,NYJ,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,ko_kieft_te,Ko Kieft,ko kieft,TE,TB,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,kyle_pitts_te,Kyle Pitts Sr.,kyle pitts,TE,ATL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,kylen_granson_te,Kylen Granson,kylen granson,TE,TEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,lance_mason_te,Lance Mason,lance mason,TE,SEA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,lucas_krull_te,Lucas Krull,lucas krull,TE,DEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,luke_farrell_te,Luke Farrell,luke farrell,TE,SF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,luke_musgrave_te,Luke Musgrave,luke musgrave,TE,GB,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,mark_andrews_te,Mark Andrews,mark andrews,TE,BAL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,marlin_klein_te,Marlin Klein,marlin klein,TE,HOU,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,matt_hibner_te,Matt Hibner,matt hibner,TE,BAL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,max_bredeson_te,Max Bredeson,max bredeson,TE,MIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,max_klare_te,Max Klare,max klare,TE,LAR,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,michael_trigg_te,Michael Trigg,michael trigg,TE,DAL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,mike_gesicki_te,Mike Gesicki,mike gesicki,TE,CIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,miles_kitselman_te,Miles Kitselman,miles kitselman,TE,DET,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,mitchell_evans_te,Mitchell Evans,mitchell evans,TE,CAR,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,mo_alie_cox_te,Mo Alie-Cox,mo alie cox,TE,IND,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,moliki_matavao_te,Moliki Matavao,moliki matavao,TE,NO,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,nate_adkins_te,Nate Adkins,nate adkins,TE,DEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,nate_boerkircher_te,Nate Boerkircher,nate boerkircher,TE,JAX,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,nick_vannett_te,Nick Vannett,nick vannett,TE,SEA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,noah_fant_te,Noah Fant,noah fant,TE,NO,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,noah_gray_te,Noah Gray,noah gray,TE,KC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,oscar_delp_te,Oscar Delp,oscar delp,TE,NO,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,payne_durham_te,Payne Durham,payne durham,TE,TB,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,quintin_morris_te,Quintin Morris,quintin morris,TE,JAX,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,rj_maryland_te,RJ Maryland,rj maryland,TE,GB,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,riley_nowakowski_te,Riley Nowakowski,riley nowakowski,TE,PIT,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,rivaldo_fairweather_te,Rivaldo Fairweather,rivaldo fairweather,TE,ARI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,robert_tonyan_te,Robert Tonyan,robert tonyan,TE,PIT,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,sam_roush_te,Sam Roush,sam roush,TE,CHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,seydou_traore_te,Seydou Traore,seydou traore,TE,MIA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,shane_zylstra_te,Shane Zylstra,shane zylstra,TE,BUF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,stone_smartt_te,Stone Smartt,stone smartt,TE,PHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,t_j_hockenson_te,T.J. Hockenson,t j hockenson,TE,MIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tanner_hudson_te,Tanner Hudson,tanner hudson,TE,CIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tanner_koziol_te,Tanner Koziol,tanner koziol,TE,JAX,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,taysom_hill_te,Taysom Hill,taysom hill,TE,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,teagan_quitoriano_te,Teagan Quitoriano,teagan quitoriano,TE,ARI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,thomas_fidone_te,Thomas Fidone II,thomas fidone,TE,NYG,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tip_reiman_te,Tip Reiman,tip reiman,TE,ARI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tommy_myers_te,Tommy Myers,tommy myers,TE,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tommy_tremble_te,Tommy Tremble,tommy tremble,TE,CAR,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tucker_fisk_te,Tucker Fisk,tucker fisk,TE,,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tyler_conklin_te,Tyler Conklin,tyler conklin,TE,DET,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tyler_higbee_te,Tyler Higbee,tyler higbee,TE,LAR,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,will_dissly_te,Will Dissly,will dissly,TE,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,will_kacmarek_te,Will Kacmarek,will kacmarek,TE,MIA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,zaire_mitchell_paden_te,Zaire Mitchell-Paden,zaire mitchell paden,TE,NO,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,a_j_brown_wr,A.J. Brown,a j brown,WR,NE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,a_t_perry_wr,A.T. Perry,a t perry,WR,PIT,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,aaron_anderson_wr,Aaron Anderson,aaron anderson,WR,CLE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,allen_lazard_wr,Allen Lazard,allen lazard,WR,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,anthony_gould_wr,Anthony Gould,anthony gould,WR,IND,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,antonio_williams_wr,Antonio Williams,antonio williams,WR,WAS,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,ashton_dulin_wr,Ashton Dulin,ashton dulin,WR,IND,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,barion_brown_wr,Barion Brown,barion brown,WR,NO,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,ben_skowronek_wr,Ben Skowronek,ben skowronek,WR,PIT,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,bo_melton_wr,Bo Melton,bo melton,WR,GB,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,braxton_berrios_wr,Braxton Berrios,braxton berrios,WR,NYG,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,brenen_thompson_wr,Brenen Thompson,brenen thompson,WR,LAC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,britain_covey_wr,Britain Covey,britain covey,WR,PHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,bryce_lance_wr,Bryce Lance,bryce lance,WR,NO,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,brycen_tremayne_wr,Brycen Tremayne,brycen tremayne,WR,CAR,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,bub_means_wr,Bub Means,bub means,WR,NO,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,cj_daniels_wr,CJ Daniels,cj daniels,WR,LAR,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,caleb_douglas_wr,Caleb Douglas,caleb douglas,WR,MIA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,calvin_ridley_wr,Calvin Ridley,calvin ridley,WR,TEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,carnell_tate_wr,Carnell Tate,carnell tate,WR,TEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,cedrick_wilson_wr,Cedrick Wilson Jr.,cedrick wilson,WR,DET,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,charlie_jones_wr,Charlie Jones,charlie jones,WR,CIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,chase_roberts_wr,Chase Roberts,chase roberts,WR,LV,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,chris_bell_wr,Chris Bell,chris bell,WR,MIA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,chris_brazzell_wr,Chris Brazzell II,chris brazzell,WR,CAR,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,chris_hilton_wr,Chris Hilton Jr.,chris hilton,WR,WAS,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,chris_moore_wr,Chris Moore,chris moore,WR,BAL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,christian_kirk_wr,Christian Kirk,christian kirk,WR,SF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,cody_white_wr,Cody White,cody white,WR,SEA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,colbie_young_wr,Colbie Young,colbie young,WR,CIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,cooper_kupp_wr,Cooper Kupp,cooper kupp,WR,SEA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,curtis_samuel_wr,Curtis Samuel,curtis samuel,WR,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,cyrus_allen_wr,Cyrus Allen,cyrus allen,WR,KC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,dj_moore_wr,DJ Moore,dj moore,WR,BUF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,dk_metcalf_wr,DK Metcalf,dk metcalf,WR,PIT,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,damien_alford_wr,Damien Alford,damien alford,WR,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,dane_key_wr,Dane Key,dane key,WR,DEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,danny_gray_wr,Danny Gray,danny gray,WR,PHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,dante_pettis_wr,Dante Pettis,dante pettis,WR,,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,dareke_young_wr,Dareke Young,dareke young,WR,LV,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,darius_cooper_wr,Darius Cooper,darius cooper,WR,PHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,darius_slayton_wr,Darius Slayton,darius slayton,WR,NYG,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,davante_adams_wr,Davante Adams,davante adams,WR,LAR,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,david_moore_wr,David Moore,david moore,WR,CAR,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,david_sills_wr,David Sills,david sills,WR,TB,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,de_zhaun_stribling_wr,De'Zhaun Stribling,de zhaun stribling,WR,SF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,deandre_carter_wr,DeAndre Carter,deandre carter,WR,,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,deandre_hopkins_wr,DeAndre Hopkins,deandre hopkins,WR,BAL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,deebo_samuel_wr,Deebo Samuel Sr.,deebo samuel,WR,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,deion_burks_wr,Deion Burks,deion burks,WR,IND,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,denzel_boston_wr,Denzel Boston,denzel boston,WR,CLE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,derius_davis_wr,Derius Davis,derius davis,WR,LAC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,devaughn_vele_wr,Devaughn Vele,devaughn vele,WR,NO,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,devin_duvernay_wr,Devin Duvernay,devin duvernay,WR,ARI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,devonte_boyd_wr,Devonte Boyd,devonte boyd,WR,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,diontae_johnson_wr,Diontae Johnson,diontae johnson,WR,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,dominic_lovett_wr,Dominic Lovett,dominic lovett,WR,DET,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,dyami_brown_wr,Dyami Brown,dyami brown,WR,WAS,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,efton_chism_wr,Efton Chism III,efton chism,WR,NE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,elijah_moore_wr,Elijah Moore,elijah moore,WR,PHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,elijah_sarratt_wr,Elijah Sarratt,elijah sarratt,WR,BAL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,eric_mcalister_wr,Eric McAlister,eric mcalister,WR,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,eric_rivers_wr,Eric Rivers Jr.,eric rivers,WR,TB,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,gage_larvadain_wr,Gage Larvadain,gage larvadain,WR,CLE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,germie_bernard_wr,Germie Bernard,germie bernard,WR,PIT,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,greg_dortch_wr,Greg Dortch,greg dortch,WR,DET,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,henry_ruggs_wr,Henry Ruggs III,henry ruggs,WR,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,hollywood_brown_wr,Hollywood Brown,hollywood brown,WR,PHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,hunter_renfrow_wr,Hunter Renfrow,hunter renfrow,WR,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,isaiah_hodgins_wr,Isaiah Hodgins,isaiah hodgins,WR,NYG,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,isaiah_williams_wr,Isaiah Williams,isaiah williams,WR,NYJ,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,j_michael_sturdivant_wr,J. Michael Sturdivant,j michael sturdivant,WR,GB,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,ja_kobi_lane_wr,Ja'Kobi Lane,ja kobi lane,WR,BAL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jacob_cowing_wr,Jacob Cowing,jacob cowing,WR,SF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jahdae_walker_wr,Jahdae Walker,jahdae walker,WR,CHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jake_bobo_wr,Jake Bobo,jake bobo,WR,SEA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jalen_brooks_wr,Jalen Brooks,jalen brooks,WR,ARI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jalen_nailor_wr,Jalen Nailor,jalen nailor,WR,LV,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jalin_hyatt_wr,Jalin Hyatt,jalin hyatt,WR,NYG,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,james_proche_wr,James Proche,james proche,WR,,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jason_brownlee_wr,Jason Brownlee,jason brownlee,WR,KC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jeff_caldwell_wr,Jeff Caldwell,jeff caldwell,WR,KC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jerry_jeudy_wr,Jerry Jeudy,jerry jeudy,WR,CLE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jeshaun_jones_wr,Jeshaun Jones,jeshaun jones,WR,MIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,jordyn_tyson_wr,Jordyn Tyson,jordyn tyson,WR,NO,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,josh_cameron_wr,Josh Cameron,josh cameron,WR,JAX,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,josh_reynolds_wr,Josh Reynolds,josh reynolds,WR,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,joshua_palmer_wr,Joshua Palmer,joshua palmer,WR,BUF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,juju_smith_schuster_wr,JuJu Smith-Schuster,juju smith schuster,WR,NYG,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,justin_watson_wr,Justin Watson,justin watson,WR,HOU,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,k_j_osborn_wr,K.J. Osborn,k j osborn,WR,TEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,kc_concepcion_wr,KC Concepcion,kc concepcion,WR,CLE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,kaden_wetjen_wr,Kaden Wetjen,kaden wetjen,WR,PIT,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,kalif_raymond_wr,Kalif Raymond,kalif raymond,WR,CHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,kameron_johnson_wr,Kameron Johnson,kameron johnson,WR,TB,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,ke_shawn_williams_wr,Ke'Shawn Williams,ke shawn williams,WR,CIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,keenan_allen_wr,Keenan Allen,keenan allen,WR,LAC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,kendrick_bourne_wr,Kendrick Bourne,kendrick bourne,WR,ARI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,kendrick_law_wr,Kendrick Law,kendrick law,WR,DET,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,kevin_austin_wr,Kevin Austin,kevin austin,WR,NO,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,kevin_coleman_wr,Kevin Coleman Jr.,kevin coleman,WR,MIA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,lil_jordan_humphrey_wr,Lil'Jordan Humphrey,lil jordan humphrey,WR,DEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,mack_hollins_wr,Mack Hollins,mack hollins,WR,NE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,makai_lemon_wr,Makai Lemon,makai lemon,WR,PHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,malachi_corley_wr,Malachi Corley,malachi corley,WR,CLE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,malachi_fields_wr,Malachi Fields,malachi fields,WR,NYG,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,malik_benson_wr,Malik Benson,malik benson,WR,LV,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,marquez_valdes_scantling_wr,Marquez Valdes-Scantling,marquez valdes scantling,WR,DAL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,mason_kinsey_wr,Mason Kinsey,mason kinsey,WR,TEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,mason_tipton_wr,Mason Tipton,mason tipton,WR,NO,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,mecole_hardman_wr,Mecole Hardman Jr.,mecole hardman,WR,BUF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,michael_bandy_wr,Michael Bandy,michael bandy,WR,DEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,michael_woods_wr,Michael Woods II,michael woods,WR,DEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,mike_evans_wr,Mike Evans,mike evans,WR,SF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,mitch_tinsley_wr,Mitch Tinsley,mitch tinsley,WR,CIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,myles_price_wr,Myles Price,myles price,WR,MIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,nick_westbrook_ikhine_wr,Nick Westbrook-Ikhine,nick westbrook ikhine,WR,IND,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,nikko_remigio_wr,Nikko Remigio,nikko remigio,WR,KC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,noah_brown_wr,Noah Brown,noah brown,WR,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,noah_thomas_wr,Noah Thomas,noah thomas,WR,CIN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,odell_beckham_wr,Odell Beckham Jr.,odell beckham,WR,NYG,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,omar_cooper_wr,Omar Cooper Jr.,omar cooper,WR,NYJ,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,quentin_johnston_wr,Quentin Johnston,quentin johnston,WR,LAC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,quez_watkins_wr,Quez Watkins,quez watkins,WR,PHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,rashid_shaheed_wr,Rashid Shaheed,rashid shaheed,WR,SEA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,ray_ray_mccloud_wr,Ray-Ray McCloud III,ray ray mccloud,WR,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,reggie_virgil_wr,Reggie Virgil,reggie virgil,WR,ARI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,ricky_white_wr,Ricky White,ricky white,WR,SEA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,scotty_miller_wr,Scotty Miller,scotty miller,WR,CHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,skyler_bell_wr,Skyler Bell,skyler bell,WR,BUF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,skyy_moore_wr,Skyy Moore,skyy moore,WR,GB,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,stefon_diggs_wr,Stefon Diggs,stefon diggs,WR,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,sterling_shepard_wr,Sterling Shepard,sterling shepard,WR,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tahj_washington_wr,Tahj Washington,tahj washington,WR,MIA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,ted_hurst_wr,Ted Hurst III,ted hurst,WR,TB,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tejhaun_palmer_wr,Tejhaun Palmer,tejhaun palmer,WR,ARI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,terrace_marshall_wr,Terrace Marshall Jr.,terrace marshall,WR,MIA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,terry_mclaurin_wr,Terry McLaurin,terry mclaurin,WR,WAS,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,theo_wease_wr,Theo Wease Jr.,theo wease,WR,MIA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tim_patrick_wr,Tim Patrick,tim patrick,WR,NYJ,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,trebor_pena_wr,Trebor Pena,trebor pena,WR,JAX,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,trent_sherfield_wr,Trent Sherfield,trent sherfield,WR,BUF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,trey_palmer_wr,Trey Palmer,trey palmer,WR,NO,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,treylon_burks_wr,Treylon Burks,treylon burks,WR,WAS,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tutu_atwell_wr,Tutu Atwell,tutu atwell,WR,MIA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tylan_wallace_wr,Tylan Wallace,tylan wallace,WR,CLE,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tyler_johnson_wr,Tyler Johnson,tyler johnson,WR,DAL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tyler_lockett_wr,Tyler Lockett,tyler lockett,WR,LV,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tyler_scott_wr,Tyler Scott,tyler scott,WR,LAR,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tyquan_thornton_wr,Tyquan Thornton,tyquan thornton,WR,KC,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tyreek_hill_wr,Tyreek Hill,tyreek hill,WR,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tyrell_shavers_wr,Tyrell Shavers,tyrell shavers,WR,BUF,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,tyren_montgomery_wr,Tyren Montgomery,tyren montgomery,WR,TEN,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,van_jefferson_wr,Van Jefferson,van jefferson,WR,WAS,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,velus_jones_wr,Velus Jones Jr.,velus jones,WR,SEA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,vinny_anthony_wr,Vinny Anthony II,vinny anthony,WR,ATL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,xavier_gipson_wr,Xavier Gipson,xavier gipson,WR,NYG,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,xavier_smith_wr,Xavier Smith,xavier smith,WR,LAR,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,xavier_weaver_wr,Xavier Weaver,xavier weaver,WR,ARI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,zachariah_branch_wr,Zachariah Branch,zachariah branch,WR,ATL,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,zavion_thomas_wr,Zavion Thomas,zavion thomas,WR,CHI,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,zay_jones_wr,Zay Jones,zay jones,WR,FA,free_agent,True,,2026-08-02T20:51:51
+league_of_fantasy,caleb_williams_qb,Caleb Williams,caleb williams,QB,CHI,rostered,False,American RC,2026-08-02T20:51:51
+league_of_fantasy,jalen_milroe_qb,Jalen Milroe,jalen milroe,QB,SEA,rostered,False,American RC,2026-08-02T20:51:51
+league_of_fantasy,bhayshul_tuten_rb,Bhayshul Tuten,bhayshul tuten,RB,JAX,rostered,False,American RC,2026-08-02T20:51:51
+league_of_fantasy,brashard_smith_rb,Brashard Smith,brashard smith,RB,KC,rostered,False,American RC,2026-08-02T20:51:51
+league_of_fantasy,damien_martinez_rb,Damien Martinez,damien martinez,RB,GB,rostered,False,American RC,2026-08-02T20:51:51
+league_of_fantasy,marshawn_lloyd_rb,MarShawn Lloyd,marshawn lloyd,RB,GB,rostered,False,American RC,2026-08-02T20:51:51
+league_of_fantasy,zach_charbonnet_rb,Zach Charbonnet,zach charbonnet,RB,SEA,rostered,False,American RC,2026-08-02T20:51:51
+league_of_fantasy,johnny_wilson_wr,Johnny Wilson,johnny wilson,WR,PHI,rostered,False,American RC,2026-08-02T20:51:51
+league_of_fantasy,ladd_mcconkey_wr,Ladd McConkey,ladd mcconkey,WR,LAC,rostered,False,American RC,2026-08-02T20:51:51
+league_of_fantasy,marvin_harrison_wr,Marvin Harrison Jr.,marvin harrison,WR,ARI,rostered,False,American RC,2026-08-02T20:51:51
+league_of_fantasy,roman_wilson_wr,Roman Wilson,roman wilson,WR,PIT,rostered,False,American RC,2026-08-02T20:51:51
+league_of_fantasy,travis_hunter_wr,Travis Hunter,travis hunter,WR,JAX,rostered,False,American RC,2026-08-02T20:51:51
+league_of_fantasy,xavier_legette_wr,Xavier Legette,xavier legette,WR,CAR,rostered,False,American RC,2026-08-02T20:51:51
+league_of_fantasy,dillon_gabriel_qb,Dillon Gabriel,dillon gabriel,QB,CLE,rostered,False,Clinsanity,2026-08-02T20:51:51
+league_of_fantasy,jaxson_dart_qb,Jaxson Dart,jaxson dart,QB,NYG,rostered,False,Clinsanity,2026-08-02T20:51:51
+league_of_fantasy,will_howard_qb,Will Howard,will howard,QB,PIT,rostered,False,Clinsanity,2026-08-02T20:51:51
+league_of_fantasy,bijan_robinson_rb,Bijan Robinson,bijan robinson,RB,ATL,rostered,False,Clinsanity,2026-08-02T20:51:51
+league_of_fantasy,kenneth_walker_rb,Kenneth Walker III,kenneth walker,RB,KC,rostered,False,Clinsanity,2026-08-02T20:51:51
+league_of_fantasy,travis_etienne_rb,Travis Etienne Jr.,travis etienne,RB,NO,rostered,False,Clinsanity,2026-08-02T20:51:51
+league_of_fantasy,trey_mcbride_te,Trey McBride,trey mcbride,TE,ARI,rostered,False,Clinsanity,2026-08-02T20:51:51
+league_of_fantasy,amon_ra_st_brown_wr,Amon-Ra St. Brown,amon ra st brown,WR,DET,rostered,False,Clinsanity,2026-08-02T20:51:51
+league_of_fantasy,devonta_smith_wr,DeVonta Smith,devonta smith,WR,PHI,rostered,False,Clinsanity,2026-08-02T20:51:51
+league_of_fantasy,john_metchie_wr,John Metchie III,john metchie,WR,CAR,rostered,False,Clinsanity,2026-08-02T20:51:51
+league_of_fantasy,kayshon_boutte_wr,Kayshon Boutte,kayshon boutte,WR,NE,rostered,False,Clinsanity,2026-08-02T20:51:51
+league_of_fantasy,konata_mumpfield_wr,Konata Mumpfield,konata mumpfield,WR,LAR,rostered,False,Clinsanity,2026-08-02T20:51:51
+league_of_fantasy,lajohntay_wester_wr,LaJohntay Wester,lajohntay wester,WR,BAL,rostered,False,Clinsanity,2026-08-02T20:51:51
+league_of_fantasy,xavier_hutchinson_wr,Xavier Hutchinson,xavier hutchinson,WR,HOU,rostered,False,Clinsanity,2026-08-02T20:51:51
+league_of_fantasy,jared_goff_qb,Jared Goff,jared goff,QB,DET,rostered,False,Danasty,2026-08-02T20:51:51
+league_of_fantasy,michael_penix_qb,Michael Penix Jr.,michael penix,QB,ATL,rostered,False,Danasty,2026-08-02T20:51:51
+league_of_fantasy,emanuel_wilson_rb,Emanuel Wilson,emanuel wilson,RB,SEA,rostered,False,Danasty,2026-08-02T20:51:51
+league_of_fantasy,james_cook_rb,James Cook III,james cook,RB,BUF,rostered,False,Danasty,2026-08-02T20:51:51
+league_of_fantasy,jaylen_warren_rb,Jaylen Warren,jaylen warren,RB,PIT,rostered,False,Danasty,2026-08-02T20:51:51
+league_of_fantasy,kyle_monangai_rb,Kyle Monangai,kyle monangai,RB,CHI,rostered,False,Danasty,2026-08-02T20:51:51
+league_of_fantasy,raheim_sanders_rb,Raheim Sanders,raheim sanders,RB,CLE,rostered,False,Danasty,2026-08-02T20:51:51
+league_of_fantasy,ray_davis_rb,Ray Davis,ray davis,RB,BUF,rostered,False,Danasty,2026-08-02T20:51:51
+league_of_fantasy,brock_bowers_te,Brock Bowers,brock bowers,TE,LV,rostered,False,Danasty,2026-08-02T20:51:51
+league_of_fantasy,isaiah_likely_te,Isaiah Likely,isaiah likely,TE,NYG,rostered,False,Danasty,2026-08-02T20:51:51
+league_of_fantasy,michael_mayer_te,Michael Mayer,michael mayer,TE,LV,rostered,False,Danasty,2026-08-02T20:51:51
+league_of_fantasy,drake_london_wr,Drake London,drake london,WR,ATL,rostered,False,Danasty,2026-08-02T20:51:51
+league_of_fantasy,garrett_wilson_wr,Garrett Wilson,garrett wilson,WR,NYJ,rostered,False,Danasty,2026-08-02T20:51:51
+league_of_fantasy,jameson_williams_wr,Jameson Williams,jameson williams,WR,DET,rostered,False,Danasty,2026-08-02T20:51:51
+league_of_fantasy,luther_burden_wr,Luther Burden III,luther burden,WR,CHI,rostered,False,Danasty,2026-08-02T20:51:51
+league_of_fantasy,tai_felton_wr,Tai Felton,tai felton,WR,MIN,rostered,False,Danasty,2026-08-02T20:51:51
+league_of_fantasy,tee_higgins_wr,Tee Higgins,tee higgins,WR,CIN,rostered,False,Danasty,2026-08-02T20:51:51
+league_of_fantasy,tez_johnson_wr,Tez Johnson,tez johnson,WR,TB,rostered,False,Danasty,2026-08-02T20:51:51
+league_of_fantasy,jalen_hurts_qb,Jalen Hurts,jalen hurts,QB,PHI,rostered,False,Free Mason,2026-08-02T20:51:51
+league_of_fantasy,braelon_allen_rb,Braelon Allen,braelon allen,RB,NYJ,rostered,False,Free Mason,2026-08-02T20:51:51
+league_of_fantasy,breece_hall_rb,Breece Hall,breece hall,RB,NYJ,rostered,False,Free Mason,2026-08-02T20:51:51
+league_of_fantasy,isaac_guerendo_rb,Isaac Guerendo,isaac guerendo,RB,SF,rostered,False,Free Mason,2026-08-02T20:51:51
+league_of_fantasy,jordan_mason_rb,Jordan Mason,jordan mason,RB,MIN,rostered,False,Free Mason,2026-08-02T20:51:51
+league_of_fantasy,cade_otton_te,Cade Otton,cade otton,TE,TB,rostered,False,Free Mason,2026-08-02T20:51:51
+league_of_fantasy,christian_watson_wr,Christian Watson,christian watson,WR,GB,rostered,False,Free Mason,2026-08-02T20:51:51
+league_of_fantasy,dee_eskridge_wr,Dee Eskridge,dee eskridge,WR,,rostered,False,Free Mason,2026-08-02T20:51:51
+league_of_fantasy,devontez_walker_wr,Devontez Walker,devontez walker,WR,BAL,rostered,False,Free Mason,2026-08-02T20:51:51
+league_of_fantasy,javon_baker_wr,Javon Baker,javon baker,WR,FA,rostered,False,Free Mason,2026-08-02T20:51:51
+league_of_fantasy,jaylen_waddle_wr,Jaylen Waddle,jaylen waddle,WR,DEN,rostered,False,Free Mason,2026-08-02T20:51:51
+league_of_fantasy,jaylin_lane_wr,Jaylin Lane,jaylin lane,WR,WAS,rostered,False,Free Mason,2026-08-02T20:51:51
+league_of_fantasy,nick_nash_wr,Nick Nash,nick nash,WR,WAS,rostered,False,Free Mason,2026-08-02T20:51:51
+league_of_fantasy,romeo_doubs_wr,Romeo Doubs,romeo doubs,WR,NE,rostered,False,Free Mason,2026-08-02T20:51:51
+league_of_fantasy,xavier_restrepo_wr,Xavier Restrepo,xavier restrepo,WR,TEN,rostered,False,Free Mason,2026-08-02T20:51:51
+league_of_fantasy,cam_ward_qb,Cam Ward,cam ward,QB,TEN,rostered,False,Lasso Special,2026-08-02T20:51:51
+league_of_fantasy,jordan_love_qb,Jordan Love,jordan love,QB,GB,rostered,False,Lasso Special,2026-08-02T20:51:51
+league_of_fantasy,quinn_ewers_qb,Quinn Ewers,quinn ewers,QB,MIA,rostered,False,Lasso Special,2026-08-02T20:51:51
+league_of_fantasy,tyler_shough_qb,Tyler Shough,tyler shough,QB,NO,rostered,False,Lasso Special,2026-08-02T20:51:51
+league_of_fantasy,jonathon_brooks_rb,Jonathon Brooks,jonathon brooks,RB,CAR,rostered,False,Lasso Special,2026-08-02T20:51:51
+league_of_fantasy,trevor_etienne_rb,Trevor Etienne,trevor etienne,RB,CAR,rostered,False,Lasso Special,2026-08-02T20:51:51
+league_of_fantasy,tyler_allgeier_rb,Tyler Allgeier,tyler allgeier,RB,ARI,rostered,False,Lasso Special,2026-08-02T20:51:51
+league_of_fantasy,gunnar_helm_te,Gunnar Helm,gunnar helm,TE,TEN,rostered,False,Lasso Special,2026-08-02T20:51:51
+league_of_fantasy,ja_tavion_sanders_te,Ja'Tavion Sanders,ja tavion sanders,TE,CAR,rostered,False,Lasso Special,2026-08-02T20:51:51
+league_of_fantasy,jake_ferguson_te,Jake Ferguson,jake ferguson,TE,DAL,rostered,False,Lasso Special,2026-08-02T20:51:51
+league_of_fantasy,luke_schoonmaker_te,Luke Schoonmaker,luke schoonmaker,TE,DAL,rostered,False,Lasso Special,2026-08-02T20:51:51
+league_of_fantasy,arian_smith_wr,Arian Smith,arian smith,WR,NYJ,rostered,False,Lasso Special,2026-08-02T20:51:51
+league_of_fantasy,calvin_austin_wr,Calvin Austin III,calvin austin,WR,NYG,rostered,False,Lasso Special,2026-08-02T20:51:51
+league_of_fantasy,dont_e_thornton_wr,Dont'e Thornton Jr.,dont e thornton,WR,LV,rostered,False,Lasso Special,2026-08-02T20:51:51
+league_of_fantasy,isaac_teslaa_wr,Isaac TeSlaa,isaac teslaa,WR,DET,rostered,False,Lasso Special,2026-08-02T20:51:51
+league_of_fantasy,jack_bech_wr,Jack Bech,jack bech,WR,LV,rostered,False,Lasso Special,2026-08-02T20:51:51
+league_of_fantasy,jahan_dotson_wr,Jahan Dotson,jahan dotson,WR,ATL,rostered,False,Lasso Special,2026-08-02T20:51:51
+league_of_fantasy,jakobi_meyers_wr,Jakobi Meyers,jakobi meyers,WR,JAX,rostered,False,Lasso Special,2026-08-02T20:51:51
+league_of_fantasy,jordan_whittington_wr,Jordan Whittington,jordan whittington,WR,LAR,rostered,False,Lasso Special,2026-08-02T20:51:51
+league_of_fantasy,matthew_golden_wr,Matthew Golden,matthew golden,WR,GB,rostered,False,Lasso Special,2026-08-02T20:51:51
+league_of_fantasy,xavier_worthy_wr,Xavier Worthy,xavier worthy,WR,KC,rostered,False,Lasso Special,2026-08-02T20:51:51
+league_of_fantasy,jayden_daniels_qb,Jayden Daniels,jayden daniels,QB,WAS,rostered,False,Pilsners Of Azkaban,2026-08-02T20:51:51
+league_of_fantasy,riley_leonard_qb,Riley Leonard,riley leonard,QB,IND,rostered,False,Pilsners Of Azkaban,2026-08-02T20:51:51
+league_of_fantasy,spencer_rattler_qb,Spencer Rattler,spencer rattler,QB,NO,rostered,False,Pilsners Of Azkaban,2026-08-02T20:51:51
+league_of_fantasy,tua_tagovailoa_qb,Tua Tagovailoa,tua tagovailoa,QB,ATL,rostered,False,Pilsners Of Azkaban,2026-08-02T20:51:51
+league_of_fantasy,chris_rodriguez_rb,Chris Rodriguez Jr.,chris rodriguez,RB,JAX,rostered,False,Pilsners Of Azkaban,2026-08-02T20:51:51
+league_of_fantasy,devin_neal_rb,Devin Neal,devin neal,RB,NO,rostered,False,Pilsners Of Azkaban,2026-08-02T20:51:51
+league_of_fantasy,jarquez_hunter_rb,Jarquez Hunter,jarquez hunter,RB,LAR,rostered,False,Pilsners Of Azkaban,2026-08-02T20:51:51
+league_of_fantasy,tyrone_tracy_rb,Tyrone Tracy Jr.,tyrone tracy,RB,NYG,rostered,False,Pilsners Of Azkaban,2026-08-02T20:51:51
+league_of_fantasy,harold_fannin_te,Harold Fannin Jr.,harold fannin,TE,CLE,rostered,False,Pilsners Of Azkaban,2026-08-02T20:51:51
+league_of_fantasy,theo_johnson_te,Theo Johnson,theo johnson,TE,NYG,rostered,False,Pilsners Of Azkaban,2026-08-02T20:51:51
+league_of_fantasy,zach_ertz_te,Zach Ertz,zach ertz,TE,FA,rostered,False,Pilsners Of Azkaban,2026-08-02T20:51:51
+league_of_fantasy,brandin_cooks_wr,Brandin Cooks,brandin cooks,WR,FA,rostered,False,Pilsners Of Azkaban,2026-08-02T20:51:51
+league_of_fantasy,chimere_dike_wr,Chimere Dike,chimere dike,WR,TEN,rostered,False,Pilsners Of Azkaban,2026-08-02T20:51:51
+league_of_fantasy,demarcus_robinson_wr,Demarcus Robinson,demarcus robinson,WR,SF,rostered,False,Pilsners Of Azkaban,2026-08-02T20:51:51
+league_of_fantasy,dontayvion_wicks_wr,Dontayvion Wicks,dontayvion wicks,WR,PHI,rostered,False,Pilsners Of Azkaban,2026-08-02T20:51:51
+league_of_fantasy,jamari_thrash_wr,Jamari Thrash,jamari thrash,WR,CLE,rostered,False,Pilsners Of Azkaban,2026-08-02T20:51:51
+league_of_fantasy,josh_downs_wr,Josh Downs,josh downs,WR,IND,rostered,False,Pilsners Of Azkaban,2026-08-02T20:51:51
+league_of_fantasy,michael_pittman_wr,Michael Pittman Jr.,michael pittman,WR,PIT,rostered,False,Pilsners Of Azkaban,2026-08-02T20:51:51
+league_of_fantasy,tank_dell_wr,Tank Dell,tank dell,WR,HOU,rostered,False,Pilsners Of Azkaban,2026-08-02T20:51:51
+league_of_fantasy,troy_franklin_wr,Troy Franklin,troy franklin,WR,DEN,rostered,False,Pilsners Of Azkaban,2026-08-02T20:51:51
+league_of_fantasy,drake_maye_qb,Drake Maye,drake maye,QB,NE,rostered,False,Rev. Bobby Buckets,2026-08-02T20:51:51
+league_of_fantasy,donovan_edwards_rb,Donovan Edwards,donovan edwards,RB,MIA,rostered,False,Rev. Bobby Buckets,2026-08-02T20:51:51
+league_of_fantasy,jaydon_blue_rb,Jaydon Blue,jaydon blue,RB,DAL,rostered,False,Rev. Bobby Buckets,2026-08-02T20:51:51
+league_of_fantasy,jordan_james_rb,Jordan James,jordan james,RB,SF,rostered,False,Rev. Bobby Buckets,2026-08-02T20:51:51
+league_of_fantasy,kendre_miller_rb,Kendre Miller,kendre miller,RB,NO,rostered,False,Rev. Bobby Buckets,2026-08-02T20:51:51
+league_of_fantasy,sean_tucker_rb,Sean Tucker,sean tucker,RB,TB,rostered,False,Rev. Bobby Buckets,2026-08-02T20:51:51
+league_of_fantasy,sione_vaki_rb,Sione Vaki,sione vaki,RB,DET,rostered,False,Rev. Bobby Buckets,2026-08-02T20:51:51
+league_of_fantasy,tank_bigsby_rb,Tank Bigsby,tank bigsby,RB,PHI,rostered,False,Rev. Bobby Buckets,2026-08-02T20:51:51
+league_of_fantasy,erick_all_te,Erick All Jr.,erick all,TE,CIN,rostered,False,Rev. Bobby Buckets,2026-08-02T20:51:51
+league_of_fantasy,pat_freiermuth_te,Pat Freiermuth,pat freiermuth,TE,PIT,rostered,False,Rev. Bobby Buckets,2026-08-02T20:51:51
+league_of_fantasy,tyler_warren_te,Tyler Warren,tyler warren,TE,IND,rostered,False,Rev. Bobby Buckets,2026-08-02T20:51:51
+league_of_fantasy,andrei_iosivas_wr,Andrei Iosivas,andrei iosivas,WR,CIN,rostered,False,Rev. Bobby Buckets,2026-08-02T20:51:51
+league_of_fantasy,brandon_aiyuk_wr,Brandon Aiyuk,brandon aiyuk,WR,SF,rostered,False,Rev. Bobby Buckets,2026-08-02T20:51:51
+league_of_fantasy,darnell_mooney_wr,Darnell Mooney,darnell mooney,WR,NYG,rostered,False,Rev. Bobby Buckets,2026-08-02T20:51:51
+league_of_fantasy,jalen_coker_wr,Jalen Coker,jalen coker,WR,CAR,rostered,False,Rev. Bobby Buckets,2026-08-02T20:51:51
+league_of_fantasy,jalen_mcmillan_wr,Jalen McMillan,jalen mcmillan,WR,TB,rostered,False,Rev. Bobby Buckets,2026-08-02T20:51:51
+league_of_fantasy,jermaine_burton_wr,Jermaine Burton,jermaine burton,WR,FA,rostered,False,Rev. Bobby Buckets,2026-08-02T20:51:51
+league_of_fantasy,jordan_watkins_wr,Jordan Watkins,jordan watkins,WR,SF,rostered,False,Rev. Bobby Buckets,2026-08-02T20:51:51
+league_of_fantasy,malik_nabers_wr,Malik Nabers,malik nabers,WR,NYG,rostered,False,Rev. Bobby Buckets,2026-08-02T20:51:51
+league_of_fantasy,rashod_bateman_wr,Rashod Bateman,rashod bateman,WR,BAL,rostered,False,Rev. Bobby Buckets,2026-08-02T20:51:51
+league_of_fantasy,baker_mayfield_qb,Baker Mayfield,baker mayfield,QB,TB,rostered,False,Rich’s Stinky Britches,2026-08-02T20:51:51
+league_of_fantasy,kyler_murray_qb,Kyler Murray,kyler murray,QB,MIN,rostered,False,Rich’s Stinky Britches,2026-08-02T20:51:51
+league_of_fantasy,brian_robinson_rb,Brian Robinson Jr.,brian robinson,RB,ATL,rostered,False,Rich’s Stinky Britches,2026-08-02T20:51:51
+league_of_fantasy,chase_brown_rb,Chase Brown,chase brown,RB,CIN,rostered,False,Rich’s Stinky Britches,2026-08-02T20:51:51
+league_of_fantasy,jacory_croskey_merritt_rb,Jacory Croskey-Merritt,jacory croskey merritt,RB,WAS,rostered,False,Rich’s Stinky Britches,2026-08-02T20:51:51
+league_of_fantasy,jaylen_wright_rb,Jaylen Wright,jaylen wright,RB,MIA,rostered,False,Rich’s Stinky Britches,2026-08-02T20:51:51
+league_of_fantasy,kalel_mullings_rb,Kalel Mullings,kalel mullings,RB,TEN,rostered,False,Rich’s Stinky Britches,2026-08-02T20:51:51
+league_of_fantasy,lequint_allen_rb,LeQuint Allen Jr.,lequint allen,RB,JAX,rostered,False,Rich’s Stinky Britches,2026-08-02T20:51:51
+league_of_fantasy,sam_laporta_te,Sam LaPorta,sam laporta,TE,DET,rostered,False,Rich’s Stinky Britches,2026-08-02T20:51:51
+league_of_fantasy,ja_marr_chase_wr,Ja'Marr Chase,ja marr chase,WR,CIN,rostered,False,Rich’s Stinky Britches,2026-08-02T20:51:51
+league_of_fantasy,jauan_jennings_wr,Jauan Jennings,jauan jennings,WR,MIN,rostered,False,Rich’s Stinky Britches,2026-08-02T20:51:51
+league_of_fantasy,justin_jefferson_wr,Justin Jefferson,justin jefferson,WR,MIN,rostered,False,Rich’s Stinky Britches,2026-08-02T20:51:51
+league_of_fantasy,keon_coleman_wr,Keon Coleman,keon coleman,WR,BUF,rostered,False,Rich’s Stinky Britches,2026-08-02T20:51:51
+league_of_fantasy,parker_washington_wr,Parker Washington,parker washington,WR,JAX,rostered,False,Rich’s Stinky Britches,2026-08-02T20:51:51
+league_of_fantasy,bryce_young_qb,Bryce Young,bryce young,QB,CAR,rostered,False,Running Bocks,2026-08-02T20:51:51
+league_of_fantasy,justin_fields_qb,Justin Fields,justin fields,QB,KC,rostered,False,Running Bocks,2026-08-02T20:51:51
+league_of_fantasy,lamar_jackson_qb,Lamar Jackson,lamar jackson,QB,BAL,rostered,False,Running Bocks,2026-08-02T20:51:51
+league_of_fantasy,ashton_jeanty_rb,Ashton Jeanty,ashton jeanty,RB,LV,rostered,False,Running Bocks,2026-08-02T20:51:51
+league_of_fantasy,blake_corum_rb,Blake Corum,blake corum,RB,LAR,rostered,False,Running Bocks,2026-08-02T20:51:51
+league_of_fantasy,de_von_achane_rb,De'Von Achane,de von achane,RB,MIA,rostered,False,Running Bocks,2026-08-02T20:51:51
+league_of_fantasy,kimani_vidal_rb,Kimani Vidal,kimani vidal,RB,LAC,rostered,False,Running Bocks,2026-08-02T20:51:51
+league_of_fantasy,quinshon_judkins_rb,Quinshon Judkins,quinshon judkins,RB,CLE,rostered,False,Running Bocks,2026-08-02T20:51:51
+league_of_fantasy,trey_benson_rb,Trey Benson,trey benson,RB,ARI,rostered,False,Running Bocks,2026-08-02T20:51:51
+league_of_fantasy,elijah_arroyo_te,Elijah Arroyo,elijah arroyo,TE,SEA,rostered,False,Running Bocks,2026-08-02T20:51:51
+league_of_fantasy,jonnu_smith_te,Jonnu Smith,jonnu smith,TE,FA,rostered,False,Running Bocks,2026-08-02T20:51:51
+league_of_fantasy,tucker_kraft_te,Tucker Kraft,tucker kraft,TE,GB,rostered,False,Running Bocks,2026-08-02T20:51:51
+league_of_fantasy,will_mallory_te,Will Mallory,will mallory,TE,IND,rostered,False,Running Bocks,2026-08-02T20:51:51
+league_of_fantasy,demario_douglas_wr,DeMario Douglas,demario douglas,WR,NE,rostered,False,Running Bocks,2026-08-02T20:51:51
+league_of_fantasy,emeka_egbuka_wr,Emeka Egbuka,emeka egbuka,WR,TB,rostered,False,Running Bocks,2026-08-02T20:51:51
+league_of_fantasy,george_pickens_wr,George Pickens,george pickens,WR,DAL,rostered,False,Running Bocks,2026-08-02T20:51:51
+league_of_fantasy,michael_wilson_wr,Michael Wilson,michael wilson,WR,ARI,rostered,False,Running Bocks,2026-08-02T20:51:51
+league_of_fantasy,rashee_rice_wr,Rashee Rice,rashee rice,WR,KC,rostered,False,Running Bocks,2026-08-02T20:51:51
+league_of_fantasy,ryan_flournoy_wr,Ryan Flournoy,ryan flournoy,WR,DAL,rostered,False,Running Bocks,2026-08-02T20:51:51
+league_of_fantasy,justin_herbert_qb,Justin Herbert,justin herbert,QB,LAC,rostered,False,T:p-2,2026-08-02T20:51:51
+league_of_fantasy,kirk_cousins_qb,Kirk Cousins,kirk cousins,QB,LV,rostered,False,T:p-2,2026-08-02T20:51:51
+league_of_fantasy,dylan_laube_rb,Dylan Laube,dylan laube,RB,LV,rostered,False,T:p-2,2026-08-02T20:51:51
+league_of_fantasy,jonathan_taylor_rb,Jonathan Taylor,jonathan taylor,RB,IND,rostered,False,T:p-2,2026-08-02T20:51:51
+league_of_fantasy,keaton_mitchell_rb,Keaton Mitchell,keaton mitchell,RB,LAC,rostered,False,T:p-2,2026-08-02T20:51:51
+league_of_fantasy,kyren_williams_rb,Kyren Williams,kyren williams,RB,LAR,rostered,False,T:p-2,2026-08-02T20:51:51
+league_of_fantasy,rhamondre_stevenson_rb,Rhamondre Stevenson,rhamondre stevenson,RB,NE,rostered,False,T:p-2,2026-08-02T20:51:51
+league_of_fantasy,brenton_strange_te,Brenton Strange,brenton strange,TE,JAX,rostered,False,T:p-2,2026-08-02T20:51:51
+league_of_fantasy,cole_kmet_te,Cole Kmet,cole kmet,TE,CHI,rostered,False,T:p-2,2026-08-02T20:51:51
+league_of_fantasy,dawson_knox_te,Dawson Knox,dawson knox,TE,BUF,rostered,False,T:p-2,2026-08-02T20:51:51
+league_of_fantasy,alec_pierce_wr,Alec Pierce,alec pierce,WR,IND,rostered,False,T:p-2,2026-08-02T20:51:51
+league_of_fantasy,ceedee_lamb_wr,CeeDee Lamb,ceedee lamb,WR,DAL,rostered,False,T:p-2,2026-08-02T20:51:51
+league_of_fantasy,chris_olave_wr,Chris Olave,chris olave,WR,NO,rostered,False,T:p-2,2026-08-02T20:51:51
+league_of_fantasy,courtland_sutton_wr,Courtland Sutton,courtland sutton,WR,DEN,rostered,False,T:p-2,2026-08-02T20:51:51
+league_of_fantasy,gabe_davis_wr,Gabe Davis,gabe davis,WR,FA,rostered,False,T:p-2,2026-08-02T20:51:51
+league_of_fantasy,keandre_lambert_smith_wr,KeAndre Lambert-Smith,keandre lambert smith,WR,LAC,rostered,False,T:p-2,2026-08-02T20:51:51
+league_of_fantasy,malik_washington_wr,Malik Washington,malik washington,WR,MIA,rostered,False,T:p-2,2026-08-02T20:51:51
+league_of_fantasy,nico_collins_wr,Nico Collins,nico collins,WR,HOU,rostered,False,T:p-2,2026-08-02T20:51:51
+league_of_fantasy,brock_purdy_qb,Brock Purdy,brock purdy,QB,SF,rostered,False,The Bandits,2026-08-02T20:51:51
+league_of_fantasy,joe_burrow_qb,Joe Burrow,joe burrow,QB,CIN,rostered,False,The Bandits,2026-08-02T20:51:51
+league_of_fantasy,shedeur_sanders_qb,Shedeur Sanders,shedeur sanders,QB,CLE,rostered,False,The Bandits,2026-08-02T20:51:51
+league_of_fantasy,dameon_pierce_rb,Dameon Pierce,dameon pierce,RB,PHI,rostered,False,The Bandits,2026-08-02T20:51:51
+league_of_fantasy,dylan_sampson_rb,Dylan Sampson,dylan sampson,RB,CLE,rostered,False,The Bandits,2026-08-02T20:51:51
+league_of_fantasy,rachaad_white_rb,Rachaad White,rachaad white,RB,WAS,rostered,False,The Bandits,2026-08-02T20:51:51
+league_of_fantasy,rasheen_ali_rb,Rasheen Ali,rasheen ali,RB,BAL,rostered,False,The Bandits,2026-08-02T20:51:51
+league_of_fantasy,oronde_gadsden_te,Oronde Gadsden II,oronde gadsden,TE,LAC,rostered,False,The Bandits,2026-08-02T20:51:51
+league_of_fantasy,travis_kelce_te,Travis Kelce,travis kelce,TE,KC,rostered,False,The Bandits,2026-08-02T20:51:51
+league_of_fantasy,ainias_smith_wr,Ainias Smith,ainias smith,WR,CAR,rostered,False,The Bandits,2026-08-02T20:51:51
+league_of_fantasy,isaiah_bond_wr,Isaiah Bond,isaiah bond,WR,CLE,rostered,False,The Bandits,2026-08-02T20:51:51
+league_of_fantasy,ja_lynn_polk_wr,Ja'Lynn Polk,ja lynn polk,WR,NO,rostered,False,The Bandits,2026-08-02T20:51:51
+league_of_fantasy,jalen_tolbert_wr,Jalen Tolbert,jalen tolbert,WR,MIA,rostered,False,The Bandits,2026-08-02T20:51:51
+league_of_fantasy,jonathan_mingo_wr,Jonathan Mingo,jonathan mingo,WR,DAL,rostered,False,The Bandits,2026-08-02T20:51:51
+league_of_fantasy,kavontae_turpin_wr,KaVontae Turpin,kavontae turpin,WR,DAL,rostered,False,The Bandits,2026-08-02T20:51:51
+league_of_fantasy,tetairoa_mcmillan_wr,Tetairoa McMillan,tetairoa mcmillan,WR,CAR,rostered,False,The Bandits,2026-08-02T20:51:51
+league_of_fantasy,tre_tucker_wr,Tre Tucker,tre tucker,WR,LV,rostered,False,The Bandits,2026-08-02T20:51:51
+league_of_fantasy,wan_dale_robinson_wr,Wan'Dale Robinson,wan dale robinson,WR,TEN,rostered,False,The Bandits,2026-08-02T20:51:51
+league_of_fantasy,zay_flowers_wr,Zay Flowers,zay flowers,WR,BAL,rostered,False,The Bandits,2026-08-02T20:51:51
+league_of_fantasy,bo_nix_qb,Bo Nix,bo nix,QB,DEN,rostered,False,The Dogs,2026-08-02T20:51:51
+league_of_fantasy,daniel_jones_qb,Daniel Jones,daniel jones,QB,IND,rostered,False,The Dogs,2026-08-02T20:51:51
+league_of_fantasy,cam_skattebo_rb,Cam Skattebo,cam skattebo,RB,NYG,rostered,False,The Dogs,2026-08-02T20:51:51
+league_of_fantasy,omarion_hampton_rb,Omarion Hampton,omarion hampton,RB,LAC,rostered,False,The Dogs,2026-08-02T20:51:51
+league_of_fantasy,rj_harvey_rb,RJ Harvey,rj harvey,RB,DEN,rostered,False,The Dogs,2026-08-02T20:51:51
+league_of_fantasy,rico_dowdle_rb,Rico Dowdle,rico dowdle,RB,PIT,rostered,False,The Dogs,2026-08-02T20:51:51
+league_of_fantasy,roschon_johnson_rb,Roschon Johnson,roschon johnson,RB,CHI,rostered,False,The Dogs,2026-08-02T20:51:51
+league_of_fantasy,tahj_brooks_rb,Tahj Brooks,tahj brooks,RB,CIN,rostered,False,The Dogs,2026-08-02T20:51:51
+league_of_fantasy,treveyon_henderson_rb,TreVeyon Henderson,treveyon henderson,RB,NE,rostered,False,The Dogs,2026-08-02T20:51:51
+league_of_fantasy,tyjae_spears_rb,Tyjae Spears,tyjae spears,RB,TEN,rostered,False,The Dogs,2026-08-02T20:51:51
+league_of_fantasy,chig_okonkwo_te,Chig Okonkwo,chig okonkwo,TE,WAS,rostered,False,The Dogs,2026-08-02T20:51:51
+league_of_fantasy,dalton_kincaid_te,Dalton Kincaid,dalton kincaid,TE,BUF,rostered,False,The Dogs,2026-08-02T20:51:51
+league_of_fantasy,mason_taylor_te,Mason Taylor,mason taylor,TE,NYJ,rostered,False,The Dogs,2026-08-02T20:51:51
+league_of_fantasy,terrance_ferguson_te,Terrance Ferguson,terrance ferguson,TE,LAR,rostered,False,The Dogs,2026-08-02T20:51:51
+league_of_fantasy,adonai_mitchell_wr,Adonai Mitchell,adonai mitchell,WR,NYJ,rostered,False,The Dogs,2026-08-02T20:51:51
+league_of_fantasy,cedric_tillman_wr,Cedric Tillman,cedric tillman,WR,CLE,rostered,False,The Dogs,2026-08-02T20:51:51
+league_of_fantasy,chris_godwin_wr,Chris Godwin Jr.,chris godwin,WR,TB,rostered,False,The Dogs,2026-08-02T20:51:51
+league_of_fantasy,elic_ayomanor_wr,Elic Ayomanor,elic ayomanor,WR,TEN,rostered,False,The Dogs,2026-08-02T20:51:51
+league_of_fantasy,jalen_royals_wr,Jalen Royals,jalen royals,WR,KC,rostered,False,The Dogs,2026-08-02T20:51:51
+league_of_fantasy,kyle_williams_wr,Kyle Williams,kyle williams,WR,NE,rostered,False,The Dogs,2026-08-02T20:51:51
+league_of_fantasy,marvin_mims_wr,Marvin Mims Jr.,marvin mims,WR,DEN,rostered,False,The Dogs,2026-08-02T20:51:51
+league_of_fantasy,olamide_zaccheaus_wr,Olamide Zaccheaus,olamide zaccheaus,WR,ATL,rostered,False,The Dogs,2026-08-02T20:51:51
+league_of_fantasy,ricky_pearsall_wr,Ricky Pearsall,ricky pearsall,WR,SF,rostered,False,The Dogs,2026-08-02T20:51:51
+league_of_fantasy,rome_odunze_wr,Rome Odunze,rome odunze,WR,CHI,rostered,False,The Dogs,2026-08-02T20:51:51
+league_of_fantasy,tre_harris_wr,Tre' Harris,tre harris,WR,LAC,rostered,False,The Dogs,2026-08-02T20:51:51
+league_of_fantasy,j_j_mccarthy_qb,J.J. McCarthy,j j mccarthy,QB,MIN,rostered,False,The Easies,2026-08-02T20:51:51
+league_of_fantasy,dj_giddens_rb,DJ Giddens,dj giddens,RB,IND,rostered,False,The Easies,2026-08-02T20:51:51
+league_of_fantasy,isiah_pacheco_rb,Isiah Pacheco,isiah pacheco,RB,DET,rostered,False,The Easies,2026-08-02T20:51:51
+league_of_fantasy,jahmyr_gibbs_rb,Jahmyr Gibbs,jahmyr gibbs,RB,DET,rostered,False,The Easies,2026-08-02T20:51:51
+league_of_fantasy,ollie_gordon_rb,Ollie Gordon II,ollie gordon,RB,MIA,rostered,False,The Easies,2026-08-02T20:51:51
+league_of_fantasy,phil_mafah_rb,Phil Mafah,phil mafah,RB,DAL,rostered,False,The Easies,2026-08-02T20:51:51
+league_of_fantasy,ben_sinnott_te,Ben Sinnott,ben sinnott,TE,WAS,rostered,False,The Easies,2026-08-02T20:51:51
+league_of_fantasy,cade_stover_te,Cade Stover,cade stover,TE,HOU,rostered,False,The Easies,2026-08-02T20:51:51
+league_of_fantasy,colston_loveland_te,Colston Loveland,colston loveland,TE,CHI,rostered,False,The Easies,2026-08-02T20:51:51
+league_of_fantasy,jayden_higgins_wr,Jayden Higgins,jayden higgins,WR,HOU,rostered,False,The Easies,2026-08-02T20:51:51
+league_of_fantasy,jayden_reed_wr,Jayden Reed,jayden reed,WR,GB,rostered,False,The Easies,2026-08-02T20:51:51
+league_of_fantasy,jaylin_noel_wr,Jaylin Noel,jaylin noel,WR,HOU,rostered,False,The Easies,2026-08-02T20:51:51
+league_of_fantasy,jordan_addison_wr,Jordan Addison,jordan addison,WR,MIN,rostered,False,The Easies,2026-08-02T20:51:51
+league_of_fantasy,luke_mccaffrey_wr,Luke McCaffrey,luke mccaffrey,WR,WAS,rostered,False,The Easies,2026-08-02T20:51:51
+league_of_fantasy,pat_bryant_wr,Pat Bryant,pat bryant,WR,DEN,rostered,False,The Easies,2026-08-02T20:51:51
+league_of_fantasy,puka_nacua_wr,Puka Nacua,puka nacua,WR,LAR,rostered,False,The Easies,2026-08-02T20:51:51
+league_of_fantasy,savion_williams_wr,Savion Williams,savion williams,WR,GB,rostered,False,The Easies,2026-08-02T20:51:51
+league_of_fantasy,tory_horton_wr,Tory Horton,tory horton,WR,SEA,rostered,False,The Easies,2026-08-02T20:51:51
+league_of_fantasy,c_j_stroud_qb,C.J. Stroud,c j stroud,QB,HOU,rostered,False,The Macho Manager,2026-08-02T20:51:51
+league_of_fantasy,stetson_bennett_qb,Stetson Bennett IV,stetson bennett,QB,LAR,rostered,False,The Macho Manager,2026-08-02T20:51:51
+league_of_fantasy,trevor_lawrence_qb,Trevor Lawrence,trevor lawrence,QB,JAX,rostered,False,The Macho Manager,2026-08-02T20:51:51
+league_of_fantasy,antonio_gibson_rb,Antonio Gibson,antonio gibson,RB,FA,rostered,False,The Macho Manager,2026-08-02T20:51:51
+league_of_fantasy,bucky_irving_rb,Bucky Irving,bucky irving,RB,TB,rostered,False,The Macho Manager,2026-08-02T20:51:51
+league_of_fantasy,chuba_hubbard_rb,Chuba Hubbard,chuba hubbard,RB,CAR,rostered,False,The Macho Manager,2026-08-02T20:51:51
+league_of_fantasy,cody_schrader_rb,Cody Schrader,cody schrader,RB,DEN,rostered,False,The Macho Manager,2026-08-02T20:51:51
+league_of_fantasy,isaiah_davis_rb,Isaiah Davis,isaiah davis,RB,NYJ,rostered,False,The Macho Manager,2026-08-02T20:51:51
+league_of_fantasy,kaleb_johnson_rb,Kaleb Johnson,kaleb johnson,RB,PIT,rostered,False,The Macho Manager,2026-08-02T20:51:51
+league_of_fantasy,will_shipley_rb,Will Shipley,will shipley,RB,PHI,rostered,False,The Macho Manager,2026-08-02T20:51:51
+league_of_fantasy,woody_marks_rb,Woody Marks,woody marks,RB,HOU,rostered,False,The Macho Manager,2026-08-02T20:51:51
+league_of_fantasy,evan_engram_te,Evan Engram,evan engram,TE,DEN,rostered,False,The Macho Manager,2026-08-02T20:51:51
+league_of_fantasy,brian_thomas_wr,Brian Thomas Jr.,brian thomas,WR,JAX,rostered,False,The Macho Manager,2026-08-02T20:51:51
+league_of_fantasy,jaxon_smith_njigba_wr,Jaxon Smith-Njigba,jaxon smith njigba,WR,SEA,rostered,False,The Macho Manager,2026-08-02T20:51:51
+league_of_fantasy,jimmy_horn_wr,Jimmy Horn Jr.,jimmy horn,WR,CAR,rostered,False,The Macho Manager,2026-08-02T20:51:51
+league_of_fantasy,khalil_shakir_wr,Khalil Shakir,khalil shakir,WR,BUF,rostered,False,The Macho Manager,2026-08-02T20:51:51

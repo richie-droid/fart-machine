@@ -1,0 +1,260 @@
+league_id,fantasy_team,player_name,normalized_name,position_raw,position,nfl_team,real_salary,source,source_file,imported_at,player_id,match_status
+league_of_fantasy,Running Bocks,Lamar Jackson,lamar jackson,QB,QB,BAL,50.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,lamar_jackson_qb,exact_name_position
+league_of_fantasy,T:p-2,Jonathan Taylor,jonathan taylor,RB,RB,IND,27.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jonathan_taylor_rb,exact_name_position
+league_of_fantasy,Rich’s Stinky Britches,Baker Mayfield,baker mayfield,QB,QB,TB,24.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,baker_mayfield_qb,exact_name_position
+league_of_fantasy,T:p-2,CeeDee Lamb,ceedee lamb,WR,WR,DAL,21.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,ceedee_lamb_wr,exact_name_position
+league_of_fantasy,Rich’s Stinky Britches,Ja'Marr Chase,ja marr chase,WR,WR,CIN,20.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,ja_marr_chase_wr,exact_name_position
+league_of_fantasy,The Macho Manager,Trevor Lawrence,trevor lawrence,QB,QB,JAX,19.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,trevor_lawrence_qb,exact_name_position
+league_of_fantasy,The Bandits,Travis Kelce,travis kelce,TE,TE,KC,19.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,travis_kelce_te,exact_name_position
+league_of_fantasy,Rich’s Stinky Britches,Kyler Murray,kyler murray,QB,QB,MIN,19.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,kyler_murray_qb,exact_name_position
+league_of_fantasy,Clinsanity,Travis Etienne Jr.,travis etienne,RB,RB,NO,18.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,travis_etienne_rb,exact_name_position
+league_of_fantasy,T:p-2,Courtland Sutton,courtland sutton,WR,WR,DEN,18.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,courtland_sutton_wr,exact_name_position
+league_of_fantasy,The Dogs,Chris Godwin Jr.,chris godwin,WR,WR,TB,18.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,chris_godwin_wr,exact_name_position
+league_of_fantasy,Running Bocks,Ashton Jeanty,ashton jeanty,RB,RB,LV,17.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,ashton_jeanty_rb,exact_name_position
+league_of_fantasy,Clinsanity,Bijan Robinson,bijan robinson,RB,RB,ATL,16.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,bijan_robinson_rb,exact_name_position
+league_of_fantasy,Lasso Special,Jakobi Meyers,jakobi meyers,WR,WR,JAX,16.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jakobi_meyers_wr,exact_name_position
+league_of_fantasy,American RC,Travis Hunter,travis hunter,"WR,CB",WR,JAX,16.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,travis_hunter_wr,exact_name_position
+league_of_fantasy,The Macho Manager,Evan Engram,evan engram,TE,TE,DEN,16.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,evan_engram_te,exact_name_position
+league_of_fantasy,The Easies,Jahmyr Gibbs,jahmyr gibbs,RB,RB,DET,15.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jahmyr_gibbs_rb,exact_name_position
+league_of_fantasy,The Macho Manager,Jaxon Smith-Njigba,jaxon smith njigba,WR,WR,SEA,15.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jaxon_smith_njigba_wr,exact_name_position
+league_of_fantasy,The Dogs,Omarion Hampton,omarion hampton,RB,RB,LAC,15.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,omarion_hampton_rb,exact_name_position
+league_of_fantasy,Danasty,Drake London,drake london,WR,WR,ATL,15.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,drake_london_wr,exact_name_position
+league_of_fantasy,Free Mason,Breece Hall,breece hall,RB,RB,NYJ,15.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,breece_hall_rb,exact_name_position
+league_of_fantasy,Clinsanity,DeVonta Smith,devonta smith,WR,WR,PHI,15.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,devonta_smith_wr,exact_name_position
+league_of_fantasy,The Bandits,Joe Burrow,joe burrow,QB,QB,CIN,15.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,joe_burrow_qb,exact_name_position
+league_of_fantasy,American RC,Marvin Harrison Jr.,marvin harrison,WR,WR,ARI,15.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,marvin_harrison_wr,exact_name_position
+league_of_fantasy,Rev. Bobby Buckets,Darnell Mooney,darnell mooney,WR,WR,NYG,15.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,darnell_mooney_wr,exact_name_position
+league_of_fantasy,The Bandits,Tetairoa McMillan,tetairoa mcmillan,WR,WR,CAR,14.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,tetairoa_mcmillan_wr,exact_name_position
+league_of_fantasy,Rev. Bobby Buckets,Malik Nabers,malik nabers,WR,WR,NYG,13.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,malik_nabers_wr,exact_name_position
+league_of_fantasy,Free Mason,Jaylen Waddle,jaylen waddle,WR,WR,DEN,13.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jaylen_waddle_wr,exact_name_position
+league_of_fantasy,The Dogs,TreVeyon Henderson,treveyon henderson,RB,RB,NE,13.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,treveyon_henderson_rb,exact_name_position
+league_of_fantasy,Danasty,Jameson Williams,jameson williams,WR,WR,DET,13.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jameson_williams_wr,exact_name_position
+league_of_fantasy,The Easies,Jordan Addison,jordan addison,WR,WR,MIN,13.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jordan_addison_wr,exact_name_position
+league_of_fantasy,Rich’s Stinky Britches,Justin Jefferson,justin jefferson,WR,WR,MIN,11.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,justin_jefferson_wr,exact_name_position
+league_of_fantasy,Clinsanity,Kenneth Walker III,kenneth walker,RB,RB,KC,11.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,kenneth_walker_rb,exact_name_position
+league_of_fantasy,Danasty,Garrett Wilson,garrett wilson,WR,WR,NYJ,11.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,garrett_wilson_wr,exact_name_position
+league_of_fantasy,Running Bocks,Emeka Egbuka,emeka egbuka,WR,WR,TB,11.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,emeka_egbuka_wr,exact_name_position
+league_of_fantasy,Danasty,Tee Higgins,tee higgins,WR,WR,CIN,11.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,tee_higgins_wr,exact_name_position
+league_of_fantasy,The Dogs,Rome Odunze,rome odunze,WR,WR,CHI,11.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,rome_odunze_wr,exact_name_position
+league_of_fantasy,American RC,Caleb Williams,caleb williams,QB,QB,CHI,11.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,caleb_williams_qb,exact_name_position
+league_of_fantasy,The Bandits,Brock Purdy,brock purdy,QB,QB,SF,11.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,brock_purdy_qb,exact_name_position
+league_of_fantasy,American RC,Zach Charbonnet,zach charbonnet,RB,RB,SEA,11.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,zach_charbonnet_rb,exact_name_position
+league_of_fantasy,Rev. Bobby Buckets,Rashod Bateman,rashod bateman,WR,WR,BAL,11.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,rashod_bateman_wr,exact_name_position
+league_of_fantasy,T:p-2,Chris Olave,chris olave,WR,WR,NO,10.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,chris_olave_wr,exact_name_position
+league_of_fantasy,The Bandits,Zay Flowers,zay flowers,WR,WR,BAL,10.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,zay_flowers_wr,exact_name_position
+league_of_fantasy,Pilsners Of Azkaban,Jayden Daniels,jayden daniels,QB,QB,WAS,10.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jayden_daniels_qb,exact_name_position
+league_of_fantasy,The Dogs,RJ Harvey,rj harvey,RB,RB,DEN,10.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,rj_harvey_rb,exact_name_position
+league_of_fantasy,Lasso Special,Jonathon Brooks,jonathon brooks,RB,RB,CAR,10.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jonathon_brooks_rb,exact_name_position
+league_of_fantasy,Free Mason,Jordan Mason,jordan mason,RB,RB,MIN,10.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jordan_mason_rb,exact_name_position
+league_of_fantasy,Pilsners Of Azkaban,Tua Tagovailoa,tua tagovailoa,QB,QB,ATL,10.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,tua_tagovailoa_qb,exact_name_position
+league_of_fantasy,Running Bocks,Quinshon Judkins,quinshon judkins,RB,RB,CLE,9.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,quinshon_judkins_rb,exact_name_position
+league_of_fantasy,Lasso Special,Xavier Worthy,xavier worthy,WR,WR,KC,9.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,xavier_worthy_wr,exact_name_position
+league_of_fantasy,Danasty,Brock Bowers,brock bowers,TE,TE,LV,8.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,brock_bowers_te,exact_name_position
+league_of_fantasy,Running Bocks,George Pickens,george pickens,WR,WR,DAL,8.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,george_pickens_wr,exact_name_position
+league_of_fantasy,Rev. Bobby Buckets,Tyler Warren,tyler warren,TE,TE,IND,8.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,tyler_warren_te,exact_name_position
+league_of_fantasy,The Macho Manager,Brian Thomas Jr.,brian thomas,WR,WR,JAX,8.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,brian_thomas_wr,exact_name_position
+league_of_fantasy,The Dogs,Rico Dowdle,rico dowdle,RB,RB,PIT,8.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,rico_dowdle_rb,exact_name_position
+league_of_fantasy,The Dogs,Dalton Kincaid,dalton kincaid,TE,TE,BUF,8.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,dalton_kincaid_te,exact_name_position
+league_of_fantasy,Lasso Special,Matthew Golden,matthew golden,WR,WR,GB,8.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,matthew_golden_wr,exact_name_position
+league_of_fantasy,Running Bocks,Bryce Young,bryce young,QB,QB,CAR,8.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,bryce_young_qb,exact_name_position
+league_of_fantasy,Rev. Bobby Buckets,Brandon Aiyuk,brandon aiyuk,WR,WR,SF,8.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,brandon_aiyuk_wr,exact_name_position
+league_of_fantasy,Running Bocks,Justin Fields,justin fields,QB,QB,KC,8.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,justin_fields_qb,exact_name_position
+league_of_fantasy,Running Bocks,De'Von Achane,de von achane,RB,RB,MIA,7.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,de_von_achane_rb,exact_name_position
+league_of_fantasy,American RC,Ladd McConkey,ladd mcconkey,WR,WR,LAC,7.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,ladd_mcconkey_wr,exact_name_position
+league_of_fantasy,Pilsners Of Azkaban,Michael Pittman Jr.,michael pittman,WR,WR,PIT,7.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,michael_pittman_wr,exact_name_position
+league_of_fantasy,The Dogs,Chig Okonkwo,chig okonkwo,TE,TE,WAS,7.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,chig_okonkwo_te,exact_name_position
+league_of_fantasy,Running Bocks,Trey Benson,trey benson,RB,RB,ARI,7.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,trey_benson_rb,exact_name_position
+league_of_fantasy,The Macho Manager,Kaleb Johnson,kaleb johnson,RB,RB,PIT,7.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,kaleb_johnson_rb,exact_name_position
+league_of_fantasy,The Bandits,Dameon Pierce,dameon pierce,RB,RB,PHI,7.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,dameon_pierce_rb,exact_name_position
+league_of_fantasy,The Dogs,Roschon Johnson,roschon johnson,RB,RB,CHI,7.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,roschon_johnson_rb,exact_name_position
+league_of_fantasy,Danasty,James Cook III,james cook,RB,RB,BUF,6.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,james_cook_rb,exact_name_position
+league_of_fantasy,Danasty,Luther Burden III,luther burden,WR,WR,CHI,6.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,luther_burden_wr,exact_name_position
+league_of_fantasy,Free Mason,Jalen Hurts,jalen hurts,QB,QB,PHI,6.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jalen_hurts_qb,exact_name_position
+league_of_fantasy,T:p-2,Justin Herbert,justin herbert,QB,QB,LAC,6.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,justin_herbert_qb,exact_name_position
+league_of_fantasy,Danasty,Jared Goff,jared goff,QB,QB,DET,6.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jared_goff_qb,exact_name_position
+league_of_fantasy,Lasso Special,Jordan Love,jordan love,QB,QB,GB,6.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jordan_love_qb,exact_name_position
+league_of_fantasy,Pilsners Of Azkaban,Chris Rodriguez Jr.,chris rodriguez,RB,RB,JAX,6.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,chris_rodriguez_rb,exact_name_position
+league_of_fantasy,Rich’s Stinky Britches,Brian Robinson Jr.,brian robinson,RB,RB,ATL,6.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,brian_robinson_rb,exact_name_position
+league_of_fantasy,The Macho Manager,C.J. Stroud,c j stroud,QB,QB,HOU,6.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,c_j_stroud_qb,exact_name_position
+league_of_fantasy,Rich’s Stinky Britches,Keon Coleman,keon coleman,WR,WR,BUF,6.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,keon_coleman_wr,exact_name_position
+league_of_fantasy,The Dogs,Marvin Mims Jr.,marvin mims,WR,WR,DEN,6.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,marvin_mims_wr,exact_name_position
+league_of_fantasy,T:p-2,Cole Kmet,cole kmet,TE,TE,CHI,6.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,cole_kmet_te,exact_name_position
+league_of_fantasy,Running Bocks,Jonnu Smith,jonnu smith,TE,TE,,6.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jonnu_smith_te,exact_name_position
+league_of_fantasy,T:p-2,Gabe Davis,gabe davis,WR,WR,,6.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,gabe_davis_wr,exact_name_position
+league_of_fantasy,The Macho Manager,Antonio Gibson,antonio gibson,RB,RB,,6.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,antonio_gibson_rb,exact_name_position
+league_of_fantasy,Clinsanity,Amon-Ra St. Brown,amon ra st brown,WR,WR,DET,5.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,amon_ra_st_brown_wr,exact_name_position
+league_of_fantasy,T:p-2,Nico Collins,nico collins,WR,WR,HOU,5.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,nico_collins_wr,exact_name_position
+league_of_fantasy,Free Mason,Christian Watson,christian watson,WR,WR,GB,5.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,christian_watson_wr,exact_name_position
+league_of_fantasy,The Macho Manager,Chuba Hubbard,chuba hubbard,RB,RB,CAR,5.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,chuba_hubbard_rb,exact_name_position
+league_of_fantasy,T:p-2,Alec Pierce,alec pierce,WR,WR,IND,5.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,alec_pierce_wr,exact_name_position
+league_of_fantasy,T:p-2,Rhamondre Stevenson,rhamondre stevenson,RB,RB,NE,5.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,rhamondre_stevenson_rb,exact_name_position
+league_of_fantasy,The Dogs,Ricky Pearsall,ricky pearsall,WR,WR,SF,5.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,ricky_pearsall_wr,exact_name_position
+league_of_fantasy,Running Bocks,Blake Corum,blake corum,RB,RB,LAR,5.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,blake_corum_rb,exact_name_position
+league_of_fantasy,Rich’s Stinky Britches,Jacory Croskey-Merritt,jacory croskey merritt,RB,RB,WAS,5.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jacory_croskey_merritt_rb,exact_name_position
+league_of_fantasy,Rev. Bobby Buckets,Kendre Miller,kendre miller,RB,RB,NO,5.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,kendre_miller_rb,exact_name_position
+league_of_fantasy,Rev. Bobby Buckets,Pat Freiermuth,pat freiermuth,TE,TE,PIT,5.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,pat_freiermuth_te,exact_name_position
+league_of_fantasy,The Easies,Puka Nacua,puka nacua,WR,WR,LAR,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,puka_nacua_wr,exact_name_position
+league_of_fantasy,Rich’s Stinky Britches,Chase Brown,chase brown,RB,RB,CIN,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,chase_brown_rb,exact_name_position
+league_of_fantasy,Clinsanity,Trey McBride,trey mcbride,TE,TE,ARI,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,trey_mcbride_te,exact_name_position
+league_of_fantasy,Running Bocks,Rashee Rice,rashee rice,WR,WR,KC,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,rashee_rice_wr,exact_name_position
+league_of_fantasy,T:p-2,Kyren Williams,kyren williams,RB,RB,LAR,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,kyren_williams_rb,exact_name_position
+league_of_fantasy,The Dogs,Cam Skattebo,cam skattebo,RB,RB,NYG,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,cam_skattebo_rb,exact_name_position
+league_of_fantasy,The Easies,Colston Loveland,colston loveland,TE,TE,CHI,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,colston_loveland_te,exact_name_position
+league_of_fantasy,American RC,Bhayshul Tuten,bhayshul tuten,RB,RB,JAX,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,bhayshul_tuten_rb,exact_name_position
+league_of_fantasy,Danasty,Jaylen Warren,jaylen warren,RB,RB,PIT,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jaylen_warren_rb,exact_name_position
+league_of_fantasy,Running Bocks,Tucker Kraft,tucker kraft,TE,TE,GB,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,tucker_kraft_te,exact_name_position
+league_of_fantasy,Rich’s Stinky Britches,Sam LaPorta,sam laporta,TE,TE,DET,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,sam_laporta_te,exact_name_position
+league_of_fantasy,Running Bocks,Michael Wilson,michael wilson,WR,WR,ARI,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,michael_wilson_wr,exact_name_position
+league_of_fantasy,Clinsanity,Jaxson Dart,jaxson dart,QB,QB,NYG,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jaxson_dart_qb,exact_name_position
+league_of_fantasy,The Bandits,Wan'Dale Robinson,wan dale robinson,WR,WR,TEN,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,wan_dale_robinson_wr,exact_name_position
+league_of_fantasy,The Bandits,Rachaad White,rachaad white,RB,RB,WAS,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,rachaad_white_rb,exact_name_position
+league_of_fantasy,Lasso Special,Jake Ferguson,jake ferguson,TE,TE,DAL,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jake_ferguson_te,exact_name_position
+league_of_fantasy,The Easies,Jayden Reed,jayden reed,WR,WR,GB,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jayden_reed_wr,exact_name_position
+league_of_fantasy,Pilsners Of Azkaban,Josh Downs,josh downs,WR,WR,IND,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,josh_downs_wr,exact_name_position
+league_of_fantasy,Danasty,Isaiah Likely,isaiah likely,TE,TE,NYG,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,isaiah_likely_te,exact_name_position
+league_of_fantasy,Free Mason,Romeo Doubs,romeo doubs,WR,WR,NE,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,romeo_doubs_wr,exact_name_position
+league_of_fantasy,The Easies,Jayden Higgins,jayden higgins,WR,WR,HOU,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jayden_higgins_wr,exact_name_position
+league_of_fantasy,The Macho Manager,Khalil Shakir,khalil shakir,WR,WR,BUF,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,khalil_shakir_wr,exact_name_position
+league_of_fantasy,Lasso Special,Tyler Allgeier,tyler allgeier,RB,RB,ARI,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,tyler_allgeier_rb,exact_name_position
+league_of_fantasy,T:p-2,Brenton Strange,brenton strange,TE,TE,JAX,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,brenton_strange_te,exact_name_position
+league_of_fantasy,The Dogs,Tyjae Spears,tyjae spears,RB,RB,TEN,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,tyjae_spears_rb,exact_name_position
+league_of_fantasy,T:p-2,Keaton Mitchell,keaton mitchell,RB,RB,LAC,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,keaton_mitchell_rb,exact_name_position
+league_of_fantasy,The Easies,Isiah Pacheco,isiah pacheco,RB,RB,DET,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,isiah_pacheco_rb,exact_name_position
+league_of_fantasy,The Bandits,Dylan Sampson,dylan sampson,RB,RB,CLE,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,dylan_sampson_rb,exact_name_position
+league_of_fantasy,Rev. Bobby Buckets,Tank Bigsby,tank bigsby,RB,RB,PHI,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,tank_bigsby_rb,exact_name_position
+league_of_fantasy,Lasso Special,Cam Ward,cam ward,QB,QB,TEN,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,cam_ward_qb,exact_name_position
+league_of_fantasy,The Dogs,Tre' Harris,tre harris,WR,WR,LAC,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,tre_harris_wr,exact_name_position
+league_of_fantasy,Clinsanity,Kayshon Boutte,kayshon boutte,WR,WR,NE,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,kayshon_boutte_wr,exact_name_position
+league_of_fantasy,The Bandits,Tre Tucker,tre tucker,WR,WR,LV,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,tre_tucker_wr,exact_name_position
+league_of_fantasy,Free Mason,Cade Otton,cade otton,TE,TE,TB,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,cade_otton_te,exact_name_position
+league_of_fantasy,Lasso Special,Isaac TeSlaa,isaac teslaa,WR,WR,DET,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,isaac_teslaa_wr,exact_name_position
+league_of_fantasy,Danasty,Emanuel Wilson,emanuel wilson,RB,RB,SEA,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,emanuel_wilson_rb,exact_name_position
+league_of_fantasy,Pilsners Of Azkaban,Tank Dell,tank dell,WR,WR,HOU,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,tank_dell_wr,exact_name_position
+league_of_fantasy,Rev. Bobby Buckets,Jaydon Blue,jaydon blue,RB,RB,DAL,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jaydon_blue_rb,exact_name_position
+league_of_fantasy,Pilsners Of Azkaban,Dontayvion Wicks,dontayvion wicks,WR,WR,PHI,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,dontayvion_wicks_wr,exact_name_position
+league_of_fantasy,The Easies,Jaylin Noel,jaylin noel,WR,WR,HOU,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jaylin_noel_wr,exact_name_position
+league_of_fantasy,The Dogs,Elic Ayomanor,elic ayomanor,WR,WR,TEN,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,elic_ayomanor_wr,exact_name_position
+league_of_fantasy,Lasso Special,Jack Bech,jack bech,WR,WR,LV,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jack_bech_wr,exact_name_position
+league_of_fantasy,The Dogs,Kyle Williams,kyle williams,WR,WR,NE,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,kyle_williams_wr,exact_name_position
+league_of_fantasy,Running Bocks,DeMario Douglas,demario douglas,WR,WR,NE,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,demario_douglas_wr,exact_name_position
+league_of_fantasy,Danasty,Michael Mayer,michael mayer,TE,TE,LV,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,michael_mayer_te,exact_name_position
+league_of_fantasy,The Bandits,Jalen Tolbert,jalen tolbert,WR,WR,MIA,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jalen_tolbert_wr,exact_name_position
+league_of_fantasy,Clinsanity,John Metchie III,john metchie,WR,WR,CAR,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,john_metchie_wr,exact_name_position
+league_of_fantasy,Lasso Special,Calvin Austin III,calvin austin,WR,WR,NYG,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,calvin_austin_wr,exact_name_position
+league_of_fantasy,American RC,MarShawn Lloyd,marshawn lloyd,RB,RB,GB,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,marshawn_lloyd_rb,exact_name_position
+league_of_fantasy,Running Bocks,Elijah Arroyo,elijah arroyo,TE,TE,SEA,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,elijah_arroyo_te,exact_name_position
+league_of_fantasy,Rev. Bobby Buckets,Andrei Iosivas,andrei iosivas,WR,WR,CIN,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,andrei_iosivas_wr,exact_name_position
+league_of_fantasy,The Easies,DJ Giddens,dj giddens,RB,RB,IND,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,dj_giddens_rb,exact_name_position
+league_of_fantasy,Clinsanity,Xavier Hutchinson,xavier hutchinson,WR,WR,HOU,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,xavier_hutchinson_wr,exact_name_position
+league_of_fantasy,The Dogs,Jalen Royals,jalen royals,WR,WR,KC,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jalen_royals_wr,exact_name_position
+league_of_fantasy,The Dogs,Cedric Tillman,cedric tillman,WR,WR,CLE,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,cedric_tillman_wr,exact_name_position
+league_of_fantasy,Running Bocks,Will Mallory,will mallory,TE,TE,IND,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,will_mallory_te,exact_name_position
+league_of_fantasy,The Bandits,Jonathan Mingo,jonathan mingo,WR,WR,DAL,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jonathan_mingo_wr,exact_name_position
+league_of_fantasy,The Macho Manager,Stetson Bennett IV,stetson bennett,QB,QB,LAR,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,stetson_bennett_qb,exact_name_position
+league_of_fantasy,T:p-2,Ronnie Bell,ronnie bell,WR,WR,NO,4.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,,not_in_player_master
+league_of_fantasy,The Macho Manager,Bucky Irving,bucky irving,RB,RB,TB,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,bucky_irving_rb,exact_name_position
+league_of_fantasy,Rev. Bobby Buckets,Drake Maye,drake maye,QB,QB,NE,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,drake_maye_qb,exact_name_position
+league_of_fantasy,Pilsners Of Azkaban,Harold Fannin Jr.,harold fannin,TE,TE,CLE,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,harold_fannin_te,exact_name_position
+league_of_fantasy,The Dogs,Bo Nix,bo nix,QB,QB,DEN,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,bo_nix_qb,exact_name_position
+league_of_fantasy,Lasso Special,Tyler Shough,tyler shough,QB,QB,NO,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,tyler_shough_qb,exact_name_position
+league_of_fantasy,The Macho Manager,Woody Marks,woody marks,RB,RB,HOU,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,woody_marks_rb,exact_name_position
+league_of_fantasy,Rev. Bobby Buckets,Jalen Coker,jalen coker,WR,WR,CAR,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jalen_coker_wr,exact_name_position
+league_of_fantasy,Pilsners Of Azkaban,Tyrone Tracy Jr.,tyrone tracy,RB,RB,NYG,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,tyrone_tracy_rb,exact_name_position
+league_of_fantasy,Rich’s Stinky Britches,Jauan Jennings,jauan jennings,WR,WR,MIN,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jauan_jennings_wr,exact_name_position
+league_of_fantasy,Rev. Bobby Buckets,Jalen McMillan,jalen mcmillan,WR,WR,TB,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jalen_mcmillan_wr,exact_name_position
+league_of_fantasy,Free Mason,Braelon Allen,braelon allen,RB,RB,NYJ,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,braelon_allen_rb,exact_name_position
+league_of_fantasy,The Dogs,Daniel Jones,daniel jones,QB,QB,IND,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,daniel_jones_qb,exact_name_position
+league_of_fantasy,Running Bocks,Ryan Flournoy,ryan flournoy,WR,WR,DAL,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,ryan_flournoy_wr,exact_name_position
+league_of_fantasy,Running Bocks,Kimani Vidal,kimani vidal,RB,RB,LAC,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,kimani_vidal_rb,exact_name_position
+league_of_fantasy,The Dogs,Adonai Mitchell,adonai mitchell,WR,WR,NYJ,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,adonai_mitchell_wr,exact_name_position
+league_of_fantasy,Pilsners Of Azkaban,Troy Franklin,troy franklin,WR,WR,DEN,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,troy_franklin_wr,exact_name_position
+league_of_fantasy,Danasty,Ray Davis,ray davis,RB,RB,BUF,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,ray_davis_rb,exact_name_position
+league_of_fantasy,Rev. Bobby Buckets,Sean Tucker,sean tucker,RB,RB,TB,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,sean_tucker_rb,exact_name_position
+league_of_fantasy,Rich’s Stinky Britches,Jaylen Wright,jaylen wright,RB,RB,MIA,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jaylen_wright_rb,exact_name_position
+league_of_fantasy,The Bandits,Shedeur Sanders,shedeur sanders,QB,QB,CLE,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,shedeur_sanders_qb,exact_name_position
+league_of_fantasy,Danasty,Michael Penix Jr.,michael penix,QB,QB,ATL,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,michael_penix_qb,exact_name_position
+league_of_fantasy,The Dogs,Mason Taylor,mason taylor,TE,TE,NYJ,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,mason_taylor_te,exact_name_position
+league_of_fantasy,The Easies,Pat Bryant,pat bryant,WR,WR,DEN,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,pat_bryant_wr,exact_name_position
+league_of_fantasy,The Easies,Tory Horton,tory horton,WR,WR,SEA,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,tory_horton_wr,exact_name_position
+league_of_fantasy,Pilsners Of Azkaban,Theo Johnson,theo johnson,TE,TE,NYG,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,theo_johnson_te,exact_name_position
+league_of_fantasy,The Easies,J.J. McCarthy,j j mccarthy,QB,QB,MIN,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,j_j_mccarthy_qb,exact_name_position
+league_of_fantasy,The Bandits,KaVontae Turpin,kavontae turpin,WR,WR,DAL,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,kavontae_turpin_wr,exact_name_position
+league_of_fantasy,Pilsners Of Azkaban,Jarquez Hunter,jarquez hunter,RB,RB,LAR,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jarquez_hunter_rb,exact_name_position
+league_of_fantasy,Rev. Bobby Buckets,Jordan James,jordan james,RB,RB,SF,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jordan_james_rb,exact_name_position
+league_of_fantasy,T:p-2,Malik Washington,malik washington,WR,WR,MIA,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,malik_washington_wr,exact_name_position
+league_of_fantasy,The Easies,Ollie Gordon II,ollie gordon,RB,RB,MIA,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,ollie_gordon_rb,exact_name_position
+league_of_fantasy,Free Mason,Devontez Walker,devontez walker,WR,WR,BAL,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,devontez_walker_wr,exact_name_position
+league_of_fantasy,Free Mason,Isaac Guerendo,isaac guerendo,RB,RB,SF,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,isaac_guerendo_rb,exact_name_position
+league_of_fantasy,American RC,Xavier Legette,xavier legette,WR,WR,CAR,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,xavier_legette_wr,exact_name_position
+league_of_fantasy,The Macho Manager,Isaiah Davis,isaiah davis,RB,RB,NYJ,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,isaiah_davis_rb,exact_name_position
+league_of_fantasy,American RC,Roman Wilson,roman wilson,WR,WR,PIT,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,roman_wilson_wr,exact_name_position
+league_of_fantasy,Lasso Special,Jordan Whittington,jordan whittington,WR,WR,LAR,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jordan_whittington_wr,exact_name_position
+league_of_fantasy,American RC,Jalen Milroe,jalen milroe,QB,QB,SEA,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jalen_milroe_qb,exact_name_position
+league_of_fantasy,The Bandits,Rasheen Ali,rasheen ali,RB,RB,BAL,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,rasheen_ali_rb,exact_name_position
+league_of_fantasy,Lasso Special,Trevor Etienne,trevor etienne,RB,RB,CAR,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,trevor_etienne_rb,exact_name_position
+league_of_fantasy,The Easies,Ben Sinnott,ben sinnott,TE,TE,WAS,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,ben_sinnott_te,exact_name_position
+league_of_fantasy,The Dogs,Tahj Brooks,tahj brooks,RB,RB,CIN,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,tahj_brooks_rb,exact_name_position
+league_of_fantasy,Lasso Special,Ja'Tavion Sanders,ja tavion sanders,TE,TE,CAR,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,ja_tavion_sanders_te,exact_name_position
+league_of_fantasy,The Easies,Luke McCaffrey,luke mccaffrey,WR,WR,WAS,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,luke_mccaffrey_wr,exact_name_position
+league_of_fantasy,Pilsners Of Azkaban,Spencer Rattler,spencer rattler,QB,QB,NO,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,spencer_rattler_qb,exact_name_position
+league_of_fantasy,Rev. Bobby Buckets,Sione Vaki,sione vaki,RB,RB,DET,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,sione_vaki_rb,exact_name_position
+league_of_fantasy,The Macho Manager,Will Shipley,will shipley,RB,RB,PHI,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,will_shipley_rb,exact_name_position
+league_of_fantasy,Rev. Bobby Buckets,Erick All Jr.,erick all,TE,TE,CIN,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,erick_all_te,exact_name_position
+league_of_fantasy,T:p-2,Keandre Lambert-Smith,keandre lambert smith,WR,WR,LAC,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,keandre_lambert_smith_wr,exact_name_position
+league_of_fantasy,American RC,Johnny Wilson,johnny wilson,WR,WR,PHI,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,johnny_wilson_wr,exact_name_position
+league_of_fantasy,The Easies,Cade Stover,cade stover,TE,TE,HOU,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,cade_stover_te,exact_name_position
+league_of_fantasy,T:p-2,Dylan Laube,dylan laube,RB,RB,LV,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,dylan_laube_rb,exact_name_position
+league_of_fantasy,Pilsners Of Azkaban,Zach Ertz,zach ertz,TE,TE,,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,zach_ertz_te,exact_name_position
+league_of_fantasy,Rev. Bobby Buckets,Jermaine Burton,jermaine burton,WR,WR,,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jermaine_burton_wr,exact_name_position
+league_of_fantasy,The Bandits,Ainias Smith,ainias smith,WR,WR,CAR,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,ainias_smith_wr,exact_name_position
+league_of_fantasy,The Bandits,Ja'Lynn Polk,ja lynn polk,WR,WR,,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,ja_lynn_polk_wr,exact_name_position
+league_of_fantasy,Pilsners Of Azkaban,Jamari Thrash,jamari thrash,WR,WR,CLE,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jamari_thrash_wr,exact_name_position
+league_of_fantasy,Free Mason,Javon Baker,javon baker,WR,WR,,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,javon_baker_wr,exact_name_position
+league_of_fantasy,The Macho Manager,Cody Schrader,cody schrader,RB,RB,DEN,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,cody_schrader_rb,exact_name_position
+league_of_fantasy,T:p-2,Brenden Rice,brenden rice,WR,WR,,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,,not_in_player_master
+league_of_fantasy,Free Mason,Jha'Quan Jackson,jha quan jackson,WR,WR,HOU,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,,not_in_player_master
+league_of_fantasy,Clinsanity,Casey Washington,casey washington,WR,WR,CAR,3.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,,not_in_player_master
+league_of_fantasy,Rich’s Stinky Britches,Parker Washington,parker washington,WR,WR,JAX,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,parker_washington_wr,exact_name_position
+league_of_fantasy,Danasty,Kyle Monangai,kyle monangai,RB,RB,CHI,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,kyle_monangai_rb,exact_name_position
+league_of_fantasy,The Bandits,Oronde Gadsden,oronde gadsden,TE,TE,LAC,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,oronde_gadsden_te,exact_name_position
+league_of_fantasy,The Dogs,Terrance Ferguson,terrance ferguson,TE,TE,LAR,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,terrance_ferguson_te,exact_name_position
+league_of_fantasy,Lasso Special,Gunnar Helm,gunnar helm,TE,TE,TEN,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,gunnar_helm_te,exact_name_position
+league_of_fantasy,Pilsners Of Azkaban,Chimere Dike,chimere dike,WR,WR,TEN,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,chimere_dike_wr,exact_name_position
+league_of_fantasy,Pilsners Of Azkaban,Devin Neal,devin neal,RB,RB,NO,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,devin_neal_rb,exact_name_position
+league_of_fantasy,American RC,Brashard Smith,brashard smith,RB,RB,KC,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,brashard_smith_rb,exact_name_position
+league_of_fantasy,Lasso Special,Jahan Dotson,jahan dotson,WR,WR,ATL,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jahan_dotson_wr,exact_name_position
+league_of_fantasy,The Dogs,Olamide Zaccheaus,olamide zaccheaus,WR,WR,ATL,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,olamide_zaccheaus_wr,exact_name_position
+league_of_fantasy,T:p-2,Dawson Knox,dawson knox,TE,TE,BUF,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,dawson_knox_te,exact_name_position
+league_of_fantasy,Rich’s Stinky Britches,LeQuint Allen Jr.,lequint allen,RB,RB,JAX,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,lequint_allen_rb,exact_name_position
+league_of_fantasy,Pilsners Of Azkaban,Demarcus Robinson,demarcus robinson,WR,WR,SF,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,demarcus_robinson_wr,exact_name_position
+league_of_fantasy,T:p-2,Kirk Cousins,kirk cousins,QB,QB,LV,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,kirk_cousins_qb,exact_name_position
+league_of_fantasy,The Easies,Savion Williams,savion williams,WR,WR,GB,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,savion_williams_wr,exact_name_position
+league_of_fantasy,The Bandits,Isaiah Bond,isaiah bond,WR,WR,CLE,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,isaiah_bond_wr,exact_name_position
+league_of_fantasy,Danasty,Tez Johnson,tez johnson,WR,WR,TB,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,tez_johnson_wr,exact_name_position
+league_of_fantasy,Pilsners Of Azkaban,Riley Leonard,riley leonard,QB,QB,IND,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,riley_leonard_qb,exact_name_position
+league_of_fantasy,Clinsanity,Konata Mumpfield,konata mumpfield,WR,WR,LAR,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,konata_mumpfield_wr,exact_name_position
+league_of_fantasy,Clinsanity,Will Howard,will howard,QB,QB,PIT,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,will_howard_qb,exact_name_position
+league_of_fantasy,Lasso Special,Arian Smith,arian smith,WR,WR,NYJ,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,arian_smith_wr,exact_name_position
+league_of_fantasy,Lasso Special,Dont'e Thornton Jr.,dont e thornton,WR,WR,LV,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,dont_e_thornton_wr,exact_name_position
+league_of_fantasy,Free Mason,Jaylin Lane,jaylin lane,WR,WR,WAS,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jaylin_lane_wr,exact_name_position
+league_of_fantasy,American RC,Damien Martinez,damien martinez,RB,RB,GB,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,damien_martinez_rb,exact_name_position
+league_of_fantasy,The Easies,Phil Mafah,phil mafah,RB,RB,DAL,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,phil_mafah_rb,exact_name_position
+league_of_fantasy,Lasso Special,Quinn Ewers,quinn ewers,QB,QB,MIA,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,quinn_ewers_qb,exact_name_position
+league_of_fantasy,Danasty,Raheim Sanders,raheim sanders,RB,RB,CLE,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,raheim_sanders_rb,exact_name_position
+league_of_fantasy,Danasty,Tai Felton,tai felton,WR,WR,MIN,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,tai_felton_wr,exact_name_position
+league_of_fantasy,Lasso Special,Luke Schoonmaker,luke schoonmaker,TE,TE,DAL,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,luke_schoonmaker_te,exact_name_position
+league_of_fantasy,Free Mason,Xavier Restrepo,xavier restrepo,WR,WR,TEN,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,xavier_restrepo_wr,exact_name_position
+league_of_fantasy,Clinsanity,LaJohntay Wester,lajohntay wester,WR,WR,BAL,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,lajohntay_wester_wr,exact_name_position
+league_of_fantasy,Rev. Bobby Buckets,Jordan Watkins,jordan watkins,WR,WR,SF,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jordan_watkins_wr,exact_name_position
+league_of_fantasy,Rich’s Stinky Britches,Beaux Collins,beaux collins,WR,WR,NYG,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,,not_in_player_master
+league_of_fantasy,The Macho Manager,Jimmy Horn Jr.,jimmy horn,WR,WR,CAR,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,jimmy_horn_wr,exact_name_position
+league_of_fantasy,Rich’s Stinky Britches,Kalel Mullings,kalel mullings,RB,RB,TEN,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,kalel_mullings_rb,exact_name_position
+league_of_fantasy,Rev. Bobby Buckets,Donovan Edwards,donovan edwards,RB,RB,MIA,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,donovan_edwards_rb,exact_name_position
+league_of_fantasy,Clinsanity,Dillon Gabriel,dillon gabriel,QB,QB,CLE,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,dillon_gabriel_qb,exact_name_position
+league_of_fantasy,Pilsners Of Azkaban,Brandin Cooks,brandin cooks,WR,WR,,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,brandin_cooks_wr,exact_name_position
+league_of_fantasy,Free Mason,Dee Eskridge,dee eskridge,WR,WR,,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,dee_eskridge_wr,exact_name_position
+league_of_fantasy,Rich’s Stinky Britches,Jamaal Pritchett,jamaal pritchett,WR,WR,NYJ,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,,not_in_player_master
+league_of_fantasy,Free Mason,Nick Nash,nick nash,WR,WR,WAS,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,nick_nash_wr,exact_name_position
+league_of_fantasy,T:p-2,Isaiah Neyor,isaiah neyor,WR,WR,GB,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,,not_in_player_master
+league_of_fantasy,The Macho Manager,Robbie Ouzts,robbie ouzts,RB,RB,SEA,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,,not_in_player_master
+league_of_fantasy,Clinsanity,Amar Johnson,amar johnson,RB,RB,LAC,2.00,League Tycoon,current_roster.csv,2026-08-02T20:51:51,,not_in_player_master
