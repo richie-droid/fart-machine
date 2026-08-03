@@ -13,6 +13,13 @@ roster upload.
 Projection and value columns may be present, but they are not used for Our
 Score. Sleeper remains the projection source.
 
+Two optional contract columns are retained when present:
+
+- `Real Salary`: current player salary
+- `Years`: contract years remaining
+
+Both appear on the dashboard's **My Team** tab.
+
 ## Availability rule
 
 - `Team = FA`: unrostered in League Tycoon
@@ -79,3 +86,10 @@ IMPORT_RK_ROSTER.cmd
 
 The local dashboard invokes the same validation and rebuild workflow from its
 **Replace current League Tycoon roster** panel.
+
+## My Team notes
+
+Editable notes are stored separately at
+`02_system/database/<league_id>/player_notes.csv`, keyed by stable player ID.
+Roster imports and source updates never overwrite this file. The hosted
+persistent database volume also preserves it across application redeploys.

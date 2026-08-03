@@ -4,8 +4,9 @@ Global data (player identity, raw external source data, product-level
 config) lives directly under DATABASE_DIR/ADMIN_DIR. Data whose content
 depends on a specific league's roster or scoring rules -- scored
 projections, crosswalk, rankings, EAV, league analysis, roster, Hot/Cold
-flags -- lives under a per-league subdirectory, named after the league's
-`league_id`. This mirrors the convention `ranking_snapshots/<league_id>/`
+flags, and My Team notes -- lives under a per-league subdirectory, named
+after the league's `league_id`. This mirrors the convention
+`ranking_snapshots/<league_id>/`
 and `01_input/rosters/<league_id>/` already used before this module existed.
 
 A league becomes visible to the system the moment a config file exists at

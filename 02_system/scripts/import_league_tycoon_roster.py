@@ -88,6 +88,19 @@ def parse_salary(value: object) -> str:
         return ""
 
 
+def parse_contract_years(value: object) -> str:
+    text = clean_text(value)
+    if not text:
+        return ""
+    try:
+        years = float(text)
+    except ValueError:
+        return ""
+    if years < 0:
+        return ""
+    return str(int(years)) if years.is_integer() else str(years)
+
+
 def canonical_position(value: object) -> str:
     tokens = [
         token
@@ -231,6 +244,11 @@ def main() -> int:
             "real_salary": (
                 export["Real Salary"].map(parse_salary)
                 if "Real Salary" in export.columns
+                else ""
+            ),
+            "contract_years_remaining": (
+                export["Years"].map(parse_contract_years)
+                if "Years" in export.columns
                 else ""
             ),
             "source": "League Tycoon",

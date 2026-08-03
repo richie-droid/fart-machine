@@ -109,6 +109,8 @@ BUILD_FART_RANKINGS.cmd my_other_league
 - FART rankings, rank-movement snapshots, League Analysis, EAV
 - Hot/Cold flags — a flag set while viewing one league does not appear
   under another, since it's scoped to that league's free-agent pool
+- My Team notes — editable notes are scoped to the configured
+  `user_fantasy_team` and persist independently of roster/source rebuilds
 
 ## 6. Troubleshooting
 

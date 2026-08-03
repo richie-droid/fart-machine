@@ -1,7 +1,7 @@
 """Streamlit dashboard for the Free Agent Rankings Table.
 
-Rankings and scores are computed by the pipeline and read-only here. Two
-exceptions, both persisted to per-league files under
+Rankings and scores are computed by the pipeline and read-only here. Three
+exceptions, all persisted to per-league files under
 `02_system/database/<league_id>/` that no pipeline script ever writes to,
 so they survive projection refreshes and hosted redeploys:
 
@@ -10,6 +10,8 @@ so they survive projection refreshes and hosted redeploys:
   overrides `build_eav.py`'s computed value for that player on every
   render, including after a recompute (`eav_overrides.csv`). Clearing the
   cell, or retyping the current computed value, reverts to computed.
+- "My Team" notes: free-form notes keyed by stable player ID
+  (`player_notes.csv`).
 """
 
 from __future__ import annotations
@@ -58,6 +60,8 @@ PLAYER_FLAG_VALUES = ("Hot", "Cold")
 # Restricted to the positions build_eav.py actually models -- K/DST have no
 # computed baseline to fall back to when an override is cleared.
 EAV_OVERRIDE_POSITIONS = {"QB", "RB", "WR", "TE"}
+
+MY_TEAM_RANKING_COLUMNS = ["player_id", "our_score", "boone_value"]
 
 
 def format_scoring_label(scoring_format: str) -> str:
@@ -254,6 +258,130 @@ def save_eav_overrides(overrides: pd.DataFrame, overrides_path: Path) -> None:
     finally:
         if temp_path.exists():
             temp_path.unlink()
+
+
+@st.cache_data(show_spinner=False)
+def load_player_notes(path_string: str, modified_at: float) -> pd.DataFrame:
+    """Load persistent per-league My Team notes keyed by player_id."""
+    del modified_at
+    path = Path(path_string)
+    if not path.exists():
+        return pd.DataFrame(columns=["player_id", "note"])
+    frame = pd.read_csv(path, dtype=str).fillna("")
+    if not {"player_id", "note"}.issubset(frame.columns):
+        return pd.DataFrame(columns=["player_id", "note"])
+    frame["player_id"] = frame["player_id"].str.strip()
+    frame["note"] = frame["note"].str.strip()
+    return frame[frame["player_id"].ne("")][["player_id", "note"]]
+
+
+def save_player_notes(notes: pd.DataFrame, notes_path: Path) -> None:
+    """Atomically save notes outside every pipeline-generated dataset."""
+    notes_path.parent.mkdir(parents=True, exist_ok=True)
+    handle = tempfile.NamedTemporaryFile(
+        mode="w",
+        encoding="utf-8",
+        newline="",
+        suffix=".tmp",
+        prefix="player_notes_",
+        dir=notes_path.parent,
+        delete=False,
+    )
+    temp_path = Path(handle.name)
+    try:
+        handle.close()
+        notes.to_csv(temp_path, index=False)
+        os.replace(temp_path, notes_path)
+    finally:
+        if temp_path.exists():
+            temp_path.unlink()
+
+
+@st.cache_data(show_spinner=False)
+def load_roster(path_string: str, modified_at: float) -> pd.DataFrame:
+    """Load a canonical per-league roster."""
+    del modified_at
+    return pd.read_csv(path_string, dtype=str).fillna("")
+
+
+@st.cache_data(show_spinner=False)
+def load_contract_year_fallback(
+    path_string: str,
+    modified_at: float,
+    fantasy_team: str,
+) -> pd.DataFrame:
+    """Read Years from the persisted source export for pre-migration rosters."""
+    del modified_at
+    path = Path(path_string)
+    if not path.exists():
+        return pd.DataFrame(columns=["player_name", "contract_years_remaining"])
+    frame = pd.read_csv(path, dtype=str).fillna("")
+    if not {"Team", "Player", "Years"}.issubset(frame.columns):
+        return pd.DataFrame(columns=["player_name", "contract_years_remaining"])
+    frame = frame[frame["Team"].str.strip().eq(fantasy_team)].copy()
+    frame["player_name"] = frame["Player"].str.strip()
+    frame["contract_years_remaining"] = pd.to_numeric(
+        frame["Years"], errors="coerce"
+    )
+    return frame[["player_name", "contract_years_remaining"]].drop_duplicates(
+        "player_name"
+    )
+
+
+def build_my_team_table(
+    roster: pd.DataFrame,
+    rankings: pd.DataFrame,
+    notes: pd.DataFrame,
+    fantasy_team: str,
+) -> pd.DataFrame:
+    """Join one configured fantasy roster to projections, Boone, and notes."""
+    team = roster[roster["fantasy_team"].eq(fantasy_team)].copy()
+    if team.empty:
+        return pd.DataFrame()
+
+    for column in ("contract_years_remaining", "real_salary"):
+        if column not in team.columns:
+            team[column] = ""
+
+    ranking_columns = [
+        column for column in MY_TEAM_RANKING_COLUMNS if column in rankings.columns
+    ]
+    ranking_values = rankings[ranking_columns].drop_duplicates("player_id")
+    team = team.merge(ranking_values, on="player_id", how="left")
+
+    notes_by_player = (
+        notes.drop_duplicates("player_id", keep="last").set_index("player_id")["note"]
+        if not notes.empty
+        else pd.Series(dtype="string")
+    )
+    team["note"] = team["player_id"].map(notes_by_player).fillna("")
+    team["contract_years_remaining"] = pd.to_numeric(
+        team["contract_years_remaining"], errors="coerce"
+    )
+    team["real_salary"] = pd.to_numeric(team["real_salary"], errors="coerce")
+    team["our_score"] = pd.to_numeric(team.get("our_score"), errors="coerce")
+    team["boone_value"] = pd.to_numeric(team.get("boone_value"), errors="coerce")
+
+    position_sort = {position: index for index, position in enumerate(POSITION_ORDER)}
+    team["_position_sort"] = team["position"].map(position_sort).fillna(999)
+    team = team.sort_values(
+        ["_position_sort", "our_score", "player_name"],
+        ascending=[True, False, True],
+        na_position="last",
+    )
+    return team[
+        [
+            "player_id",
+            "player_name",
+            "position",
+            "nfl_team",
+            "contract_years_remaining",
+            "real_salary",
+            "our_score",
+            "boone_value",
+            "note",
+        ]
+    ]
 
 
 LEAGUE_ANALYSIS_NUMERIC_COLUMNS = [
@@ -863,6 +991,142 @@ def render_league_analysis(league_config: dict[str, Any]) -> None:
                     st.code(strategy_result["details"], language="text")
 
 
+def render_my_team(league_config: dict[str, Any]) -> None:
+    """Render the configured user's current roster with persistent notes."""
+    st.markdown('<div class="section-label">MY TEAM</div>', unsafe_allow_html=True)
+
+    league_id = str(league_config["league_id"])
+    fantasy_team = str(league_config.get("user_fantasy_team", "")).strip()
+    if not fantasy_team:
+        st.info("Set user_fantasy_team in this league's config to use My Team.")
+        return
+
+    roster_path = league_paths.league_db_path(league_id, "roster.csv")
+    rankings_path = league_paths.league_db_path(league_id, "all_player_rankings.csv")
+    if not roster_path.exists() or not rankings_path.exists():
+        st.info(
+            "My Team needs a current roster and rankings. Upload a roster and "
+            "run Update All to populate this tab."
+        )
+        return
+
+    roster = load_roster(str(roster_path), roster_path.stat().st_mtime).copy()
+
+    # Roster files created before contract-year support can still display Years
+    # immediately from the persisted League Tycoon source export. The next
+    # source update promotes the same value into canonical roster.csv.
+    current_roster_path = league_paths.league_roster_dir(league_id) / "current_roster.csv"
+    if current_roster_path.exists():
+        fallback_years = load_contract_year_fallback(
+            str(current_roster_path),
+            current_roster_path.stat().st_mtime,
+            fantasy_team,
+        )
+        if not fallback_years.empty:
+            years_by_player = fallback_years.set_index("player_name")[
+                "contract_years_remaining"
+            ]
+            fallback_values = roster["player_name"].map(years_by_player)
+            if "contract_years_remaining" not in roster.columns:
+                roster["contract_years_remaining"] = fallback_values
+            else:
+                existing_years = pd.to_numeric(
+                    roster["contract_years_remaining"], errors="coerce"
+                )
+                roster["contract_years_remaining"] = existing_years.combine_first(
+                    fallback_values
+                )
+
+    rankings = load_rankings(
+        str(rankings_path), rankings_path.stat().st_mtime
+    )
+    notes_path = league_paths.league_db_path(league_id, "player_notes.csv")
+    notes_mtime = notes_path.stat().st_mtime if notes_path.exists() else 0.0
+    notes = load_player_notes(str(notes_path), notes_mtime)
+    team = build_my_team_table(roster, rankings, notes, fantasy_team)
+    if team.empty:
+        st.warning(f'No roster rows matched the configured team "{fantasy_team}".')
+        return
+
+    display_columns = {
+        "player_name": "Player",
+        "position": "Position",
+        "nfl_team": "NFL Team",
+        "contract_years_remaining": "Years Remaining",
+        "real_salary": "Salary",
+        "our_score": "Our Points",
+        "boone_value": "Boone Trade Value",
+        "note": "Notes",
+    }
+    grid_frame = team[["player_id", *display_columns]].rename(
+        columns=display_columns
+    )
+
+    builder = GridOptionsBuilder.from_dataframe(grid_frame)
+    builder.configure_default_column(
+        sortable=True,
+        filter=True,
+        resizable=True,
+        minWidth=105,
+    )
+    builder.configure_column("player_id", hide=True)
+    builder.configure_column("Player", pinned="left", minWidth=190)
+    builder.configure_column("Position", pinned="left", width=105)
+    builder.configure_column("NFL Team", width=110)
+    builder.configure_column("Years Remaining", width=140, type=["numericColumn"])
+    builder.configure_column("Salary", width=105, type=["numericColumn"])
+    builder.configure_column("Our Points", width=115, type=["numericColumn"])
+    builder.configure_column(
+        "Boone Trade Value", width=155, type=["numericColumn"]
+    )
+    builder.configure_column(
+        "Notes",
+        editable=True,
+        minWidth=300,
+        flex=1,
+        wrapText=True,
+        autoHeight=True,
+    )
+    grid_options = builder.build()
+    grid_options["animateRows"] = False
+    grid_options["suppressCellFocus"] = False
+    grid_options["stopEditingWhenCellsLoseFocus"] = True
+
+    grid_return = AgGrid(
+        grid_frame,
+        gridOptions=grid_options,
+        height=min(760, max(430, 37 * (len(grid_frame) + 1))),
+        theme="streamlit",
+        fit_columns_on_grid_load=False,
+        allow_unsafe_jscode=False,
+        enable_enterprise_modules=False,
+        key=f"my_team_grid_{league_id}",
+    )
+
+    returned = grid_return.data
+    if returned is None or not {"player_id", "Notes"}.issubset(returned.columns):
+        return
+
+    current_notes = dict(zip(notes["player_id"], notes["note"]))
+    updated_notes = dict(current_notes)
+    for player_id, note_value in zip(returned["player_id"], returned["Notes"]):
+        player_id = str(player_id).strip()
+        if not player_id:
+            continue
+        note = "" if pd.isna(note_value) else str(note_value).strip()
+        if note:
+            updated_notes[player_id] = note
+        else:
+            updated_notes.pop(player_id, None)
+
+    if updated_notes != current_notes:
+        ordered_notes = sorted(updated_notes.items())
+        save_player_notes(
+            pd.DataFrame(ordered_notes, columns=["player_id", "note"]),
+            notes_path,
+        )
+
+
 def build_grid(
     frame: pd.DataFrame,
     default_columns: list[str],
@@ -1392,8 +1656,8 @@ def main() -> None:
     # dead page.
     has_league_data = data_path.exists() and scored_projections_path.exists()
 
-    rankings_tab, league_analysis_tab = st.tabs(
-        ["Free Agent Rankings", "League Analysis"]
+    rankings_tab, my_team_tab, league_analysis_tab = st.tabs(
+        ["Free Agent Rankings", "My Team", "League Analysis"]
     )
 
     with rankings_tab:
@@ -1534,6 +1798,9 @@ def main() -> None:
                 "type a value to override the computed number (shown in amber); "
                 "clear the cell, or retype the current computed value, to revert."
             )
+
+    with my_team_tab:
+        render_my_team(league_config)
 
     with league_analysis_tab:
         render_league_analysis(league_config)
