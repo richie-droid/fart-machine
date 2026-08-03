@@ -44,7 +44,7 @@ preserving the stale value.
 | League Analysis (power rank, positional starters, budget, Claude strategy label) | First pass implemented (2026-08-01) |
 | EAV | v6 implemented and **enabled in the dashboard** (2026-08-02): composite-rank exponential decay reverse-engineered from user's manual calibration, reviewed and approved by the user (see "Estimated Auction Value") |
 | Hot/Cold player flags | Implemented (2026-08-02): user-editable manual flag column in the FART grid, green/red font, persisted per-league to `02_system/database/<league_id>/player_flags.csv` (see "Hot/Cold player flags") |
-| Multi-league support | Implemented (2026-08-02): the pipeline and dashboard are genuinely multi-tenant — every script takes `--league`, every per-league output lives under `02_system/database/<league_id>/`, and the dashboard's league selector discovers leagues dynamically from `00_admin/leagues/*.json` (see "Multi-league architecture" and `docs/adding-a-league.md`) |
+| Multi-league support | Implemented (2026-08-02): the pipeline and dashboard are genuinely multi-tenant — every script takes `--league`, every per-league output lives under `02_system/database/<league_id>/`, and the dashboard's league selector discovers leagues dynamically from `00_admin/leagues/*.json` (see "Multi-league architecture" and `docs/adding-a-league.md`). Two leagues live today: `rk_dynasty` and `league_of_fantasy`. Three bootstrap-ordering bugs surfaced by the first hosted deploy and by adding the second league are fixed — see "Three real bugs found and fixed after the first hosted deploy" before touching this again. |
 | League Analysis/Strategy refinement (free-agent availability at position of need) | Deferred, depends on EAV |
 | Midseason trade-deadline workflows | Deferred |
 | ESPN enrichment, FantasyPros as an active source | Retired 2026-08-01; do not restore without explicit user request |
@@ -58,13 +58,16 @@ target is a hosted, multi-computer preseason rankings app. Locally, the
 application already begins with a league selector and, after selecting a league,
 shows the free-agent rankings for that league.
 
-Only one pilot league exists today:
+Two leagues are configured today (see "Multi-league architecture" for how a
+league is added):
 
-- League ID: `rk_dynasty`
-- League name: Raymond Key LoF
-- Platform: League Tycoon
-- Season: 2026
-- Format: 12-team contract dynasty, half PPR, with superflex
+- League ID: `rk_dynasty`, league name Raymond Key LoF, 12-team contract
+  dynasty, half PPR, with superflex — the original pilot league.
+- League ID: `league_of_fantasy`, league name League of Fantasy, 14-team
+  contract league, half PPR, no superflex/DST/K starters, much more
+  generous passing scoring (7pt passing TD, 25 yards/point vs.
+  `rk_dynasty`'s 4pt/50yd) — added 2026-08-02, config translated from
+  League Tycoon screenshots.
 
 The data pipeline is implemented and validated. The **local Streamlit dashboard
 is also implemented and validated**. Hosted multi-computer deployment is the
@@ -573,6 +576,56 @@ data, but Our Score for a sample WR came out meaningfully higher under
 full-PPR (CeeDee Lamb: 236.5 half-PPR vs. 284.5 full-PPR), outputs landed
 under an independent `02_system/database/test_league_2/`, and a Hot/Cold
 flag set while it was selected did not leak into `rk_dynasty`'s flags file.
+
+### Three real bugs found and fixed after the first hosted deploy (2026-08-02)
+
+All surfaced the same underlying way: local testing always had a
+crosswalk/scored-projections file already sitting around from a prior run,
+so a bootstrap-from-nothing code path was never actually exercised until
+it ran on the live Railway volume (which starts with none of a new
+league's per-league data — see "Global vs. per-league data") or against a
+genuinely brand-new league (`league_of_fantasy`, added the same day).
+**If you add a fourth league or wipe a volume, re-read this before assuming
+the pipeline "just works" — these are exactly the conditions that broke it
+the first time.**
+
+1. **`app.py` hard-stopped the whole dashboard** if a league's
+   `fart_rankings.csv`/`scored_projections.csv` didn't exist yet —
+   including blocking the Update All button and roster uploader that are
+   the actual way to generate that data. Fixed: only the true global
+   prerequisites (`fart_config.json`, `source_status.json`, this league's
+   own config) are hard-required now; missing per-league rankings shows an
+   inline prompt instead, with the source-refresh/upload controls still
+   rendered above it.
+2. **Source validators ran before the crosswalk rebuild** in both
+   `process_source_update()` and `process_all_sources()` in
+   `process_source_update.py`. Each validator (`validate_sleeper_import.py`
+   etc.) cross-checks coverage against this league's copy of
+   `player_source_crosswalk.csv`, so validating before the pipeline's own
+   crosswalk-rebuild step fails outright on a league whose crosswalk
+   doesn't exist yet. Fixed by reordering: crosswalk rebuilds before any
+   validator runs in both functions (`process_all_sources` is now explicit
+   phases: update every source → rebuild crosswalk once → validate each
+   updated source → rebuild FART).
+3. **A brand-new league's first roster upload couldn't complete on its
+   own.** `build_fart_rankings.py` needs this league's
+   `scored_projections.csv`, which only "Update Sleeper" produces — but
+   Update Sleeper (via `process_source_update.py`) requires a roster to
+   already exist, and roster upload is what was just failing. No UI path
+   could break the cycle. Fixed in `process_roster_upload.py`: before the
+   crosswalk/rankings pipeline, it now checks whether this league's
+   `scored_projections.csv` exists, and if not, runs
+   `update_sleeper_projections.py` directly (bypassing
+   `process_source_update.py`'s roster guard entirely, since this call
+   doesn't go through it) as a one-time bootstrap. This does a **live**
+   Sleeper fetch, not `--cache-only` — the Sleeper cache lives under
+   `02_system/experimental/`, which is *not* on the Railway persistent
+   volume (only `02_system/database` and `01_input/rosters` are — see
+   `start.sh`), so a fresh container has no cache to fall back on either.
+
+`league_of_fantasy` is now a second real, live league (not a deleted test
+fixture) — added the same day these bugs were found, and is in fact what
+surfaced bug 3.
 
 ## Pilot league configuration
 
@@ -1351,7 +1404,7 @@ Before doing new work:
    formulas. Read the relevant focused document under `docs/` when touching that
    subsystem.
 3. Inspect `00_admin/fart_config.json`,
-   `00_admin/leagues/rk_dynasty.json`, and
+   every config under `00_admin/leagues/*.json`, and
    `02_system/database/source_status.json`.
 4. Inspect current repository state and do not assume the totals in this handoff
    are still current.
@@ -1367,8 +1420,9 @@ From the repo root, after the venv exists (`INSTALL.cmd` if needed):
 1. Run `VALIDATE_PROJECT.cmd` and confirm project/source/FART validators pass.
 2. Open `02_system/database/source_status.json` and confirm last-success times and
    row counts for Sleeper, DynastyProcess, Boone, and derived FART outputs.
-3. Run `RUN_DASHBOARD.cmd`, select Raymond Key LoF, and confirm the free-agent
-   grid, source freshness cards, and kicker provisional warning appear.
+3. Run `RUN_DASHBOARD.cmd`, select either league from the selector, and confirm
+   the free-agent grid, source freshness cards, and kicker provisional warning
+   appear.
 4. Optional smoke: open the scoring inspector for one scored player and confirm
    component totals match Our Score.
 
@@ -1377,17 +1431,26 @@ feature work.
 
 ### Most likely next phase
 
-The local dashboard is implemented in `app.py` and launched with
-`RUN_DASHBOARD.cmd`. It loads the canonical Raymond Key LoF FART data, applies
-the configured default view, shows source freshness and the kicker limitation,
-safely replaces the league's single current roster through a CSV upload, and
-orchestrates source refreshes through `process_source_update.py` rather than
-inline UI logic.
+Local first deliverable, hosted deployment, EAV v6, Hot/Cold flags, and
+multi-league support are all implemented and validated as of 2026-08-02 —
+see "Status at a glance". The next requested work item is **making the
+Estimated Auction Value field manually editable**, the same pattern already
+built for Hot/Cold flags: EAV is currently a fully computed column (see
+"Estimated Auction Value" and `build_eav.py`), and the user wants to be able
+to override individual values by hand in the dashboard grid.
 
-The intended local first-deliverable workflows are now implemented and
-validated. The next focused phase should prepare and deploy the hosted
-application so it works from multiple computers while preserving the single
-current roster and canonical source data.
+Before starting, read the Hot/Cold implementation closely (`app.py`'s
+`load_player_flags`/`save_player_flags`/`build_grid`, and the "Hot/Cold
+player flags" section above) — it's the direct precedent for this feature:
+a per-league override file under `02_system/database/<league_id>/` that no
+pipeline script writes to, merged onto the computed data at render time,
+edited in-grid via AgGrid's cell editing. The open design question EAV adds
+that Hot/Cold didn't have: EAV is a single numeric value, not a three-state
+flag, and `build_eav.py` recomputes it on every pipeline rebuild — so a
+manual override needs to survive that recompute (i.e., the merge needs to
+suppress/override the computed value for any player with a manual entry,
+not just decorate it) and the UI needs to make clear which values are
+computed vs. hand-overridden.
 
 This "most likely next phase" is context, not authorization to build it in a turn
 where the user asked only for documentation.
@@ -1417,7 +1480,8 @@ Use this as a regression checklist:
 - Personal tool; no authentication.
 - Hosted/multi-computer is eventual target.
 - League selector comes first.
-- Raymond Key LoF is the only initial league.
+- Raymond Key LoF was the only initial league; `league_of_fantasy` was added
+  2026-08-02 as the first real second league (see "Multi-league architecture").
 - First deliverable is informational preseason rankings.
 - Include rookies.
 - Roster comes from League Tycoon CSV.
@@ -1440,7 +1504,11 @@ Use this as a regression checklist:
   `--league`, per-league outputs live under `02_system/database/<league_id>/`,
   and the dashboard discovers leagues dynamically from
   `00_admin/leagues/*.json` — see "Multi-league architecture" and
-  `docs/adding-a-league.md`.
+  `docs/adding-a-league.md`. Three bootstrap-ordering bugs (dashboard
+  hard-stop, validator-before-crosswalk, first-roster-upload deadlock) were
+  found and fixed the same day via the live deploy and adding the second
+  league — see "Three real bugs found and fixed after the first hosted
+  deploy" before assuming a from-scratch league setup "just works".
 - Rank the complete player population before filtering free agents.
 - K/DST receive position ranks but not Overall Rank.
 - FantasyPros is not an active dependency; its scripts were removed 2026-08-01.
