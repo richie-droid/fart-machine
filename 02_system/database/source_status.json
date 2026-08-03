@@ -3,17 +3,17 @@
   "sources": {
     "sleeper_projections": {
       "enabled": true,
-      "last_attempt_at": "2026-08-02T21:06:16",
+      "last_attempt_at": "2026-08-02T21:14:45",
       "last_attempt_status": "success",
-      "last_success_at": "2026-08-02T21:06:16",
+      "last_success_at": "2026-08-02T21:14:45",
       "last_error": "",
-      "data_as_of": "2026-07-30T07:50:33Z",
+      "data_as_of": "2026-08-02T07:51:14Z",
       "response_source": "cache",
-      "projection_rows": 635,
+      "projection_rows": 633,
       "position_counts": {
         "QB": 77,
         "RB": 137,
-        "WR": 218,
+        "WR": 216,
         "TE": 127,
         "K": 44,
         "DST": 32
@@ -21,7 +21,7 @@
       "new_player_identities": 0,
       "incomplete_kicker_scores": 44,
       "canonical_projection_path": "02_system/database/sleeper_current_projections.csv",
-      "canonical_score_path": "02_system/database/rk_dynasty/scored_projections.csv"
+      "canonical_score_path": "02_system/database/league_of_fantasy/scored_projections.csv"
     },
     "dynastyprocess": {
       "enabled": true,
@@ -75,9 +75,9 @@
   "derived_outputs": {
     "rk_dynasty": {
       "fart_rankings": {
-        "last_attempt_at": "2026-08-02T21:06:20",
+        "last_attempt_at": "2026-08-02T21:13:50",
         "last_attempt_status": "success",
-        "last_success_at": "2026-08-02T21:06:20",
+        "last_success_at": "2026-08-02T21:13:50",
         "last_error": "",
         "league_id": "rk_dynasty",
         "rank_scope": "all_players_with_our_score",
@@ -85,24 +85,24 @@
         "tie_method": "shared_min_rank",
         "all_player_rows": 818,
         "free_agent_rows": 637,
-        "scored_rows": 635,
-        "overall_ranked_rows": 559,
-        "position_ranked_rows": 635,
-        "ecr_comparison_rows": 511,
-        "current_snapshot_id": "20260730T174156907086Z",
-        "current_snapshot_at": "2026-07-30T17:41:56Z",
-        "snapshot_created": false,
-        "snapshot_count": 1,
-        "prior_snapshot_id": "",
+        "scored_rows": 633,
+        "overall_ranked_rows": 557,
+        "position_ranked_rows": 633,
+        "ecr_comparison_rows": 509,
+        "current_snapshot_id": "20260803T021350425768Z",
+        "current_snapshot_at": "2026-08-03T02:13:50Z",
+        "snapshot_created": true,
+        "snapshot_count": 2,
+        "prior_snapshot_id": "20260730T174156907086Z",
         "seven_day_snapshot_id": "",
         "preseason_baseline_snapshot_id": "20260730T174156907086Z",
         "all_player_path": "02_system/database/rk_dynasty/all_player_rankings.csv",
         "fart_path": "02_system/database/rk_dynasty/fart_rankings.csv"
       },
       "league_analysis": {
-        "last_attempt_at": "2026-08-02T21:06:22",
+        "last_attempt_at": "2026-08-02T21:13:52",
         "last_attempt_status": "success",
-        "last_success_at": "2026-08-02T21:06:22",
+        "last_success_at": "2026-08-02T21:13:52",
         "last_error": "",
         "league_id": "rk_dynasty",
         "team_count": 12,
@@ -112,9 +112,9 @@
         "league_analysis_path": "02_system/database/rk_dynasty/league_analysis.csv"
       },
       "eav": {
-        "last_attempt_at": "2026-08-02T21:06:23",
+        "last_attempt_at": "2026-08-02T21:13:53",
         "last_attempt_status": "success",
-        "last_success_at": "2026-08-02T21:06:23",
+        "last_success_at": "2026-08-02T21:13:53",
         "last_error": "",
         "methodology": "composite_rank_decay_v6",
         "composite_rank_os_weight": 0.78,
@@ -124,7 +124,7 @@
           "WR": 0.178,
           "TE": 0.209
         },
-        "assigned_total": 1354,
+        "assigned_total": 1358,
         "players_valued": 569,
         "position_stats": {
           "QB": {
@@ -218,13 +218,13 @@
                 "value": 20
               },
               {
-                "player_id": "davante_adams_wr",
-                "composite_rank": 5.54,
-                "value": 15
+                "player_id": "carnell_tate_wr",
+                "composite_rank": 4.9,
+                "value": 20
               },
               {
-                "player_id": "alec_pierce_wr",
-                "composite_rank": 5.66,
+                "player_id": "davante_adams_wr",
+                "composite_rank": 5.54,
                 "value": 15
               }
             ]
@@ -268,9 +268,9 @@
     },
     "league_of_fantasy": {
       "fart_rankings": {
-        "last_attempt_at": "2026-08-02T20:51:55",
+        "last_attempt_at": "2026-08-02T21:14:48",
         "last_attempt_status": "success",
-        "last_success_at": "2026-08-02T20:51:55",
+        "last_success_at": "2026-08-02T21:14:48",
         "last_error": "",
         "league_id": "league_of_fantasy",
         "rank_scope": "all_players_with_our_score",
@@ -278,24 +278,24 @@
         "tie_method": "shared_min_rank",
         "all_player_rows": 818,
         "free_agent_rows": 568,
-        "scored_rows": 635,
-        "overall_ranked_rows": 559,
-        "position_ranked_rows": 635,
-        "ecr_comparison_rows": 511,
-        "current_snapshot_id": "20260803T015155674385Z",
-        "current_snapshot_at": "2026-08-03T01:51:55Z",
+        "scored_rows": 633,
+        "overall_ranked_rows": 557,
+        "position_ranked_rows": 633,
+        "ecr_comparison_rows": 509,
+        "current_snapshot_id": "20260803T021448964554Z",
+        "current_snapshot_at": "2026-08-03T02:14:48Z",
         "snapshot_created": true,
-        "snapshot_count": 1,
-        "prior_snapshot_id": "",
+        "snapshot_count": 2,
+        "prior_snapshot_id": "20260803T015155674385Z",
         "seven_day_snapshot_id": "",
         "preseason_baseline_snapshot_id": "20260803T015155674385Z",
         "all_player_path": "02_system/database/league_of_fantasy/all_player_rankings.csv",
         "fart_path": "02_system/database/league_of_fantasy/fart_rankings.csv"
       },
       "league_analysis": {
-        "last_attempt_at": "2026-08-02T20:51:58",
+        "last_attempt_at": "2026-08-02T21:14:50",
         "last_attempt_status": "success",
-        "last_success_at": "2026-08-02T20:51:58",
+        "last_success_at": "2026-08-02T21:14:50",
         "last_error": "",
         "league_id": "league_of_fantasy",
         "team_count": 14,
@@ -305,9 +305,9 @@
         "league_analysis_path": "02_system/database/league_of_fantasy/league_analysis.csv"
       },
       "eav": {
-        "last_attempt_at": "2026-08-02T20:51:59",
+        "last_attempt_at": "2026-08-02T21:14:51",
         "last_attempt_status": "success",
-        "last_success_at": "2026-08-02T20:51:59",
+        "last_success_at": "2026-08-02T21:14:51",
         "last_error": "",
         "methodology": "composite_rank_decay_v6",
         "composite_rank_os_weight": 0.78,
@@ -317,7 +317,7 @@
           "WR": 0.178,
           "TE": 0.209
         },
-        "assigned_total": 859,
+        "assigned_total": 853,
         "players_valued": 489,
         "position_stats": {
           "QB": {
@@ -401,18 +401,18 @@
                 "value": 20
               },
               {
+                "player_id": "mike_evans_wr",
+                "composite_rank": 3.98,
+                "value": 10
+              },
+              {
                 "player_id": "terry_mclaurin_wr",
-                "composite_rank": 3.32,
-                "value": 15
+                "composite_rank": 4.1,
+                "value": 10
               },
               {
                 "player_id": "carnell_tate_wr",
                 "composite_rank": 4.34,
-                "value": 10
-              },
-              {
-                "player_id": "mike_evans_wr",
-                "composite_rank": 4.76,
                 "value": 10
               },
               {
@@ -445,13 +445,13 @@
                 "value": 10
               },
               {
-                "player_id": "dallas_goedert_te",
-                "composite_rank": 5.22,
-                "value": 7
-              },
-              {
                 "player_id": "hunter_henry_te",
                 "composite_rank": 5.76,
+                "value": 6
+              },
+              {
+                "player_id": "t_j_hockenson_te",
+                "composite_rank": 5.88,
                 "value": 6
               }
             ]

@@ -201,22 +201,23 @@ def process_upload(input_path: Path, league_id: str) -> tuple[int, dict[str, Any
         # a brand-new league has never had "Update Sleeper" run for it --
         # and Update Sleeper itself requires a roster to already exist, so
         # there's no UI path to bootstrap this before the first upload.
-        # Score from whatever's already cached (global, shared across every
-        # league) so this first upload can complete on its own.
+        # Deliberately NOT --cache-only: the Sleeper cache lives outside the
+        # Railway persistent volume (02_system/experimental/, not
+        # 02_system/database/), so a fresh container has no cache to fall
+        # back on either -- this needs to be able to do one live fetch to
+        # unblock the very first upload on a new deployment.
         scored_path = league_paths.league_db_path(league_id, "scored_projections.csv")
         if not scored_path.exists():
             bootstrap_step = run_python_script(
-                "update_sleeper_projections.py", "--cache-only", "--league", league_id
+                "update_sleeper_projections.py", "--league", league_id
             )
             steps.append(bootstrap_step)
             if bootstrap_step["return_code"] != 0:
                 return 1, {
                     "status": "error",
                     "message": (
-                        "This league has no scored projections yet, and there's no "
-                        "cached Sleeper data to bootstrap them from. Run Update "
-                        "Sleeper for an existing league first, then retry this "
-                        "upload."
+                        "This league has no scored projections yet, and "
+                        "bootstrapping them with a live Sleeper fetch failed."
                     ),
                     "processed_at": started_at,
                     "failed_step": bootstrap_step["script"],
