@@ -61,7 +61,12 @@ PLAYER_FLAG_VALUES = ("Hot", "Cold")
 # computed baseline to fall back to when an override is cleared.
 EAV_OVERRIDE_POSITIONS = {"QB", "RB", "WR", "TE"}
 
-MY_TEAM_RANKING_COLUMNS = ["player_id", "our_score", "boone_value"]
+MY_TEAM_RANKING_COLUMNS = [
+    "player_id",
+    "our_score",
+    "boone_position_rank",
+    "boone_value",
+]
 
 
 def format_scoring_label(scoring_format: str) -> str:
@@ -130,6 +135,7 @@ NUMERIC_COLUMNS = {
     "our_score",
     "overall_rank",
     "position_rank",
+    "boone_position_rank",
     "dynasty_ecr",
     "boone_rank",
     "our_rank_vs_dynasty_ecr",
@@ -391,6 +397,9 @@ def build_my_team_table(
     )
     team["real_salary"] = pd.to_numeric(team["real_salary"], errors="coerce")
     team["our_score"] = pd.to_numeric(team.get("our_score"), errors="coerce")
+    team["boone_position_rank"] = pd.to_numeric(
+        team.get("boone_position_rank"), errors="coerce"
+    )
     team["boone_value"] = pd.to_numeric(team.get("boone_value"), errors="coerce")
 
     position_sort = {position: index for index, position in enumerate(POSITION_ORDER)}
@@ -409,6 +418,7 @@ def build_my_team_table(
             "contract_years_remaining",
             "real_salary",
             "our_score",
+            "boone_position_rank",
             "boone_value",
             "note",
         ]
@@ -1198,6 +1208,7 @@ def render_my_team(league_config: dict[str, Any]) -> None:
         "contract_years_remaining": "Years Remaining",
         "real_salary": "Salary",
         "our_score": "Our Points",
+        "boone_position_rank": "Boone Position Rank",
         "boone_value": "Boone Trade Value",
         "note": "Notes",
     }
@@ -1219,6 +1230,9 @@ def render_my_team(league_config: dict[str, Any]) -> None:
     builder.configure_column("Years Remaining", width=140, type=["numericColumn"])
     builder.configure_column("Salary", width=105, type=["numericColumn"])
     builder.configure_column("Our Points", width=115, type=["numericColumn"])
+    builder.configure_column(
+        "Boone Position Rank", width=165, type=["numericColumn"]
+    )
     builder.configure_column(
         "Boone Trade Value", width=155, type=["numericColumn"]
     )
@@ -1569,6 +1583,28 @@ def render_methodology(
             "Sleeper source success: "
             f"{format_timestamp(source_status.get('sources', {}).get('sleeper_projections', {}).get('last_success_at'))}"
         )
+
+
+def movement_availability_notes(fart_status: dict[str, Any]) -> list[str]:
+    """Explain movement windows that do not yet have a comparison state."""
+    notes = []
+    if not fart_status.get("prior_snapshot_id"):
+        if fart_status.get("snapshot_created") is False:
+            notes.append(
+                "Prior Δ is blank because only one distinct rank state exists; "
+                "the latest refresh left every rank unchanged."
+            )
+        else:
+            notes.append("Prior Δ needs a second distinct rank state.")
+    if not fart_status.get("seven_day_snapshot_id"):
+        notes.append("7-Day Δ needs a snapshot at least seven days older.")
+    if (
+        fart_status.get("preseason_baseline_snapshot_id")
+        and fart_status.get("preseason_baseline_snapshot_id")
+        == fart_status.get("current_snapshot_id")
+    ):
+        notes.append("Preseason Δ is 0 while the current state is the baseline.")
+    return notes
 
 
 def render_scoring_validation(
@@ -1981,6 +2017,9 @@ def main() -> None:
                     player_flags_path,
                     eav_overrides_path,
                 )
+                movement_notes = movement_availability_notes(fart_status)
+                if movement_notes:
+                    st.caption("Movement availability — " + " ".join(movement_notes))
                 render_eav_override_editor(
                     visible_rankings,
                     eav_overrides,

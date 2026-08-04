@@ -1063,6 +1063,9 @@ Formula:
 - Negative means decline.
 - Zero means no change.
 - Blank means no valid comparison snapshot.
+- When a movement window has no valid comparison, the dashboard shows a
+  visible availability note explaining whether it needs another distinct
+  rank state or a snapshot at least seven days old.
 
 Tracked periods:
 
@@ -1172,6 +1175,8 @@ scores.
 - Independent component-total math check against canonical Our Score
 - Position-specific exclusions, approximations, completeness, and source context
 - Interactive FART grid with the settled default columns
+- My Team roster table with Our Points, Boone Position Rank, Boone Trade
+  Value, contract details, and persistent editable notes
 - Position filters and configured default position limits
 - Source freshness cards, current dataset metrics, and kicker warning
 - User-facing ranking-methodology detail
