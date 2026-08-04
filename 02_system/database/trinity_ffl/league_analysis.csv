@@ -1,11 +1,11 @@
-league_id,fantasy_team,power_rank,power_score,qb_starters,rb_starters,wr_starters,te_starters,starters_filled,roster_size,total_salary,remaining_cap,cap_used_pct,built_at
-trinity_ffl,Njigbas In Paris,1,2122.74,2,3,2,1,8,23,162.0,38.0,81.0,2026-08-03T11:12:07
-trinity_ffl,Usurp,2,2084.5,2,2,3,1,8,20,160.0,40.0,80.0,2026-08-03T11:12:07
-trinity_ffl,The Jackson 5,3,1959.26,2,2,3,1,8,19,140.0,60.0,70.0,2026-08-03T11:12:07
-trinity_ffl,"Rashid ""Hot Hands"" Hanon",4,1887.42,2,2,3,1,8,17,161.0,39.0,80.5,2026-08-03T11:12:07
-trinity_ffl,Commichie,5,1808.84,1,2,4,1,8,17,187.0,13.0,93.5,2026-08-03T11:12:07
-trinity_ffl,#FREETYREEK,6,1594.84,2,3,2,1,8,9,98.0,102.0,49.0,2026-08-03T11:12:07
-trinity_ffl,TBD,7,1582.2,2,2,3,1,8,18,56.0,144.0,28.0,2026-08-03T11:12:07
-trinity_ffl,Judge Jeudy,8,1579.8,2,1,2,2,7,17,97.0,103.0,48.5,2026-08-03T11:12:07
-trinity_ffl,Deskins Dynasty,9,896.14,1,3,3,0,7,9,35.0,165.0,17.5,2026-08-03T11:12:07
-trinity_ffl,BrockHard,10,308.3,0,0,2,0,2,2,9.0,191.0,4.5,2026-08-03T11:12:07
+league_id,fantasy_team,power_rank,power_score,qb_starters,rb_starters,wr_starters,te_starters,starters_filled,starter_salary,points_per_dollar,roster_size,total_salary,remaining_cap,cap_used_pct,built_at
+trinity_ffl,Njigbas In Paris,1,2070.92,1,3,3,1,8,91.0,22.76,23,162.0,38.0,81.0,2026-08-04T10:16:27
+trinity_ffl,Usurp,2,2007.46,1,2,4,1,8,59.0,34.02,20,160.0,40.0,80.0,2026-08-04T10:16:27
+trinity_ffl,The Jackson 5,3,1870.2,1,2,3,2,8,80.0,23.38,19,140.0,60.0,70.0,2026-08-04T10:16:27
+trinity_ffl,Commichie,4,1808.84,1,2,4,1,8,157.0,11.52,17,187.0,13.0,93.5,2026-08-04T10:16:27
+trinity_ffl,"Rashid ""Hot Hands"" Hanon",5,1807.1,1,2,4,1,8,127.0,14.23,17,161.0,39.0,80.5,2026-08-04T10:16:27
+trinity_ffl,Judge Jeudy,6,1481.42,1,1,3,2,7,41.0,36.13,17,97.0,103.0,48.5,2026-08-04T10:16:27
+trinity_ffl,TBD,7,1459.42,1,2,4,1,8,37.0,39.44,18,56.0,144.0,28.0,2026-08-04T10:16:27
+trinity_ffl,#FREETYREEK,8,1426.9,1,4,2,1,8,94.0,15.18,9,98.0,102.0,49.0,2026-08-04T10:16:27
+trinity_ffl,Deskins Dynasty,9,896.14,1,3,3,0,7,25.0,35.85,9,35.0,165.0,17.5,2026-08-04T10:16:27
+trinity_ffl,BrockHard,10,308.3,0,0,2,0,2,9.0,34.26,2,9.0,191.0,4.5,2026-08-04T10:16:27

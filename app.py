@@ -142,6 +142,7 @@ NUMERIC_COLUMNS = {
 }
 
 POSITION_ORDER = ["QB", "RB", "WR", "TE", "K", "DST"]
+DEFAULT_POSITION_FILTER = ["QB", "RB", "WR", "TE"]
 
 
 @st.cache_data(show_spinner=False)
@@ -422,6 +423,8 @@ LEAGUE_ANALYSIS_NUMERIC_COLUMNS = [
     "wr_starters",
     "te_starters",
     "starters_filled",
+    "starter_salary",
+    "points_per_dollar",
     "roster_size",
     "total_salary",
     "remaining_cap",
@@ -438,6 +441,46 @@ def load_league_analysis(path_string: str, modified_at: float) -> pd.DataFrame:
         if column in frame.columns:
             frame[column] = pd.to_numeric(frame[column], errors="coerce")
     return frame.sort_values("power_rank")
+
+
+def build_supply_demand_table(
+    rankings: pd.DataFrame,
+    league_config: dict[str, Any],
+) -> pd.DataFrame:
+    """Count free-agent supply and unfilled base starter demand by position."""
+    free_agent_mask = (
+        rankings["is_free_agent"].astype("string").str.lower().eq("true")
+    )
+    rostered = rankings[
+        ~free_agent_mask & rankings["fantasy_team"].astype("string").ne("")
+    ]
+    teams = int(league_config.get("teams", 0))
+    starter_config = league_config.get("roster", {}).get("starters", {})
+
+    rows = []
+    for position in POSITION_ORDER:
+        required_per_team = int(starter_config.get(position, 0))
+        required = teams * required_per_team
+        if required_per_team:
+            rostered_counts = (
+                rostered[rostered["position"].eq(position)]
+                .groupby("fantasy_team")
+                .size()
+            )
+            filled = int(rostered_counts.clip(upper=required_per_team).sum())
+        else:
+            filled = 0
+        supply = int(
+            (free_agent_mask & rankings["position"].eq(position)).sum()
+        )
+        rows.append(
+            {
+                "Position": position,
+                "Supply": supply,
+                "Demand": max(required - filled, 0),
+            }
+        )
+    return pd.DataFrame(rows)
 
 
 def apply_position_limits(
@@ -956,6 +999,51 @@ def render_league_analysis(league_config: dict[str, Any]) -> None:
         str(league_analysis_path), league_analysis_path.stat().st_mtime
     )
 
+    required_efficiency_columns = {"starter_salary", "points_per_dollar"}
+    has_efficiency = required_efficiency_columns.issubset(table.columns)
+    rankings_path = league_paths.league_db_path(
+        league_config["league_id"], "all_player_rankings.csv"
+    )
+    if has_efficiency:
+        league_points = float(table["power_score"].sum())
+        league_starter_salary = float(table["starter_salary"].sum())
+        league_points_per_dollar = (
+            league_points / league_starter_salary
+            if league_starter_salary > 0
+            else 0.0
+        )
+        efficiency_column, market_column = st.columns([1, 2])
+        with efficiency_column:
+            st.metric("League Starter Pts/$", f"{league_points_per_dollar:.2f}")
+            st.caption(
+                f"{league_points:,.1f} projected starter points ÷ "
+                f"${league_starter_salary:,.0f} starter salary"
+            )
+        with market_column:
+            if rankings_path.exists():
+                rankings = load_rankings(
+                    str(rankings_path), rankings_path.stat().st_mtime
+                )
+                supply_demand = build_supply_demand_table(
+                    rankings, league_config
+                )
+                st.markdown("**POSITION SUPPLY / DEMAND**")
+                st.dataframe(
+                    supply_demand,
+                    hide_index=True,
+                    width="stretch",
+                    height=250,
+                )
+                st.caption(
+                    "Supply is the current free-agent count. Demand is required "
+                    "base starter slots minus filled slots; FLEX/SUPERFLEX is ignored."
+                )
+    else:
+        st.info(
+            "Run Update All once to add starter salary and Pts/$ to this "
+            "league's existing analysis data."
+        )
+
     st.caption(
         "Power Score is each team's optimal QB/RB/WR/TE starting lineup "
         "(including FLEX/SUPERFLEX) by Our Score. K/DST are excluded. "
@@ -971,12 +1059,29 @@ def render_league_analysis(league_config: dict[str, Any]) -> None:
         "rb_starters": "RB",
         "wr_starters": "WR",
         "te_starters": "TE",
+        "starter_salary": "Starter Salary",
+        "points_per_dollar": "Pts/$",
         "total_salary": "Salary Used",
         "remaining_cap": "Cap Remaining",
         "cap_used_pct": "Cap Used %",
     }
-    display = table[list(display_columns)].rename(columns=display_columns)
-    st.dataframe(display, hide_index=True, width="stretch")
+    available_display_columns = [
+        column for column in display_columns if column in table.columns
+    ]
+    display = table[available_display_columns].rename(columns=display_columns)
+    st.dataframe(
+        display,
+        hide_index=True,
+        width="stretch",
+        column_config={
+            "Power Score": st.column_config.NumberColumn(format="%.1f"),
+            "Starter Salary": st.column_config.NumberColumn(format="$%.0f"),
+            "Pts/$": st.column_config.NumberColumn(format="%.2f"),
+            "Salary Used": st.column_config.NumberColumn(format="$%.0f"),
+            "Cap Remaining": st.column_config.NumberColumn(format="$%.0f"),
+            "Cap Used %": st.column_config.NumberColumn(format="%.1f%%"),
+        },
+    )
 
     user_team = str(league_config.get("user_fantasy_team", ""))
     user_row = table[table["fantasy_team"].eq(user_team)]
@@ -1186,6 +1291,7 @@ def build_grid(
         + list(available_display.keys())
         + list(available_optional.keys())
     ].rename(columns={**available_display, **available_optional})
+    grid_frame["_overall_sort_value"] = frame["overall_rank"].fillna(1_000_000.0)
 
     builder = GridOptionsBuilder.from_dataframe(grid_frame)
     builder.configure_default_column(
@@ -1195,6 +1301,9 @@ def build_grid(
         minWidth=105,
     )
     builder.configure_column("player_id", hide=True)
+    builder.configure_column(
+        "_overall_sort_value", hide=True, sort="asc", sortIndex=0
+    )
     if "eav_is_override" in grid_frame.columns:
         builder.configure_column("eav_is_override", hide=True)
     builder.configure_column("Name", pinned="left", minWidth=190)
@@ -1218,7 +1327,7 @@ def build_grid(
         width=95,
         cellClassRules={"eav-override-cell": "data.eav_is_override == true"},
     )
-    builder.configure_column("Overall Rank", width=125, sort="asc")
+    builder.configure_column("Overall Rank", width=125)
     builder.configure_column("Position Rank", width=125)
     builder.configure_column("Dynasty ECR", width=120, type=["numericColumn"])
     builder.configure_column("Boone Rank", width=115)
@@ -1323,11 +1432,11 @@ def render_eav_override_editor(
             "value"
         ]
         editor = eligible[
-            ["player_id", "name", "position", "eav_computed"]
+            ["player_id", "name", "position", "position_rank", "eav_computed"]
         ].copy()
         editor["eav_override"] = editor["player_id"].map(override_by_player_id)
         editor = editor.sort_values(
-            ["position", "name"], ascending=[True, True]
+            ["position_rank", "name"], ascending=[True, True]
         ).reset_index(drop=True)
 
         with st.form(
@@ -1340,6 +1449,11 @@ def render_eav_override_editor(
                     "player_id": None,
                     "name": st.column_config.TextColumn("Player", width="large"),
                     "position": st.column_config.TextColumn("Position", width="small"),
+                    "position_rank": st.column_config.NumberColumn(
+                        "Position Rank",
+                        format="%d",
+                        width="small",
+                    ),
                     "eav_computed": st.column_config.NumberColumn(
                         "Computed EAV",
                         format="%.0f",
@@ -1353,7 +1467,13 @@ def render_eav_override_editor(
                         width="small",
                     ),
                 },
-                disabled=["player_id", "name", "position", "eav_computed"],
+                disabled=[
+                    "player_id",
+                    "name",
+                    "position",
+                    "position_rank",
+                    "eav_computed",
+                ],
                 hide_index=True,
                 width="stretch",
                 height=min(560, max(260, 36 * (len(editor) + 1))),
@@ -1577,42 +1697,35 @@ def main() -> None:
             }
             #MainMenu, footer { visibility: hidden; }
             [data-testid="stHeader"] { background: transparent; }
-            .brand-row {
+            .brand-lockup {
                 display: flex;
                 align-items: center;
-                gap: .85rem;
-                margin-bottom: .4rem;
+                gap: 1rem;
+                margin-bottom: 1.4rem;
             }
-            .brand-mark {
+            .fart-logo {
                 display: inline-grid;
                 place-items: center;
-                width: 2.25rem;
-                height: 2.25rem;
-                border: 1px solid #e0a746;
+                min-width: 7.5rem;
+                padding: .45rem .75rem .38rem;
+                border: 2px solid #e0a746;
                 color: #e0a746;
-                font-weight: 800;
-                letter-spacing: -.05em;
+                font-size: 2rem;
+                line-height: 1;
+                font-weight: 900;
+                letter-spacing: .04em;
             }
-            .eyebrow, .section-label {
+            .product-name {
+                color: #f4f0e7;
+                font-size: clamp(1.1rem, 2.2vw, 1.65rem);
+                font-weight: 760;
+                letter-spacing: -.025em;
+            }
+            .section-label {
                 color: #e0a746;
                 font-size: .72rem;
                 font-weight: 750;
                 letter-spacing: .16em;
-            }
-            .dashboard-title {
-                color: #f4f0e7;
-                font-size: clamp(2rem, 5vw, 4rem);
-                line-height: .98;
-                letter-spacing: -.055em;
-                font-weight: 790;
-                margin: .45rem 0 .7rem;
-            }
-            .dashboard-subtitle {
-                color: #9eacb5;
-                max-width: 48rem;
-                font-size: 1.02rem;
-                line-height: 1.55;
-                margin-bottom: 1.65rem;
             }
             .league-context {
                 color: #9eacb5;
@@ -1668,14 +1781,9 @@ def main() -> None:
 
     st.markdown(
         """
-        <div class="brand-row">
-            <span class="brand-mark">F</span>
-            <span class="eyebrow">FREE AGENT RANKINGS TABLE</span>
-        </div>
-        <div class="dashboard-title">Find the value<br>the room misses.</div>
-        <div class="dashboard-subtitle">
-            League-scored projections, dynasty market context, and movement
-            tracking—focused strictly on the players still available.
+        <div class="brand-lockup">
+            <span class="fart-logo">FART</span>
+            <span class="product-name">Free Agent Rankings Table</span>
         </div>
         """,
         unsafe_allow_html=True,
@@ -1689,6 +1797,7 @@ def main() -> None:
         )
         st.stop()
 
+    st.markdown('<div class="section-label">ADMIN</div>', unsafe_allow_html=True)
     selector_column, spacer = st.columns([1.7, 3.3])
     with selector_column:
         selected_league_name = st.selectbox(
@@ -1733,13 +1842,10 @@ def main() -> None:
         str(SOURCE_STATUS_PATH), SOURCE_STATUS_PATH.stat().st_mtime
     )
 
-    render_source_status(source_status, league["league_id"])
-    render_roster_management(league)
-
     # data_path/scored_projections_path are NOT hard-required: a brand-new
     # league (see docs/adding-a-league.md) or a hosted volume that predates
     # this league's data legitimately won't have them yet. Render the
-    # source-refresh and roster-upload controls above regardless, so the
+    # source-refresh and roster-upload controls in Free Agent Rankings regardless, so the
     # user has a way to actually generate this data instead of hitting a
     # dead page.
     has_league_data = data_path.exists() and scored_projections_path.exists()
@@ -1749,6 +1855,8 @@ def main() -> None:
     )
 
     with rankings_tab:
+        render_source_status(source_status, league["league_id"])
+        render_roster_management(league)
         if not has_league_data:
             st.info(
                 f"No rankings have been built yet for {league['league_id']}. "
@@ -1816,7 +1924,7 @@ def main() -> None:
                 selected_positions = st.multiselect(
                     "Positions",
                     options=POSITION_ORDER,
-                    default=POSITION_ORDER,
+                    default=DEFAULT_POSITION_FILTER,
                 )
             with all_column:
                 show_all = st.toggle("Show every free agent", value=False)
@@ -1848,7 +1956,7 @@ def main() -> None:
                 format_timestamp(fart_status.get("last_success_at")).split(" · ")[0],
             )
 
-            if kicker_incomplete:
+            if kicker_incomplete and "K" in selected_positions:
                 st.warning(
                     f"Kicker projections are provisional for all {kicker_incomplete} "
                     "projected kickers. Sleeper does not break field-goal attempts out by "

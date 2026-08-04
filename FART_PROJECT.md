@@ -37,7 +37,7 @@ preserving the stale value.
 | Local Streamlit dashboard (`app.py` / `RUN_DASHBOARD.cmd`) | Implemented and validated |
 | In-dashboard source refresh, Update All, roster upload, scoring inspector | Implemented and validated |
 | Hosted deployment (Railway, GitHub auto-redeploy, persistent volume) | Implemented (2026-08-01) |
-| League Analysis (power rank, positional starters, budget, Claude strategy label) | First pass implemented (2026-08-01) |
+| League Analysis (power rank, positional starters, starter Pts/$, supply/demand, budget, Claude strategy label) | Expanded and implemented (2026-08-04) |
 | EAV | v6 implemented and **enabled in the dashboard** (2026-08-02): composite-rank exponential decay reverse-engineered from user's manual calibration, reviewed and approved by the user (see "Estimated Auction Value"). **Manually overridable for QB/RB/WR/TE (2026-08-02)**, same pattern as Hot/Cold — see "Estimated Auction Value manual overrides" |
 | Hot/Cold player flags | Implemented (2026-08-02): user-editable manual flag column in the FART grid, green/red font, persisted per-league to `02_system/database/<league_id>/player_flags.csv` (see "Hot/Cold player flags") |
 | Multi-league support | Implemented (2026-08-02): the pipeline and dashboard are genuinely multi-tenant — every script takes `--league`, every per-league output lives under `02_system/database/<league_id>/`, and the dashboard's league selector discovers leagues dynamically from `00_admin/leagues/*.json` (see "Multi-league architecture" and `docs/adding-a-league.md`). Two leagues live today: `rk_dynasty` and `league_of_fantasy`. Three bootstrap-ordering bugs surfaced by the first hosted deploy and by adding the second league are fixed — see "Three real bugs found and fixed after the first hosted deploy" before touching this again. |
@@ -1250,14 +1250,14 @@ determine the EAV."
 
 ### Power rank
 
-- For each team, fills QB(1)/RB(2)/WR(2)/TE(1) base slots by Our Score, then
-  fills SUPERFLEX from the single best leftover QB/RB/WR/TE, then FLEX from
-  the best remaining RB/WR/TE leftover. This greedy is exact for this slot
-  structure because SUPERFLEX's eligible set is a superset of FLEX's.
-- 8 offensive slots evaluated per team (6 base + FLEX + SUPERFLEX). K and DST
-  are excluded from the power score entirely — kicker Our Score is explicitly
-  provisional and would distort comparisons; DST was excluded for symmetry
-  and simplicity in this first pass.
+- For each team, fills the configured QB/RB/WR/TE base slots by Our Score, then
+  fills every configured SUPERFLEX slot from the best leftover eligible player,
+  then every FLEX slot from the best remaining eligible player. This greedy is
+  exact for this slot structure because SUPERFLEX's eligible set is a superset
+  of FLEX's.
+- The offensive slot count is read from each league config. K and DST are
+  excluded from the power score entirely — kicker Our Score is explicitly
+  provisional and would distort comparisons; DST remains excluded for symmetry.
 - Positional starter counts shown per team are read directly off that solved
   lineup, so a team's SUPERFLEX or FLEX pick can push a position's count
   above its base roster requirement (e.g., 2 "starting" QBs if SUPERFLEX went
@@ -1271,9 +1271,16 @@ determine the EAV."
 - Total salary per team (sum of `Real Salary` across their roster) subtracted
   from the league's cap (`salary_cap.cap` in `00_admin/leagues/rk_dynasty.json`,
   currently 250) gives remaining cap.
-- Full 12-team power-rank + budget table is visible to anyone viewing the
+- The full league power-rank + budget table is visible to anyone viewing the
   dashboard; there is no per-user access restriction (matches the "personal
   tool, no authentication" stance elsewhere in this document).
+- Starter salary is the sum of salary for the exact players selected by the
+  optimal-lineup solver. Team Pts/$ is Power Score divided by starter salary.
+  The league-wide card uses aggregate starter points divided by aggregate
+  starter salary; it is not an average of team ratios.
+- The position supply/demand table counts all current free agents as supply.
+  Demand is configured base starter slots across the league minus filled base
+  slots, with FLEX and SUPERFLEX intentionally ignored.
 
 ### Strategy label
 

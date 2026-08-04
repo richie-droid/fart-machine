@@ -100,15 +100,18 @@
         "fart_path": "02_system/database/rk_dynasty/fart_rankings.csv"
       },
       "league_analysis": {
-        "last_attempt_at": "2026-08-02T21:13:52",
+        "last_attempt_at": "2026-08-04T10:16:24",
         "last_attempt_status": "success",
-        "last_success_at": "2026-08-02T21:13:52",
+        "last_success_at": "2026-08-04T10:16:24",
         "last_error": "",
         "league_id": "rk_dynasty",
         "team_count": 12,
         "salary_cap": 250.0,
         "offensive_slots_evaluated": 8,
         "teams_with_underfilled_starters": 3,
+        "league_starter_points": 17424.95,
+        "league_starter_salary": 1077.0,
+        "league_points_per_dollar": 16.18,
         "league_analysis_path": "02_system/database/rk_dynasty/league_analysis.csv"
       },
       "eav": {
@@ -293,15 +296,18 @@
         "fart_path": "02_system/database/league_of_fantasy/fart_rankings.csv"
       },
       "league_analysis": {
-        "last_attempt_at": "2026-08-02T21:14:50",
+        "last_attempt_at": "2026-08-04T10:16:19",
         "last_attempt_status": "success",
-        "last_success_at": "2026-08-02T21:14:50",
+        "last_success_at": "2026-08-04T10:16:19",
         "last_error": "",
         "league_id": "league_of_fantasy",
         "team_count": 14,
         "salary_cap": 200.0,
         "offensive_slots_evaluated": 9,
         "teams_with_underfilled_starters": 1,
+        "league_starter_points": 23147.52,
+        "league_starter_salary": 1014.0,
+        "league_points_per_dollar": 22.83,
         "league_analysis_path": "02_system/database/league_of_fantasy/league_analysis.csv"
       },
       "eav": {
@@ -486,15 +492,18 @@
         "fart_path": "02_system/database/trinity_ffl/fart_rankings.csv"
       },
       "league_analysis": {
-        "last_attempt_at": "2026-08-03T11:12:07",
+        "last_attempt_at": "2026-08-04T10:16:27",
         "last_attempt_status": "success",
-        "last_success_at": "2026-08-03T11:12:07",
+        "last_success_at": "2026-08-04T10:16:27",
         "last_error": "",
         "league_id": "trinity_ffl",
         "team_count": 10,
         "salary_cap": 200.0,
         "offensive_slots_evaluated": 8,
         "teams_with_underfilled_starters": 3,
+        "league_starter_points": 15136.7,
+        "league_starter_salary": 720.0,
+        "league_points_per_dollar": 21.02,
         "league_analysis_path": "02_system/database/trinity_ffl/league_analysis.csv"
       },
       "eav": {

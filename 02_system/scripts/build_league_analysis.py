@@ -1,4 +1,4 @@
-"""Build per-team power rank, positional starter counts, and salary/cap summary."""
+"""Build per-team power rank, starter efficiency, and salary/cap summary."""
 
 from __future__ import annotations
 
@@ -144,19 +144,25 @@ def optimal_lineup(
 
     leftover.sort(key=lambda player: player["our_score"], reverse=True)
 
-    superflex_candidates = [
-        player for player in leftover if player["position"] in superflex_eligible
-    ]
-    if superflex_candidates:
+    for _ in range(int(starters_config.get("SUPERFLEX", 0))):
+        superflex_candidates = [
+            player for player in leftover if player["position"] in superflex_eligible
+        ]
+        if not superflex_candidates:
+            break
         pick = superflex_candidates[0]
         starters.append(pick)
         leftover.remove(pick)
 
-    flex_candidates = [
-        player for player in leftover if player["position"] in flex_eligible
-    ]
-    if flex_candidates:
-        starters.append(flex_candidates[0])
+    for _ in range(int(starters_config.get("FLEX", 0))):
+        flex_candidates = [
+            player for player in leftover if player["position"] in flex_eligible
+        ]
+        if not flex_candidates:
+            break
+        pick = flex_candidates[0]
+        starters.append(pick)
+        leftover.remove(pick)
 
     total_score = sum(player["our_score"] for player in starters)
     return starters, total_score
@@ -215,6 +221,12 @@ def main() -> int:
     roster["real_salary_numeric"] = pd.to_numeric(
         roster.get("real_salary", ""), errors="coerce"
     ).fillna(0.0)
+    salary_by_player_id = (
+        roster[roster["player_id"].ne("")]
+        .drop_duplicates("player_id", keep="last")
+        .set_index("player_id")["real_salary_numeric"]
+        .to_dict()
+    )
     salary_by_team = (
         roster.groupby("fantasy_team")["real_salary_numeric"].sum().to_dict()
     )
@@ -230,6 +242,7 @@ def main() -> int:
                 "name": row.name,
                 "position": row.position,
                 "our_score": row.our_score_numeric,
+                "salary": float(salary_by_player_id.get(row.player_id, 0.0)),
             }
             for row in rostered[rostered["fantasy_team"].eq(team)].itertuples(
                 index=False
@@ -242,6 +255,10 @@ def main() -> int:
         for player in starters:
             position_counts[player["position"]] += 1
 
+        starter_salary = sum(player["salary"] for player in starters)
+        points_per_dollar = (
+            round(total_score / starter_salary, 2) if starter_salary > 0 else None
+        )
         total_salary = salary_by_team.get(team, 0.0)
         rows.append(
             {
@@ -253,6 +270,8 @@ def main() -> int:
                 "wr_starters": position_counts["WR"],
                 "te_starters": position_counts["TE"],
                 "starters_filled": len(starters),
+                "starter_salary": round(starter_salary, 2),
+                "points_per_dollar": points_per_dollar,
                 "roster_size": len(team_players),
                 "total_salary": round(total_salary, 2),
                 "remaining_cap": round(cap - total_salary, 2),
@@ -277,6 +296,8 @@ def main() -> int:
         "wr_starters",
         "te_starters",
         "starters_filled",
+        "starter_salary",
+        "points_per_dollar",
         "roster_size",
         "total_salary",
         "remaining_cap",
@@ -291,7 +312,11 @@ def main() -> int:
             f"expected {expected_teams} fantasy teams, found {len(fantasy_teams)}"
         )
 
-    slots_expected = sum(int(starters_config.get(p, 0)) for p in OFFENSE_POSITIONS) + 2
+    slots_expected = sum(
+        int(starters_config.get(position, 0)) for position in OFFENSE_POSITIONS
+    ) + int(starters_config.get("FLEX", 0)) + int(
+        starters_config.get("SUPERFLEX", 0)
+    )
     underfilled = table[table["starters_filled"].lt(slots_expected)]
     warnings = []
     if not underfilled.empty:
@@ -311,9 +336,16 @@ def main() -> int:
         f"Salary cap: {cap}",
         "",
         "POWER RANK",
-        table[["power_rank", "fantasy_team", "power_score", "remaining_cap"]].to_string(
-            index=False
-        ),
+        table[
+            [
+                "power_rank",
+                "fantasy_team",
+                "power_score",
+                "starter_salary",
+                "points_per_dollar",
+                "remaining_cap",
+            ]
+        ].to_string(index=False),
         "",
         "VALIDATION RESULT",
         "\n".join(f"- {failure}" for failure in failures) if failures else "PASS",
@@ -353,6 +385,17 @@ def main() -> int:
         "salary_cap": cap,
         "offensive_slots_evaluated": slots_expected,
         "teams_with_underfilled_starters": int(len(underfilled)),
+        "league_starter_points": round(float(table["power_score"].sum()), 2),
+        "league_starter_salary": round(float(table["starter_salary"].sum()), 2),
+        "league_points_per_dollar": (
+            round(
+                float(table["power_score"].sum())
+                / float(table["starter_salary"].sum()),
+                2,
+            )
+            if float(table["starter_salary"].sum()) > 0
+            else None
+        ),
         "league_analysis_path": LEAGUE_ANALYSIS_PATH.relative_to(
             PROJECT_ROOT
         ).as_posix(),
