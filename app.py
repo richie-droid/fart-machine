@@ -447,13 +447,16 @@ def build_supply_demand_table(
     rankings: pd.DataFrame,
     league_config: dict[str, Any],
 ) -> pd.DataFrame:
-    """Count free-agent supply and unfilled base starter demand by position."""
+    """Count starter-ranked free-agent supply and unfilled base demand."""
     free_agent_mask = (
         rankings["is_free_agent"].astype("string").str.lower().eq("true")
     )
     rostered = rankings[
         ~free_agent_mask & rankings["fantasy_team"].astype("string").ne("")
     ]
+    position_ranks = pd.to_numeric(
+        rankings["position_rank"], errors="coerce"
+    )
     teams = int(league_config.get("teams", 0))
     starter_config = league_config.get("roster", {}).get("starters", {})
 
@@ -471,7 +474,11 @@ def build_supply_demand_table(
         else:
             filled = 0
         supply = int(
-            (free_agent_mask & rankings["position"].eq(position)).sum()
+            (
+                free_agent_mask
+                & rankings["position"].eq(position)
+                & position_ranks.le(required)
+            ).sum()
         )
         rows.append(
             {
@@ -1035,7 +1042,8 @@ def render_league_analysis(league_config: dict[str, Any]) -> None:
                     height=250,
                 )
                 st.caption(
-                    "Supply is the current free-agent count. Demand is required "
+                    "Supply counts free agents ranked within the league-wide "
+                    "base starter cutoff at their position. Demand is required "
                     "base starter slots minus filled slots; FLEX/SUPERFLEX is ignored."
                 )
     else:

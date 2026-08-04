@@ -1278,9 +1278,11 @@ determine the EAV."
   optimal-lineup solver. Team Pts/$ is Power Score divided by starter salary.
   The league-wide card uses aggregate starter points divided by aggregate
   starter salary; it is not an average of team ratios.
-- The position supply/demand table counts all current free agents as supply.
-  Demand is configured base starter slots across the league minus filled base
-  slots, with FLEX and SUPERFLEX intentionally ignored.
+- The position supply/demand table counts only current free agents whose
+  Position Rank falls within the league-wide base starter cutoff at that
+  position (teams multiplied by configured base slots). Demand is configured
+  base starter slots across the league minus filled base slots, with FLEX and
+  SUPERFLEX intentionally ignored.
 
 ### Strategy label
 
