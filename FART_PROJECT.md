@@ -1241,19 +1241,31 @@ The settled default columns, in order, match `app.py` `DISPLAY_COLUMN_MAP`:
 1. Name
 2. Position
 3. NFL Team
-4. Hot/Cold
+4. Flag
 5. Estimated Auction Value
 6. Overall Rank
 7. Position Rank
-8. Dynasty ECR
-9. Boone Rank
-10. Our Rank vs Dynasty ECR
-11. Change Since Prior Refresh
-12. 7-Day Change
-13. Preseason Change
-14. Bye Week
-15. Age
-16. Experience
+8. Our Score
+9. Dynasty ECR
+10. Boone Rank
+11. Our Rank vs Dynasty ECR
+12. Change Since Prior Refresh
+13. 7-Day Change
+14. Preseason Change
+15. Bye Week
+16. Age
+17. Experience
+
+Two league-driven exceptions to that list:
+
+- **Our Score was promoted from optional to default on 2026-08-15.** It had
+  been in `OPTIONAL_COLUMN_MAP` (present in the grid but hidden, reachable
+  through the Columns panel). Every rank on the board derives from it, so
+  hiding it made the ranks read as an opaque verdict rather than a number
+  the user can check against the scoring inspector.
+- **A `league_type: "redraft"` league drops 9-11** (Dynasty ECR, Boone Rank,
+  Our Rank vs Dynasty ECR) via `app.py: board_columns()` — see
+  "Rankings-only leagues".
 
 Default position display limits:
 

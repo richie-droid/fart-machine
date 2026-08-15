@@ -122,6 +122,7 @@ DISPLAY_COLUMN_MAP = {
     "estimated_auction_value": "Estimated Auction Value",
     "overall_rank": "Overall Rank",
     "position_rank": "Position Rank",
+    "our_score": "Our Score",
     "dynasty_ecr": "Dynasty ECR",
     "boone_rank": "Boone Rank",
     "our_rank_vs_dynasty_ecr": "Our Rank vs Dynasty ECR",
@@ -133,8 +134,11 @@ DISPLAY_COLUMN_MAP = {
     "experience": "Experience",
 }
 
+# Available through the grid's Columns panel but hidden by default. Our Score
+# moved out of here and into DISPLAY_COLUMN_MAP on 2026-08-15: it's the value
+# every rank is derived from, so hiding it made the ranks look like an opaque
+# verdict rather than a number you can check.
 OPTIONAL_COLUMN_MAP = {
-    "our_score": "Our Score",
     "score_complete": "Score Complete",
     "score_warning": "Score Warning",
     "is_rookie": "Rookie",
@@ -1391,6 +1395,9 @@ def build_grid(
     )
     builder.configure_column("Overall Rank", width=125)
     builder.configure_column("Position Rank", width=125)
+    builder.configure_column(
+        "Our Score", width=110, type=["numericColumn"], precision=1
+    )
     builder.configure_column("Dynasty ECR", width=120, type=["numericColumn"])
     builder.configure_column("Boone Rank", width=115)
     builder.configure_column("Our Rank vs Dynasty ECR", header_name="Our vs ECR", width=120)
