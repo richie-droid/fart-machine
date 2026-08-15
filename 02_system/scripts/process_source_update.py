@@ -47,6 +47,51 @@ SOURCE_PIPELINES = {
 }
 
 
+def roster_step(league_id: str) -> tuple[str, tuple[str, ...]] | None:
+    """The pipeline step that produces roster.csv + player_availability.csv.
+
+    Roster-tracking leagues import a League Tycoon export; leagues without
+    roster tracking derive an all-available pool from the player master
+    instead. Returns None (and a caller-side error) only when a
+    roster-tracking league has no export on disk yet.
+    """
+    league_config = league_paths.load_league_config(league_id)
+    if not league_paths.roster_tracking_enabled(league_config):
+        return ("build_open_pool_availability.py", ("--league", league_id))
+    roster_path = league_paths.league_roster_dir(league_id) / "current_roster.csv"
+    if not roster_path.exists():
+        return None
+    return (
+        "import_league_tycoon_roster.py",
+        (str(roster_path), "--league", league_id),
+    )
+
+
+def downstream_steps(league_id: str) -> list[tuple[str, tuple[str, ...]]]:
+    """Rebuilds that run after FART rankings.
+
+    League Analysis reads real rostered salaries, so it means nothing for a
+    league without roster tracking. EAV usually does too -- but a league
+    priced from its own draft history needs no roster, so it still runs.
+    """
+    league_args = ("--league", league_id)
+    steps = [
+        ("build_fart_rankings.py", league_args),
+        ("validate_fart_rankings.py", league_args),
+    ]
+    league_config = league_paths.load_league_config(league_id)
+    tracks_rosters = league_paths.roster_tracking_enabled(league_config)
+    if tracks_rosters:
+        steps.append(("build_league_analysis.py", league_args))
+    uses_tier_pricing = (
+        str(league_config.get("auction", {}).get("pricing_model", ""))
+        == "historical_cost_tiers"
+    )
+    if tracks_rosters or uses_tier_pricing:
+        steps.append(("build_eav.py", league_args))
+    return steps
+
+
 def write_result(result: dict[str, Any], result_path: Path | None) -> None:
     payload = json.dumps(result, indent=2)
     if result_path is not None:
@@ -109,8 +154,8 @@ def process_source_update(
             "message": f"Unknown FART source: {source_key}",
             "processed_at": started_at,
         }
-    current_roster_path = league_paths.league_roster_dir(league_id) / "current_roster.csv"
-    if not current_roster_path.exists():
+    availability_step = roster_step(league_id)
+    if availability_step is None:
         return 1, {
             "status": "error",
             "source": source_key,
@@ -128,10 +173,7 @@ def process_source_update(
     )
     pipeline = [
         (source_config["updater"], updater_arguments),
-        (
-            "import_league_tycoon_roster.py",
-            (str(current_roster_path), "--league", league_id),
-        ),
+        availability_step,
         ("build_player_source_crosswalk.py", ("--league", league_id)),
         # The validator cross-checks coverage against this league's
         # crosswalk, so it must run after the crosswalk rebuild above --
@@ -139,10 +181,7 @@ def process_source_update(
         # hasn't been built yet (a brand-new league, or a hosted volume
         # seeded before this league existed).
         (source_config["validator"], league_args),
-        ("build_fart_rankings.py", ("--league", league_id)),
-        ("validate_fart_rankings.py", ("--league", league_id)),
-        ("build_league_analysis.py", ("--league", league_id)),
-        ("build_eav.py", ("--league", league_id)),
+        *downstream_steps(league_id),
     ]
 
     steps = []
@@ -192,8 +231,8 @@ def process_all_sources(
     a brand-new league or freshly seeded hosted volume) fails outright.
     """
     started_at = datetime.now().isoformat(timespec="seconds")
-    current_roster_path = league_paths.league_roster_dir(league_id) / "current_roster.csv"
-    if not current_roster_path.exists():
+    availability_step = roster_step(league_id)
+    if availability_step is None:
         return 1, {
             "status": "error",
             "message": "A current league roster is required before refreshing sources.",
@@ -258,10 +297,7 @@ def process_all_sources(
     # Phase 2: rebuild the roster/crosswalk once, now that whichever
     # sources succeeded have fresh data on disk.
     crosswalk_pipeline = [
-        (
-            "import_league_tycoon_roster.py",
-            (str(current_roster_path), "--league", league_id),
-        ),
+        availability_step,
         ("build_player_source_crosswalk.py", ("--league", league_id)),
     ]
     for script_name, arguments in crosswalk_pipeline:
@@ -327,13 +363,7 @@ def process_all_sources(
         }
 
     # Phase 4: rebuild FART once from whichever sources are now valid.
-    downstream_pipeline = [
-        ("build_fart_rankings.py", ("--league", league_id)),
-        ("validate_fart_rankings.py", ("--league", league_id)),
-        ("build_league_analysis.py", ("--league", league_id)),
-        ("build_eav.py", ("--league", league_id)),
-    ]
-    for script_name, arguments in downstream_pipeline:
+    for script_name, arguments in downstream_steps(league_id):
         step = run_python_script(script_name, *arguments)
         if step["return_code"] != 0:
             for result in source_results:

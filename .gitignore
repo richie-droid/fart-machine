@@ -23,3 +23,6 @@ logs/**
 !02_system/raw/yahoo/.gitkeep
 !logs/.gitkeep
 .env
+
+# Local agent/editor tooling (not app code)
+.claude/

@@ -29,7 +29,7 @@ If a count or timestamp in this document differs from a current generated file,
 inspect the current pipeline output and update this handoff rather than blindly
 preserving the stale value.
 
-## Status at a glance (updated 2026-08-03)
+## Status at a glance (updated 2026-08-15)
 
 | Area | Status |
 |------|--------|
@@ -39,8 +39,10 @@ preserving the stale value.
 | Hosted deployment (Railway, GitHub auto-redeploy, persistent volume) | Implemented (2026-08-01) |
 | League Analysis (power rank, positional starters, starter Pts/$, supply/demand, budget, Claude strategy label) | Expanded and implemented (2026-08-04) |
 | EAV | v6 implemented and **enabled in the dashboard** (2026-08-02): composite-rank exponential decay reverse-engineered from user's manual calibration, reviewed and approved by the user (see "Estimated Auction Value"). **Manually overridable for QB/RB/WR/TE (2026-08-02)**, same pattern as Hot/Cold — see "Estimated Auction Value manual overrides" |
-| Hot/Cold player flags | Implemented (2026-08-02): user-editable manual flag column in the FART grid, green/red font, persisted per-league to `02_system/database/<league_id>/player_flags.csv` (see "Hot/Cold player flags") |
-| Multi-league support | Implemented (2026-08-02): the pipeline and dashboard are genuinely multi-tenant — every script takes `--league`, every per-league output lives under `02_system/database/<league_id>/`, and the dashboard's league selector discovers leagues dynamically from `00_admin/leagues/*.json` (see "Multi-league architecture" and `docs/adding-a-league.md`). Two leagues live today: `rk_dynasty` and `league_of_fantasy`. Three bootstrap-ordering bugs surfaced by the first hosted deploy and by adding the second league are fixed — see "Three real bugs found and fixed after the first hosted deploy" before touching this again. |
+| Player flags (green/yellow/red) | Implemented (2026-08-02 as Hot/Cold, **widened to three buckets 2026-08-15**): user-editable column in the FART grid, now shown as 🟢/🟡/🔴 icons under the header "Flag", persisted per-league to `02_system/database/<league_id>/player_flags.csv` (see "Player flags") |
+| Rankings-only leagues (`roster_tracking: false`) | Implemented (2026-08-15): a league with no roster to import — the whole player master is treated as available, My Team/League Analysis are omitted, and the roster upload step is replaced by `build_open_pool_availability.py` (see "Rankings-only leagues") |
+| Historical cost-tier auction pricing | Implemented (2026-08-15): an EAV model for leagues with no rostered salaries to anchor to, priced from the league's own past drafts (see "Historical cost-tier pricing") |
+| Multi-league support | Implemented (2026-08-02): the pipeline and dashboard are genuinely multi-tenant — every script takes `--league`, every per-league output lives under `02_system/database/<league_id>/`, and the dashboard's league selector discovers leagues dynamically from `00_admin/leagues/*.json` (see "Multi-league architecture" and `docs/adding-a-league.md`). Four leagues live today: `rk_dynasty`, `league_of_fantasy`, `trinity_ffl`, and `the_brethren` (the first with `roster_tracking: false` — see "Rankings-only leagues"). Three bootstrap-ordering bugs surfaced by the first hosted deploy and by adding the second league are fixed — see "Three real bugs found and fixed after the first hosted deploy" before touching this again. |
 | League Analysis/Strategy refinement (free-agent availability at position of need) | Deferred, depends on EAV |
 | Midseason trade-deadline workflows | Deferred |
 | ESPN enrichment, FantasyPros as an active source | Retired 2026-08-01; do not restore without explicit user request |
@@ -424,14 +426,32 @@ Still open for whoever picks this back up next:
   user decision in the original design conversation — this model is meant
   to be fully independent of them.
 
-### Hot/Cold player flags (implemented 2026-08-02)
+### Player flags (implemented 2026-08-02 as Hot/Cold, widened 2026-08-15)
 
 A user-editable manual annotation, independent of EAV or any other computed
-field. In the FART grid, the "Hot/Cold" column (positioned right after
-NFL Team) is an editable cell: click a row's cell and pick blank / Hot /
-Cold from the dropdown. Hot renders in green (`#3ddc84`), Cold in red
-(`#ff6b6b`); leaving it blank means the player isn't flagged, which is the
-default and expected state for most players.
+field. In the FART grid, the **"Flag"** column (positioned right after NFL
+Team) is an editable cell: click a row's cell and pick blank / 🟢 / 🟡 / 🔴
+from the dropdown. Leaving it blank means the player isn't flagged, which is
+the default and expected state for most players.
+
+**Two-bucket Hot/Cold became three-bucket green/yellow/red on 2026-08-15**
+so draft prep has a middle "maybe" state, not just buy/avoid.
+
+- **The file stores names, the grid shows icons.** `player_flags.csv` holds
+  `Green`/`Yellow`/`Red`, so it stays greppable and diffable and never
+  depends on emoji surviving a round-trip through a Windows-default
+  encoding. `PLAYER_FLAG_ICONS` maps name to icon on read and
+  `PLAYER_FLAG_BY_ICON` maps back on write.
+- **The icon has to be the cell value.** `allow_unsafe_jscode=False` on the
+  AgGrid call, so a custom `cellRenderer` isn't available — hence the
+  mapping rather than a renderer. Don't "simplify" this by storing emoji.
+- **Legacy values are translated forward, not dropped.** `Hot` -> `Green`
+  and `Cold` -> `Red` via `LEGACY_PLAYER_FLAGS` in `load_player_flags`.
+  This is not cosmetic: the Railway volume outlives any deploy, so flags
+  saved under the old scheme are still on disk. Verified live against a
+  seeded legacy row.
+- The rename also touched `fart_config.json`'s shared `default_columns`
+  ("Hot/Cold" -> "Flag"), which applies to every league.
 
 Implementation (`app.py`):
 
@@ -554,6 +574,80 @@ scoring rules — the one place raw global data becomes league-specific),
 and `02_system/database/ranking_snapshots/<league_id>/` (both already used
 this convention before the rest of the system caught up) and
 `logs/<league_id>/`.
+
+### Rankings-only leagues (`roster_tracking: false`, 2026-08-15)
+
+Every league before The Brethren was a contract/salary-cap league on League
+Tycoon, where FART's job includes tracking who owns whom. `the_brethren` is
+an ESPN **redraft** league added purely to project points under its own
+scoring rules ahead of a Sep 5 auction — there is no roster to import,
+because before the draft nobody owns anyone.
+
+Setting `"roster_tracking": false` in the league config makes three changes:
+
+1. **`build_open_pool_availability.py` replaces `import_league_tycoon_roster.py`**
+   in the pipeline. It writes the same two files that step normally
+   produces — an empty `roster.csv` carrying the real column headers, and a
+   `player_availability.csv` marking every player in the master a free
+   agent. Everything downstream (crosswalk, rankings, validators) then runs
+   completely unchanged. The empty roster's headers matter: the crosswalk
+   builder selects columns off that frame even when it has zero rows.
+2. **My Team and League Analysis are omitted from the dashboard**, not
+   rendered empty — both answer "who owns what, at what salary".
+3. **The roster uploader is hidden**, and the "no data yet" message drops
+   its instruction to upload one.
+
+`league_paths.roster_tracking_enabled()` is the single predicate; it
+defaults to `True`, so every existing league is unaffected.
+
+Two further switches are independent of roster tracking:
+
+- `league_type: "redraft"` drops Dynasty ECR, Boone Rank, and Our Rank vs
+  Dynasty ECR from the ranking board (`app.py: board_columns()`) and sets
+  EAV's composite rank to 100% Our Score. Dynasty market data rewards youth
+  you will not own past this season, so next to a good Our Score a poor
+  Dynasty ECR reads as a warning it is not.
+- `auction.pricing_model: "historical_cost_tiers"` — see below.
+
+### Historical cost-tier pricing (2026-08-15)
+
+The v6 composite-decay EAV anchors its ceiling to **current rostered
+salaries**. A redraft league has none before its auction, so that model
+degenerates: with nobody rostered the ceiling falls back to the minimum bid
+and every player prices at $1.
+
+For leagues that set `auction.pricing_model: "historical_cost_tiers"`,
+`build_eav.py` branches to `run_tier_pricing()` instead. It reads
+`00_admin/draft_history/<league_id>/draft_results.csv`
+(`season,fantasy_team,pick,player,position,amount`) and:
+
+1. Ranks every pick **within its own season** by cost, and buckets those
+   ranks into the bands in `auction.cost_tiers`.
+2. Takes the mean cost inside each band, then averages those means **across
+   seasons, weighting each season equally**. Pooling all seasons together
+   would let a draft with more expensive picks dominate; this league's
+   scoring rules drifted year to year, so a dollar figure is only
+   meaningful relative to the other picks in its own draft.
+3. Prices the tail — everything ranked past the last band — at the mean
+   cost of those picks, so the curve doesn't cliff.
+4. Applies it prospectively: this season's free agents are ranked by Our
+   Score, bucketed into the same bands, and charged that tier's price.
+
+`the_brethren` currently carries 528 picks across 2023–2025 in ten bands
+(1-5, 6-12, 13-18, 19-24, 25-40, then 15 at a time to 115), producing
+$75 / $65 / $55 / $45 / $30 / $15 / $7 / $4 / $2 / $1 with a $1 tail. The
+per-season means agree closely at every tier, which is the signal that the
+tier structure is capturing real behavior rather than noise.
+
+Adding a season is appending rows and re-running `build_eav.py --league
+<id>`. **Integrity check on any newly transcribed season**: each team's
+`amount` must sum to at most the salary cap, and the pick count must equal
+teams x roster size. That check caught two misread columns when the 2024
+and 2023 boards were first transcribed from screenshots.
+
+Note this model needs no roster, so `process_source_update.py` runs EAV for
+a `roster_tracking: false` league when tier pricing is configured, while
+still skipping League Analysis.
 
 **Deliberate simplification**: `player_source_crosswalk.csv` mixes globally
 -invariant columns (Sleeper/DynastyProcess/Boone source-match, ~30 of ~40
@@ -748,6 +842,35 @@ enough information:
 
 These exclusions are part of the validation detail and should remain visible.
 Do not silently claim exact league scoring while they remain excluded.
+
+### Points per rush attempt (added 2026-08-15)
+
+`scoring.rushing.attempt` scores each projected carry. It defaults to 0, so
+every league that predates it is unaffected — but where a league does award
+it, leaving it out is not a rounding error. The Brethren pays 0.5/carry,
+which is roughly **+140 points** for a workhorse back and completely
+reorders the board (RBs take 9 of the top 12 there). Scored in
+`sleeper_projection_core.score_row` off Sleeper's `rush_att`, and surfaced
+in the scoring inspector by `scoring_detail.component_specs`, which inserts
+the row **only when the multiplier is non-zero** — a 0-point row is noise
+everywhere else, but omitting a scored component would break
+`build_scoring_detail`'s math check.
+
+### Defensive touchdown points are opt-in per league
+
+`score_row` sums Sleeper's four DST touchdown projections (`pass_int_td`,
+`def_fum_td`, `def_kr_td`, `pr_td`) into one bucket, so a single point value
+has to cover all four. That value was hardcoded at 8 until 2026-08-15 and is
+now read from `scoring.dst.projected_defensive_touchdown_points`, **falling
+back to 8 when the key is absent**.
+
+The fallback is deliberate, not laziness. `league_of_fantasy` and
+`trinity_ffl` both declare 6 in their `scoring.dst` blocks yet have always
+been scored at 8; reading their existing config would silently restate every
+DST Our Score already published for those leagues. The user chose
+(2026-08-15) to fix only the new league and leave that discrepancy standing.
+**Set the key on a league to opt it in.** `scoring_detail.py` mirrors this
+default — the two must agree or the inspector's math check fails.
 
 ## Active source contracts
 
@@ -1108,7 +1231,7 @@ The local dashboard table is interactive and supports:
 - Column hiding
 - Pinning
 - Reordering
-- Two user-editable columns: Hot/Cold (see "Hot/Cold player flags" above)
+- Two user-editable columns: Flag (see "Player flags" above)
   and Estimated Auction Value for QB/RB/WR/TE (see "Estimated Auction Value
   manual overrides" above). Every other column is read-only, computed by
   the pipeline.
@@ -1218,9 +1341,9 @@ The last known complete validation passed for:
   FART grid, overrides `build_eav.py`'s computed value and survives its
   recomputes, persisted independently of the pipeline — see "Estimated
   Auction Value manual overrides".
-- Hot/Cold player flags (2026-08-02): user-editable manual annotation in
-  the FART grid, persisted independently of the pipeline — see "Hot/Cold
-  player flags".
+- Player flags (2026-08-02, widened to green/yellow/red 2026-08-15):
+  user-editable manual annotation in the FART grid, persisted independently
+  of the pipeline — see "Player flags".
 - Multi-league support (2026-08-02): the pipeline and dashboard genuinely
   support more than one league now, not just one hardcoded to `rk_dynasty`
   — see "Multi-league architecture" and `docs/adding-a-league.md`.
@@ -1370,7 +1493,7 @@ Per-league (`02_system/database/<league_id>/`, e.g. `rk_dynasty/`):
 - `fart_rankings.csv`
 - `league_analysis.csv`
 - `player_flags.csv` — user's manual Hot/Cold flags; not a pipeline output,
-  no script writes it except `app.py` itself (see "Hot/Cold player flags").
+  no script writes it except `app.py` itself (see "Player flags").
   May not exist if nothing is flagged yet.
 - `eav_overrides.csv` — user's manual EAV overrides for QB/RB/WR/TE; not a
   pipeline output, no script writes it except `app.py` itself (see
@@ -1550,10 +1673,10 @@ Use this as a regression checklist:
   history. Historical draft salaries are not comparable across years (cap
   was raised) and are not used — that part was settled before v6 and still
   is.
-- Hot/Cold player flags (2026-08-02): user-editable, green/red, persisted
-  per-league to `02_system/database/<league_id>/player_flags.csv`,
-  independent of every pipeline script — see "Hot/Cold player flags" for
-  full detail.
+- Player flags (2026-08-02, widened 2026-08-15): user-editable
+  green/yellow/red buckets shown as icons, persisted per-league to
+  `02_system/database/<league_id>/player_flags.csv`, independent of every
+  pipeline script — see "Player flags" for full detail.
 - EAV manual overrides (2026-08-02): editable for QB/RB/WR/TE, amber when
   overridden, persisted per-league to
   `02_system/database/<league_id>/eav_overrides.csv`, overrides

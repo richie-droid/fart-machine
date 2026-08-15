@@ -87,6 +87,13 @@ EAV_POSITIONS = ("QB", "RB", "WR", "TE")
 # calibration rows per position).
 COMPOSITE_RANK_OS_WEIGHT = 0.78
 
+# Redraft leagues get no Dynasty ECR weight at all. The 0.22 above buys a
+# long-term-value correction -- it is what prices an aging Mike Evans below
+# a younger Christian Watson at similar Our Scores. In a league you re-draft
+# every year that correction is backwards: you are buying this season only,
+# and the aging veteran is worth exactly his projection.
+REDRAFT_COMPOSITE_RANK_OS_WEIGHT = 1.0
+
 # Exponential decay rate per position, fit against the same calibration
 # file with the weight above held fixed. TE has no calibration tab yet;
 # it uses the mean of QB/RB/WR as a placeholder.
@@ -193,6 +200,93 @@ def update_failure_status(attempted_at: str, error: str, league_id: str) -> None
     atomic_write_json(status, STATUS_PATH)
 
 
+def draft_history_path(league_id: str) -> Path:
+    """Past draft results for one league.
+
+    Lives under 00_admin/ rather than 01_input/ on purpose: 01_input is
+    gitignored as local user data, so a file there never reaches the hosted
+    deploy and tier pricing would fail on Railway while working locally.
+    This is committed reference data the pricing model can't run without.
+    """
+    return (
+        league_paths.ADMIN_DIR
+        / "draft_history"
+        / league_id
+        / "draft_results.csv"
+    )
+
+
+def historical_tier_prices(
+    history: pd.DataFrame,
+    tiers: list[dict[str, Any]],
+) -> tuple[dict[int, float], float, dict[str, Any]]:
+    """What each cost tier actually went for, averaged across seasons.
+
+    Within a season every pick is ranked by what it cost, then bucketed into
+    the configured rank bands (tier 1 = the five most expensive players,
+    and so on). The tier's price is the mean cost inside that band.
+
+    Seasons are averaged equally rather than pooled: scoring rules have
+    drifted across these years, so a dollar figure is only meaningful
+    relative to the other 191 picks in its own draft. Pooling would let a
+    season with more expensive picks dominate; averaging the per-season tier
+    means keeps each draft one vote.
+
+    Also returns a tail price -- the mean cost of everything ranked past the
+    last band -- so free agents outside the top tiers get a real replacement
+    price instead of falling off a cliff.
+    """
+    per_season_tier_means: dict[int, list[float]] = {
+        int(tier["tier"]): [] for tier in tiers
+    }
+    per_season_tail_means: list[float] = []
+    last_rank = max(int(tier["to_rank"]) for tier in tiers)
+    season_detail: dict[str, Any] = {}
+
+    for season, group in history.groupby("season"):
+        ranked = group.sort_values("amount", ascending=False).reset_index(drop=True)
+        ranked["cost_rank"] = ranked.index + 1
+        detail: dict[str, Any] = {}
+        for tier in tiers:
+            tier_id = int(tier["tier"])
+            band = ranked[
+                ranked["cost_rank"].between(
+                    int(tier["from_rank"]), int(tier["to_rank"])
+                )
+            ]
+            if band.empty:
+                continue
+            mean_cost = float(band["amount"].mean())
+            per_season_tier_means[tier_id].append(mean_cost)
+            detail[f"tier_{tier_id}"] = round(mean_cost, 2)
+        tail = ranked[ranked["cost_rank"].gt(last_rank)]
+        if not tail.empty:
+            tail_mean = float(tail["amount"].mean())
+            per_season_tail_means.append(tail_mean)
+            detail["tail"] = round(tail_mean, 2)
+        detail["picks"] = int(len(ranked))
+        season_detail[str(season)] = detail
+
+    tier_prices = {
+        tier_id: float(pd.Series(values).mean())
+        for tier_id, values in per_season_tier_means.items()
+        if values
+    }
+    tail_price = (
+        float(pd.Series(per_season_tail_means).mean())
+        if per_season_tail_means
+        else 1.0
+    )
+    return tier_prices, tail_price, season_detail
+
+
+def tier_for_rank(rank: int, tiers: list[dict[str, Any]]) -> int | None:
+    for tier in tiers:
+        if int(tier["from_rank"]) <= rank <= int(tier["to_rank"]):
+            return int(tier["tier"])
+    return None
+
+
 def round_to_auction_increment(value: float) -> float:
     """Round to a whole dollar under $10, or the nearest $5 at/above $10.
 
@@ -212,6 +306,160 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def run_tier_pricing(
+    league_id: str,
+    league_config: dict[str, Any],
+    all_players: pd.DataFrame,
+    started_at: str,
+    all_rankings_path: Path,
+    fart_rankings_path: Path,
+    report_path: Path,
+) -> int:
+    """Price free agents from what each cost tier went for historically.
+
+    The composite-decay model above prices against *current rostered
+    salaries*, which a redraft league doesn't have -- before the auction
+    nobody is rostered, so there is no market to anchor to. What this
+    league does have is three years of its own draft results, so the anchor
+    becomes historical: rank this year's free agents by Our Score, bucket
+    them into the same rank tiers, and charge what that tier has actually
+    cost.
+
+    Scoring rules drifted across those seasons, so the dollar amounts are
+    only compared within their own draft -- see historical_tier_prices().
+    """
+    tiers = list(league_config["auction"]["cost_tiers"])
+    minimum_bid = float(league_config["auction"]["minimum_bid"])
+    history_path = draft_history_path(league_id)
+    if not history_path.exists():
+        error = f"Tier pricing needs draft history at {history_path}"
+        print(error)
+        update_failure_status(started_at, error, league_id)
+        return 1
+
+    history = pd.read_csv(history_path)
+    history["amount"] = pd.to_numeric(history["amount"], errors="coerce")
+    history = history.dropna(subset=["amount"])
+    if history.empty:
+        error = f"Draft history has no usable amounts: {history_path}"
+        print(error)
+        update_failure_status(started_at, error, league_id)
+        return 1
+
+    tier_prices, tail_price, season_detail = historical_tier_prices(history, tiers)
+    last_rank = max(int(tier["to_rank"]) for tier in tiers)
+
+    free_agents = all_players[
+        all_players["is_free_agent"].str.lower().eq("true")
+        & all_players["position"].isin(EAV_POSITIONS)
+        & all_players["our_score"].ne("")
+    ].copy()
+    if free_agents.empty:
+        error = "No free agents with Our Score found at QB/RB/WR/TE."
+        print(error)
+        update_failure_status(started_at, error, league_id)
+        return 1
+
+    free_agents["our_score_numeric"] = pd.to_numeric(
+        free_agents["our_score"], errors="coerce"
+    ).fillna(0.0)
+    free_agents = free_agents.sort_values(
+        ["our_score_numeric", "name"], ascending=[False, True]
+    ).reset_index(drop=True)
+    free_agents["value_rank"] = free_agents.index + 1
+    free_agents["tier"] = free_agents["value_rank"].map(
+        lambda rank: tier_for_rank(int(rank), tiers)
+    )
+    free_agents["raw_value"] = free_agents["tier"].map(
+        lambda tier: tier_prices.get(tier, tail_price) if tier else tail_price
+    )
+    free_agents["curve_value"] = (
+        free_agents["raw_value"]
+        .apply(round_to_auction_increment)
+        .clip(lower=minimum_bid)
+    )
+
+    eav_by_player_id = {
+        row["player_id"]: max(round(row["curve_value"]), minimum_bid)
+        for _, row in free_agents.iterrows()
+    }
+
+    def apply_eav(frame: pd.DataFrame) -> pd.DataFrame:
+        updated = frame.copy()
+        updated["estimated_auction_value"] = updated["player_id"].map(
+            lambda pid: (
+                str(int(eav_by_player_id[pid])) if pid in eav_by_player_id else ""
+            )
+        )
+        return updated
+
+    updated_all_players = apply_eav(all_players)
+    fart_rankings = pd.read_csv(fart_rankings_path, dtype=str).fillna("")
+    updated_fart_rankings = apply_eav(fart_rankings)
+
+    assigned_total = sum(eav_by_player_id.values())
+    seasons = sorted(str(season) for season in history["season"].unique())
+    report_lines = [
+        "EAV BUILD REPORT (historical cost tiers)",
+        "",
+        f"Built at: {started_at}",
+        f"Draft history: {history_path.name} "
+        f"({len(history):,} picks across seasons {', '.join(seasons)})",
+        f"Total assigned across all free agents: ${assigned_total:,.0f}",
+        f"Free agents valued: {len(eav_by_player_id):,}",
+        "",
+        "TIER PRICES (mean cost within the rank band, averaged across seasons)",
+    ]
+    for tier in tiers:
+        tier_id = int(tier["tier"])
+        price = tier_prices.get(tier_id)
+        report_lines.append(
+            f"Tier {tier_id} (value ranks {tier['from_rank']}-{tier['to_rank']}): "
+            + (f"${price:.2f}" if price is not None else "no history")
+        )
+    report_lines.append(f"Beyond rank {last_rank}: ${tail_price:.2f}")
+    report_lines += ["", "PER-SEASON TIER MEANS"]
+    for season in seasons:
+        report_lines.append(f"{season}: {season_detail.get(season, {})}")
+    report_lines += ["", "TOP 25 BY VALUE RANK"]
+    for _, row in free_agents.head(25).iterrows():
+        report_lines.append(
+            f"  {int(row['value_rank']):>3}  {row['name']:<26} {row['position']:<3} "
+            f"Our Score {row['our_score_numeric']:>7.1f}  "
+            f"tier {row['tier']}  ${row['curve_value']:.0f}"
+        )
+    atomic_write_text("\n".join(report_lines), report_path)
+
+    atomic_write_csv(updated_all_players, all_rankings_path)
+    atomic_write_csv(updated_fart_rankings, fart_rankings_path)
+
+    status = load_status()
+    status["derived_outputs"].setdefault(league_id, {})["eav"] = {
+        "last_attempt_at": started_at,
+        "last_attempt_status": "success",
+        "last_success_at": started_at,
+        "last_error": "",
+        "methodology": "historical_cost_tiers",
+        "draft_history_seasons": seasons,
+        "draft_history_picks": int(len(history)),
+        "tier_prices": {
+            str(tier_id): round(price, 2)
+            for tier_id, price in sorted(tier_prices.items())
+        },
+        "tail_price": round(tail_price, 2),
+        "per_season_tier_means": season_detail,
+        "assigned_total": round(assigned_total, 2),
+        "players_valued": len(eav_by_player_id),
+    }
+    atomic_write_json(status, STATUS_PATH)
+
+    print(f"Assigned total: ${assigned_total:,.0f}")
+    print(f"Free agents valued: {len(eav_by_player_id):,}")
+    print(f"Report: {report_path}")
+    print("EAV build passed (historical cost tiers).")
+    return 0
+
+
 def main() -> int:
     started_at = datetime.now().isoformat(timespec="seconds")
     args = parse_args()
@@ -224,12 +472,21 @@ def main() -> int:
     ROSTER_PATH = league_paths.league_db_path(league_id, "roster.csv")
     REPORT_PATH = league_paths.league_log_path(league_id, "eav_build.txt")
 
-    required_paths = [
-        league_config_path,
-        ALL_RANKINGS_PATH,
-        FART_RANKINGS_PATH,
-        ROSTER_PATH,
-    ]
+    # The composite-decay model needs a roster to read salaries off; tier
+    # pricing doesn't, so its required-file set is checked separately below.
+    required_paths = [league_config_path, ALL_RANKINGS_PATH, FART_RANKINGS_PATH]
+    league_config = (
+        league_paths.load_league_config(league_id)
+        if league_config_path.exists()
+        else {}
+    )
+    uses_tier_pricing = (
+        str(league_config.get("auction", {}).get("pricing_model", ""))
+        == "historical_cost_tiers"
+    )
+    if not uses_tier_pricing:
+        required_paths.append(ROSTER_PATH)
+
     missing_paths = [path for path in required_paths if not path.exists()]
     if missing_paths:
         error = "EAV build is missing required files: " + ", ".join(
@@ -239,8 +496,24 @@ def main() -> int:
         update_failure_status(started_at, error, league_id)
         return 1
 
-    league_config = league_paths.load_league_config(league_id)
+    if uses_tier_pricing:
+        return run_tier_pricing(
+            league_id,
+            league_config,
+            pd.read_csv(ALL_RANKINGS_PATH, dtype=str).fillna(""),
+            started_at,
+            ALL_RANKINGS_PATH,
+            FART_RANKINGS_PATH,
+            REPORT_PATH,
+        )
+
     minimum_bid = float(league_config["auction"]["minimum_bid"])
+    is_redraft = str(league_config.get("league_type", "")) == "redraft"
+    composite_rank_os_weight = (
+        REDRAFT_COMPOSITE_RANK_OS_WEIGHT
+        if is_redraft
+        else COMPOSITE_RANK_OS_WEIGHT
+    )
     all_players = pd.read_csv(ALL_RANKINGS_PATH, dtype=str).fillna("")
     roster = pd.read_csv(ROSTER_PATH, dtype=str).fillna("")
 
@@ -319,8 +592,8 @@ def main() -> int:
         free_agents["ecr_rank"] = free_agents["ecr_rank"].fillna(worst_ecr_rank)
 
         free_agents["composite_rank"] = (
-            COMPOSITE_RANK_OS_WEIGHT * free_agents["os_rank"]
-            + (1 - COMPOSITE_RANK_OS_WEIGHT) * free_agents["ecr_rank"]
+            composite_rank_os_weight * free_agents["os_rank"]
+            + (1 - composite_rank_os_weight) * free_agents["ecr_rank"]
         )
         best_composite_rank = float(free_agents["composite_rank"].min())
 
@@ -391,7 +664,8 @@ def main() -> int:
         f"Total assigned across all free agents: ${assigned_total:,.0f}",
         f"Free agents valued: {len(eav_by_player_id):,}",
         f"Composite rank weight (Our Score / Dynasty ECR): "
-        f"{COMPOSITE_RANK_OS_WEIGHT:.2f} / {1 - COMPOSITE_RANK_OS_WEIGHT:.2f}",
+        f"{composite_rank_os_weight:.2f} / {1 - composite_rank_os_weight:.2f}"
+        + (" (redraft: no dynasty weight)" if is_redraft else ""),
         "",
         "PER-POSITION SUMMARY",
     ]
@@ -423,7 +697,7 @@ def main() -> int:
         "last_success_at": started_at,
         "last_error": "",
         "methodology": "composite_rank_decay_v6",
-        "composite_rank_os_weight": COMPOSITE_RANK_OS_WEIGHT,
+        "composite_rank_os_weight": composite_rank_os_weight,
         "decay_rate": DECAY_RATE,
         "assigned_total": round(assigned_total, 2),
         "players_valued": len(eav_by_player_id),

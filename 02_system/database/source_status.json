@@ -3,9 +3,9 @@
   "sources": {
     "sleeper_projections": {
       "enabled": true,
-      "last_attempt_at": "2026-08-02T21:14:45",
+      "last_attempt_at": "2026-08-15T09:23:36",
       "last_attempt_status": "success",
-      "last_success_at": "2026-08-02T21:14:45",
+      "last_success_at": "2026-08-15T09:23:36",
       "last_error": "",
       "data_as_of": "2026-08-02T07:51:14Z",
       "response_source": "cache",
@@ -21,13 +21,13 @@
       "new_player_identities": 0,
       "incomplete_kicker_scores": 44,
       "canonical_projection_path": "02_system/database/sleeper_current_projections.csv",
-      "canonical_score_path": "02_system/database/league_of_fantasy/scored_projections.csv"
+      "canonical_score_path": "02_system/database/the_brethren/scored_projections.csv"
     },
     "dynastyprocess": {
       "enabled": true,
-      "last_attempt_at": "2026-08-02T17:21:27",
+      "last_attempt_at": "2026-08-15T09:23:38",
       "last_attempt_status": "success",
-      "last_success_at": "2026-08-02T17:21:27",
+      "last_success_at": "2026-08-15T09:23:38",
       "last_error": "",
       "data_as_of": "2026-07-24",
       "response_source": "cache",
@@ -46,9 +46,9 @@
     },
     "boone": {
       "enabled": true,
-      "last_attempt_at": "2026-08-02T17:21:28",
+      "last_attempt_at": "2026-08-15T09:23:39",
       "last_attempt_status": "success",
-      "last_success_at": "2026-08-02T17:21:28",
+      "last_success_at": "2026-08-15T09:23:39",
       "last_error": "",
       "data_as_of": "Wed, Jul 15, 2026",
       "response_source": "cache",
@@ -115,9 +115,9 @@
         "league_analysis_path": "02_system/database/rk_dynasty/league_analysis.csv"
       },
       "eav": {
-        "last_attempt_at": "2026-08-02T21:13:53",
+        "last_attempt_at": "2026-08-15T09:21:21",
         "last_attempt_status": "success",
-        "last_success_at": "2026-08-02T21:13:53",
+        "last_success_at": "2026-08-15T09:21:21",
         "last_error": "",
         "methodology": "composite_rank_decay_v6",
         "composite_rank_os_weight": 0.78,
@@ -311,9 +311,9 @@
         "league_analysis_path": "02_system/database/league_of_fantasy/league_analysis.csv"
       },
       "eav": {
-        "last_attempt_at": "2026-08-02T21:14:51",
+        "last_attempt_at": "2026-08-15T09:21:23",
         "last_attempt_status": "success",
-        "last_success_at": "2026-08-02T21:14:51",
+        "last_success_at": "2026-08-15T09:21:23",
         "last_error": "",
         "methodology": "composite_rank_decay_v6",
         "composite_rank_os_weight": 0.78,
@@ -507,9 +507,9 @@
         "league_analysis_path": "02_system/database/trinity_ffl/league_analysis.csv"
       },
       "eav": {
-        "last_attempt_at": "2026-08-03T11:12:10",
+        "last_attempt_at": "2026-08-15T09:21:22",
         "last_attempt_status": "success",
-        "last_success_at": "2026-08-03T11:12:10",
+        "last_success_at": "2026-08-15T09:21:22",
         "last_error": "",
         "methodology": "composite_rank_decay_v6",
         "composite_rank_os_weight": 0.78,
@@ -659,6 +659,105 @@
             ]
           }
         }
+      }
+    },
+    "the_brethren": {
+      "fart_rankings": {
+        "last_attempt_at": "2026-08-15T09:23:47",
+        "last_attempt_status": "success",
+        "last_success_at": "2026-08-15T09:23:47",
+        "last_error": "",
+        "league_id": "the_brethren",
+        "rank_scope": "all_players_with_our_score",
+        "display_pool": "league_free_agents",
+        "tie_method": "shared_min_rank",
+        "all_player_rows": 818,
+        "free_agent_rows": 818,
+        "scored_rows": 633,
+        "overall_ranked_rows": 557,
+        "position_ranked_rows": 633,
+        "ecr_comparison_rows": 509,
+        "current_snapshot_id": "20260815T140441285267Z",
+        "current_snapshot_at": "2026-08-15T14:04:41Z",
+        "snapshot_created": false,
+        "snapshot_count": 1,
+        "prior_snapshot_id": "",
+        "seven_day_snapshot_id": "",
+        "preseason_baseline_snapshot_id": "20260815T140441285267Z",
+        "all_player_path": "02_system/database/the_brethren/all_player_rankings.csv",
+        "fart_path": "02_system/database/the_brethren/fart_rankings.csv"
+      },
+      "eav": {
+        "last_attempt_at": "2026-08-15T09:51:00",
+        "last_attempt_status": "success",
+        "last_success_at": "2026-08-15T09:51:00",
+        "last_error": "",
+        "methodology": "historical_cost_tiers",
+        "draft_history_seasons": [
+          "2023",
+          "2024",
+          "2025"
+        ],
+        "draft_history_picks": 528,
+        "tier_prices": {
+          "1": 74.2,
+          "2": 64.95,
+          "3": 53.78,
+          "4": 43.11,
+          "5": 29.46,
+          "6": 15.36,
+          "7": 7.29,
+          "8": 3.98,
+          "9": 2.29,
+          "10": 1.44
+        },
+        "tail_price": 1.0,
+        "per_season_tier_means": {
+          "2023": {
+            "tier_1": 78.0,
+            "tier_2": 65.29,
+            "tier_3": 55.83,
+            "tier_4": 44.83,
+            "tier_5": 28.69,
+            "tier_6": 15.87,
+            "tier_7": 6.4,
+            "tier_8": 3.53,
+            "tier_9": 2.0,
+            "tier_10": 1.27,
+            "tail": 1.0,
+            "picks": 168
+          },
+          "2024": {
+            "tier_1": 75.6,
+            "tier_2": 67.14,
+            "tier_3": 50.67,
+            "tier_4": 41.33,
+            "tier_5": 30.0,
+            "tier_6": 15.47,
+            "tier_7": 7.27,
+            "tier_8": 4.07,
+            "tier_9": 2.4,
+            "tier_10": 1.6,
+            "tail": 1.0,
+            "picks": 168
+          },
+          "2025": {
+            "tier_1": 69.0,
+            "tier_2": 62.43,
+            "tier_3": 54.83,
+            "tier_4": 43.17,
+            "tier_5": 29.69,
+            "tier_6": 14.73,
+            "tier_7": 8.2,
+            "tier_8": 4.33,
+            "tier_9": 2.47,
+            "tier_10": 1.47,
+            "tail": 1.0,
+            "picks": 192
+          }
+        },
+        "assigned_total": 2787,
+        "players_valued": 557
       }
     }
   }

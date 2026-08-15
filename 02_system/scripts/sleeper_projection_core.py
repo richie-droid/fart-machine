@@ -267,6 +267,26 @@ def match_registry(projections: pd.DataFrame) -> pd.DataFrame:
     return matched
 
 
+def defensive_touchdown_points(scoring: dict[str, Any]) -> float:
+    """Points per projected DST touchdown, blended across TD types.
+
+    Sleeper projects interception, fumble, kick-return, and punt-return
+    touchdowns as separate stats but FART sums them into one bucket, so a
+    single point value has to cover all four. Leagues that pay the same for
+    every defensive TD can state it here as
+    `scoring.dst.projected_defensive_touchdown_points`.
+
+    The 8-point default is deliberate rather than derived: it's the value
+    this scorer hardcoded before the key existed, and dropping it would
+    silently restate every already-published DST Our Score in the
+    contract leagues. Set the key on a league to opt that league in.
+    """
+    configured = scoring.get("dst", {}).get(
+        "projected_defensive_touchdown_points"
+    )
+    return 8.0 if configured is None else numeric(configured)
+
+
 def add_component(
     output: dict[str, Any],
     stats: dict[str, Any],
@@ -342,6 +362,13 @@ def score_row(
             "rush_yd",
             "points_rush_yards",
             1 / numeric(scoring["rushing"]["yards_per_point"]),
+        )
+        add_component(
+            result,
+            stats,
+            "rush_att",
+            "points_rush_attempts",
+            numeric(scoring["rushing"].get("attempt")),
         )
         add_component(
             result,
@@ -433,7 +460,10 @@ def score_row(
             for key in ("pass_int_td", "def_fum_td", "def_kr_td", "pr_td")
         )
         result["defensive_touchdowns_available"] = defensive_touchdowns
-        result["points_defensive_touchdowns"] = defensive_touchdowns * 8
+        result["points_defensive_touchdowns"] = (
+            defensive_touchdowns
+            * defensive_touchdown_points(scoring)
+        )
 
     component_columns = [
         key for key in result if key.startswith("points_")

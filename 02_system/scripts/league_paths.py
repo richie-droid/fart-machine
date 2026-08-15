@@ -66,6 +66,20 @@ def load_league_config(league_id: str) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def roster_tracking_enabled(league_config: dict) -> bool:
+    """Whether this league owns rosters, salaries, and contracts.
+
+    Contract/salary-cap leagues (League Tycoon) track who owns whom, so FART
+    splits the player universe into rostered vs. free agents and can build
+    League Analysis and EAV on top of real salaries. A `roster_tracking:
+    false` league -- e.g. an ESPN redraft league used purely to project
+    points under its own scoring -- has no roster to import: the whole
+    player pool is treated as available, and the roster-dependent outputs
+    are skipped rather than built from nothing.
+    """
+    return bool(league_config.get("roster_tracking", True))
+
+
 def league_db_dir(league_id: str) -> Path:
     return DATABASE_DIR / league_id
 

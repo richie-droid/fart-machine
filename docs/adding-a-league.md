@@ -87,6 +87,34 @@ omitted), e.g.:
 BUILD_FART_RANKINGS.cmd my_other_league
 ```
 
+## 4b. Leagues that don't track rosters
+
+Set `"roster_tracking": false` in the league config for a league that exists
+only to project points under its own scoring rules — an ESPN redraft league,
+say, where FART is draft prep rather than a season-long roster tool. That
+changes three things:
+
+- **No roster upload.** `build_open_pool_availability.py` runs in place of
+  `import_league_tycoon_roster.py` and marks the entire player master
+  available, so every player appears in Free Agent Rankings. Steps 1 and 3
+  above don't apply.
+- **No My Team or League Analysis.** Both answer "who owns what, at what
+  salary"; the tabs are omitted rather than rendered empty.
+- **EAV needs another anchor.** The default model prices against current
+  rostered salaries, which don't exist here. See below.
+
+Two further config switches are independent of roster tracking:
+
+| Field | Effect |
+|---|---|
+| `league_type: "redraft"` | Drops Dynasty ECR, Boone Rank, and Our Rank vs Dynasty ECR from the ranking board, and sets EAV's composite rank to 100% Our Score. Dynasty market data rewards youth you won't own past this season. |
+| `auction.pricing_model: "historical_cost_tiers"` | Prices free agents from the league's own past drafts instead of current rostered salaries. Requires `auction.cost_tiers` (rank bands) and a history file at `00_admin/draft_history/<league_id>/draft_results.csv` with columns `season,fantasy_team,pick,player,position,amount`. Within each season every pick is ranked by cost and bucketed into the bands; the tier price is the mean cost in that band, averaged across seasons so a league whose scoring drifted between years still gets comparable numbers. Free agents ranked past the last band get the mean cost of every pick beyond it. |
+
+Adding a season to the draft history is just appending rows to that CSV and
+re-running `build_eav.py --league <league_id>`. A useful integrity check on
+a newly transcribed season: each team's `amount` should sum to at most the
+salary cap, and the pick count should equal teams × roster size.
+
 ## 5. What's shared vs. independent between leagues
 
 **Shared globally** (one copy, used by every league):

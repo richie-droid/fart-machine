@@ -37,7 +37,8 @@ def component_specs(
         completions_per_point = numeric(
             scoring["passing"].get("completions_per_point")
         )
-        return [
+        points_per_rush_attempt = numeric(scoring["rushing"].get("attempt"))
+        specs: list[dict[str, Any]] = [
             {
                 "label": "Passing yards",
                 "input": "pass_yd",
@@ -117,6 +118,26 @@ def component_specs(
                 "rule": multiply_rule(scoring["misc"]["fumble_lost"], "fumble"),
             },
         ]
+        # Only a handful of leagues award points per carry (The Brethren pays
+        # 0.5). Showing a 0-point row everywhere else is noise, but omitting a
+        # scored component would break build_scoring_detail's math check.
+        if points_per_rush_attempt != 0:
+            rush_yards_index = next(
+                index
+                for index, spec in enumerate(specs)
+                if spec["input"] == "rush_yd"
+            )
+            specs.insert(
+                rush_yards_index + 1,
+                {
+                    "label": "Rushing attempts",
+                    "input": "rush_att",
+                    "points": "points_rush_attempts",
+                    "multiplier": points_per_rush_attempt,
+                    "rule": multiply_rule(points_per_rush_attempt, "attempt"),
+                },
+            )
+        return specs
 
     if position == "K":
         approximation = fart_config["our_score"]["rk_initial_approximations"]
@@ -146,6 +167,18 @@ def component_specs(
         ]
 
     if position == "DST":
+        # Mirrors defensive_touchdown_points() in
+        # 02_system/scripts/sleeper_projection_core.py -- the two must agree
+        # or build_scoring_detail's math check fails. See that function for
+        # why the default is 8 rather than the league's own DST TD value.
+        configured_defensive_touchdown = scoring["dst"].get(
+            "projected_defensive_touchdown_points"
+        )
+        defensive_touchdown = (
+            8.0
+            if configured_defensive_touchdown is None
+            else numeric(configured_defensive_touchdown)
+        )
         return [
             {
                 "label": "Sacks",
@@ -185,8 +218,8 @@ def component_specs(
                 "label": "Available defensive/return TDs",
                 "input": "defensive_touchdowns_available",
                 "points": "points_defensive_touchdowns",
-                "multiplier": 8.0,
-                "rule": "8 pts / TD",
+                "multiplier": defensive_touchdown,
+                "rule": multiply_rule(defensive_touchdown, "TD"),
             },
         ]
 

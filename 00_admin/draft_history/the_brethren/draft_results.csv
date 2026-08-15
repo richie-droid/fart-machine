@@ -1,0 +1,529 @@
+season,fantasy_team,pick,player,position,amount
+2025,Preacher Man,4,Josh Allen,QB,65
+2025,Preacher Man,20,Nico Collins,WR,55
+2025,Preacher Man,40,Alvin Kamara,RB,27
+2025,Preacher Man,44,D'Andre Swift,RB,12
+2025,Preacher Man,46,Bo Nix,QB,18
+2025,Preacher Man,57,T.J. Hockenson,TE,8
+2025,Preacher Man,68,Caleb Williams,QB,6
+2025,Preacher Man,93,Ravens D/ST,DST,1
+2025,Preacher Man,116,Ka'imi Fairbairn,K,1
+2025,Preacher Man,138,Zach Charbonnet,RB,1
+2025,Preacher Man,149,Josh Downs,WR,1
+2025,Preacher Man,160,Christian Kirk,WR,1
+2025,Preacher Man,170,Jaydon Blue,RB,1
+2025,Preacher Man,177,Marvin Mims Jr.,WR,1
+2025,Preacher Man,182,Ray Davis,RB,1
+2025,Preacher Man,187,Jonnu Smith,TE,1
+2025,Yum Yum,7,Saquon Barkley,RB,70
+2025,Yum Yum,18,Puka Nacua,WR,64
+2025,Yum Yum,45,George Kittle,TE,23
+2025,Yum Yum,58,Kyler Murray,QB,11
+2025,Yum Yum,60,James Conner,RB,15
+2025,Yum Yum,82,Vikings D/ST,DST,1
+2025,Yum Yum,92,Jared Goff,QB,3
+2025,Yum Yum,94,Tyler Bass,K,1
+2025,Yum Yum,108,Jakobi Meyers,WR,3
+2025,Yum Yum,114,J.J. McCarthy,QB,2
+2025,Yum Yum,117,Keenan Allen,WR,1
+2025,Yum Yum,118,Tyler Warren,TE,2
+2025,Yum Yum,128,Cam Skattebo,RB,1
+2025,Yum Yum,139,Jalen Tolbert,WR,1
+2025,Yum Yum,150,Keon Coleman,WR,1
+2025,Yum Yum,161,Cedric Tillman,WR,1
+2025,Toy's R Us Kid,6,Bijan Robinson,RB,71
+2025,Toy's R Us Kid,19,Ashton Jeanty,RB,57
+2025,Toy's R Us Kid,28,Tyreek Hill,WR,35
+2025,Toy's R Us Kid,37,Travis Kelce,TE,7
+2025,Toy's R Us Kid,61,Xavier Worthy,WR,10
+2025,Toy's R Us Kid,66,Marvin Harrison Jr.,WR,9
+2025,Toy's R Us Kid,70,Cameron Dicker,K,2
+2025,Toy's R Us Kid,97,Lions D/ST,DST,1
+2025,Toy's R Us Kid,109,Cam Ward,QB,1
+2025,Toy's R Us Kid,142,Jordan Addison,WR,1
+2025,Toy's R Us Kid,153,Aaron Rodgers,QB,1
+2025,Toy's R Us Kid,164,Quinshon Judkins,RB,1
+2025,Toy's R Us Kid,172,Joe Mixon,RB,1
+2025,Toy's R Us Kid,179,Michael Penix Jr.,QB,1
+2025,Toy's R Us Kid,184,Darren Waller,TE,1
+2025,Toy's R Us Kid,189,Jalen Coker,WR,1
+2025,GibbsMe Meatballs,3,Jahmyr Gibbs,RB,59
+2025,GibbsMe Meatballs,9,Jayden Daniels,QB,65
+2025,GibbsMe Meatballs,48,Bucky Irving,RB,23
+2025,GibbsMe Meatballs,51,Jaxon Smith-Njigba,WR,20
+2025,GibbsMe Meatballs,65,Justin Herbert,QB,8
+2025,GibbsMe Meatballs,77,Courtland Sutton,WR,6
+2025,GibbsMe Meatballs,83,DeVonta Smith,WR,6
+2025,GibbsMe Meatballs,95,Bills D/ST,DST,2
+2025,GibbsMe Meatballs,101,Chris Boswell,K,1
+2025,GibbsMe Meatballs,112,Evan Engram,TE,3
+2025,GibbsMe Meatballs,119,Ricky Pearsall,WR,2
+2025,GibbsMe Meatballs,134,Jauan Jennings,WR,1
+2025,GibbsMe Meatballs,145,Tank Bigsby,RB,1
+2025,GibbsMe Meatballs,156,Braelon Allen,RB,1
+2025,GibbsMe Meatballs,166,Dylan Sampson,RB,1
+2025,GibbsMe Meatballs,173,Will Shipley,RB,1
+2025,SixSevenDelulu,13,De'Von Achane,RB,49
+2025,SixSevenDelulu,30,A.J. Brown,WR,46
+2025,SixSevenDelulu,31,Drake London,WR,44
+2025,SixSevenDelulu,35,Jonathan Taylor,RB,41
+2025,SixSevenDelulu,72,DJ Moore,WR,8
+2025,SixSevenDelulu,121,Tyrone Tracy Jr.,RB,2
+2025,SixSevenDelulu,124,Jacory Croskey-Merritt,RB,1
+2025,SixSevenDelulu,135,Colston Loveland,TE,1
+2025,SixSevenDelulu,146,Khalil Shakir,WR,1
+2025,SixSevenDelulu,157,Jayden Reed,WR,1
+2025,SixSevenDelulu,167,Rachaad White,RB,1
+2025,SixSevenDelulu,174,Hollywood Brown,WR,1
+2025,SixSevenDelulu,180,Jets D/ST,DST,1
+2025,SixSevenDelulu,185,Cairo Santos,K,1
+2025,SixSevenDelulu,190,Rashod Bateman,WR,1
+2025,SixSevenDelulu,192,Sam Darnold,QB,1
+2025,Team Robinson,27,Brian Thomas Jr.,WR,39
+2025,Team Robinson,32,Tee Higgins,WR,35
+2025,Team Robinson,39,Chase Brown,RB,35
+2025,Team Robinson,42,Trey McBride,TE,36
+2025,Team Robinson,43,Davante Adams,WR,28
+2025,Team Robinson,59,Kenneth Walker III,RB,15
+2025,Team Robinson,102,Travis Hunter,WR,2
+2025,Team Robinson,113,Chris Olave,WR,2
+2025,Team Robinson,141,Rhamondre Stevenson,RB,1
+2025,Team Robinson,152,Tua Tagovailoa,QB,1
+2025,Team Robinson,163,Dallas Goedert,TE,1
+2025,Team Robinson,171,Tyler Allgeier,RB,1
+2025,Team Robinson,178,Colts D/ST,DST,1
+2025,Team Robinson,183,Harrison Butker,K,1
+2025,Team Robinson,188,Ollie Gordon II,RB,1
+2025,Team Robinson,191,DeMario Douglas,WR,1
+2025,Lamarmageddon,1,Lamar Jackson,QB,58
+2025,Lamarmageddon,16,Derrick Henry,RB,60
+2025,Lamarmageddon,52,Omarion Hampton,RB,24
+2025,Lamarmageddon,56,Garrett Wilson,WR,18
+2025,Lamarmageddon,69,Tetairoa McMillan,WR,10
+2025,Lamarmageddon,78,Calvin Ridley,WR,8
+2025,Lamarmageddon,81,Rome Odunze,WR,3
+2025,Lamarmageddon,88,Eagles D/ST,DST,1
+2025,Lamarmageddon,100,Drake Maye,QB,3
+2025,Lamarmageddon,104,Tucker Kraft,TE,5
+2025,Lamarmageddon,106,Matthew Golden,WR,5
+2025,Lamarmageddon,111,Wil Lutz,K,1
+2025,Lamarmageddon,122,Jaylen Warren,RB,1
+2025,Lamarmageddon,133,Jordan Mason,RB,1
+2025,Lamarmageddon,144,Bhayshul Tuten,RB,1
+2025,Lamarmageddon,155,Dameon Pierce,RB,1
+2025,Team Webb,8,James Cook III,RB,32
+2025,Team Webb,24,Amon-Ra St. Brown,WR,56
+2025,Team Webb,33,Chuba Hubbard,RB,30
+2025,Team Webb,41,Ladd McConkey,WR,32
+2025,Team Webb,49,Jake Bates,K,2
+2025,Team Webb,53,Patrick Mahomes,QB,18
+2025,Team Webb,80,Justin Fields,QB,11
+2025,Team Webb,84,Jaylen Waddle,WR,5
+2025,Team Webb,86,Isiah Pacheco,RB,7
+2025,Team Webb,115,Hunter Henry,TE,1
+2025,Team Webb,126,Bryce Young,QB,1
+2025,Team Webb,137,Patriots D/ST,DST,1
+2025,Team Webb,148,Jerome Ford,RB,1
+2025,Team Webb,159,Trey Benson,RB,1
+2025,Team Webb,169,Buccaneers D/ST,DST,1
+2025,Team Webb,176,Brenton Strange,TE,1
+2025,Sippin' Charbonnet,12,Christian McCaffrey,RB,66
+2025,Sippin' Charbonnet,21,Broncos D/ST,DST,3
+2025,Sippin' Charbonnet,22,Joe Burrow,QB,42
+2025,Sippin' Charbonnet,29,Brock Bowers,TE,42
+2025,Sippin' Charbonnet,54,Terry McLaurin,WR,20
+2025,Sippin' Charbonnet,55,Jerry Jeudy,WR,13
+2025,Sippin' Charbonnet,91,RJ Harvey,RB,4
+2025,Sippin' Charbonnet,120,Michael Pittman Jr.,WR,2
+2025,Sippin' Charbonnet,125,Matthew Stafford,QB,1
+2025,Sippin' Charbonnet,136,Nick Chubb,RB,1
+2025,Sippin' Charbonnet,147,Rashid Shaheed,WR,1
+2025,Sippin' Charbonnet,158,Kyle Pitts Sr.,TE,1
+2025,Sippin' Charbonnet,168,Cam Little,K,1
+2025,Sippin' Charbonnet,175,Jayden Higgins,WR,1
+2025,Sippin' Charbonnet,181,Wan'Dale Robinson,WR,1
+2025,Sippin' Charbonnet,186,Geno Smith,QB,1
+2025,Man's Field Elderberries,5,Ja'Marr Chase,WR,66
+2025,Man's Field Elderberries,11,Justin Jefferson,WR,67
+2025,Man's Field Elderberries,23,Breece Hall,RB,16
+2025,Man's Field Elderberries,25,Brandon Aubrey,K,2
+2025,Man's Field Elderberries,47,Kyren Williams,RB,26
+2025,Man's Field Elderberries,85,Jameson Williams,WR,6
+2025,Man's Field Elderberries,103,Dak Prescott,QB,4
+2025,Man's Field Elderberries,105,Emeka Egbuka,WR,2
+2025,Man's Field Elderberries,107,Seahawks D/ST,DST,1
+2025,Man's Field Elderberries,127,Kaleb Johnson,RB,1
+2025,Man's Field Elderberries,129,Zach Ertz,TE,1
+2025,Man's Field Elderberries,130,Austin Ekeler,RB,1
+2025,Man's Field Elderberries,131,J.K. Dobbins,RB,1
+2025,Man's Field Elderberries,140,Cooper Kupp,WR,1
+2025,Man's Field Elderberries,151,Chris Godwin Jr.,WR,1
+2025,Man's Field Elderberries,162,Darnell Mooney,WR,1
+2025,Team ZapWorth,17,Malik Nabers,WR,54
+2025,Team ZapWorth,34,Baker Mayfield,QB,14
+2025,Team ZapWorth,36,Josh Jacobs,RB,44
+2025,Team ZapWorth,63,TreVeyon Henderson,RB,14
+2025,Team ZapWorth,64,Mike Evans,WR,14
+2025,Team ZapWorth,67,C.J. Stroud,QB,4
+2025,Team ZapWorth,71,DK Metcalf,WR,9
+2025,Team ZapWorth,73,Zay Flowers,WR,7
+2025,Team ZapWorth,74,David Montgomery,RB,10
+2025,Team ZapWorth,75,David Njoku,TE,2
+2025,Team ZapWorth,76,Steelers D/ST,DST,2
+2025,Team ZapWorth,79,Aaron Jones Sr.,RB,7
+2025,Team ZapWorth,87,Chase McLaughlin,K,1
+2025,Team ZapWorth,89,Mark Andrews,TE,4
+2025,Team ZapWorth,96,George Pickens,WR,4
+2025,Team ZapWorth,99,Jordan Love,QB,3
+2025,Team Zapata,2,Jalen Hurts,QB,58
+2025,Team Zapata,10,Brock Purdy,QB,30
+2025,Team Zapata,14,Xavier Legette,WR,1
+2025,Team Zapata,15,CeeDee Lamb,WR,71
+2025,Team Zapata,26,Jake Elliott,K,3
+2025,Team Zapata,38,Texans D/ST,DST,3
+2025,Team Zapata,50,Sam LaPorta,TE,9
+2025,Team Zapata,62,Tony Pollard,RB,12
+2025,Team Zapata,90,Rashee Rice,WR,3
+2025,Team Zapata,98,Najee Harris,RB,1
+2025,Team Zapata,110,Deebo Samuel,WR,3
+2025,Team Zapata,123,Stefon Diggs,WR,2
+2025,Team Zapata,132,Travis Etienne Jr.,RB,1
+2025,Team Zapata,143,Jake Ferguson,TE,1
+2025,Team Zapata,154,Trevor Lawrence,QB,1
+2025,Team Zapata,165,Dalton Kincaid,TE,1
+2024,Preacher Man,3,Breece Hall,RB,75
+2024,Preacher Man,5,Kyler Murray,QB,12
+2024,Preacher Man,28,Davante Adams,WR,35
+2024,Preacher Man,33,Harrison Butker,K,1
+2024,Preacher Man,49,Jets D/ST,DST,2
+2024,Preacher Man,51,Joe Mixon,RB,36
+2024,Preacher Man,57,Trey McBride,TE,16
+2024,Preacher Man,69,Cooper Kupp,WR,17
+2024,Preacher Man,129,Devin Singletary,RB,1
+2024,Preacher Man,141,Ezekiel Elliott,RB,1
+2024,Preacher Man,151,Jerry Jeudy,WR,1
+2024,Preacher Man,159,Ty Chandler,RB,1
+2024,Preacher Man,163,Curtis Samuel,WR,1
+2024,Preacher Man,165,Blake Corum,RB,1
+2024,Yum Yum,8,Tyreek Hill,WR,77
+2024,Yum Yum,9,Ja'Marr Chase,WR,71
+2024,Yum Yum,32,Trevor Lawrence,QB,1
+2024,Yum Yum,44,Cairo Santos,K,1
+2024,Yum Yum,68,Bengals D/ST,DST,1
+2024,Yum Yum,71,Jalen Hurts,QB,17
+2024,Yum Yum,78,D'Andre Swift,RB,14
+2024,Yum Yum,101,James Conner,RB,8
+2024,Yum Yum,104,Luke Musgrave,TE,1
+2024,Yum Yum,117,Brian Robinson Jr.,RB,3
+2024,Yum Yum,121,J.K. Dobbins,RB,3
+2024,Yum Yum,128,T.J. Hockenson,TE,1
+2024,Yum Yum,140,Mike Williams,WR,1
+2024,Yum Yum,150,DeAndre Hopkins,WR,1
+2024,Britney's Big Comeback,1,Christian McCaffrey,RB,76
+2024,Britney's Big Comeback,15,Puka Nacua,WR,53
+2024,Britney's Big Comeback,31,Younghoe Koo,K,1
+2024,Britney's Big Comeback,64,Josh Jacobs,RB,30
+2024,Britney's Big Comeback,67,Chiefs D/ST,DST,1
+2024,Britney's Big Comeback,75,Zay Flowers,WR,14
+2024,Britney's Big Comeback,96,Dalton Kincaid,TE,8
+2024,Britney's Big Comeback,108,Diontae Johnson,WR,5
+2024,Britney's Big Comeback,109,Jayden Daniels,QB,7
+2024,Britney's Big Comeback,127,Zack Moss,RB,1
+2024,Britney's Big Comeback,139,Brian Thomas Jr.,WR,1
+2024,Britney's Big Comeback,149,Trey Benson,RB,1
+2024,Britney's Big Comeback,158,Adonai Mitchell,WR,1
+2024,Britney's Big Comeback,162,Bryce Young,QB,1
+2024,SpaghEtienne Meatballs,24,Travis Etienne Jr.,RB,51
+2024,SpaghEtienne Meatballs,25,Michael Pittman Jr.,WR,41
+2024,SpaghEtienne Meatballs,27,Mike Evans,WR,45
+2024,SpaghEtienne Meatballs,37,Josh Allen,QB,25
+2024,SpaghEtienne Meatballs,55,Steelers D/ST,DST,2
+2024,SpaghEtienne Meatballs,62,Evan McPherson,K,1
+2024,SpaghEtienne Meatballs,72,De'Von Achane,RB,25
+2024,SpaghEtienne Meatballs,86,Brock Bowers,TE,3
+2024,SpaghEtienne Meatballs,119,Jaylen Warren,RB,2
+2024,SpaghEtienne Meatballs,122,Rome Odunze,WR,1
+2024,SpaghEtienne Meatballs,134,David Njoku,TE,1
+2024,SpaghEtienne Meatballs,145,Jameson Williams,WR,1
+2024,SpaghEtienne Meatballs,154,Tyler Lockett,WR,1
+2024,SpaghEtienne Meatballs,161,Adam Thielen,WR,1
+2024,Placeholder Football Pun Name,7,Justin Tucker,K,4
+2024,Placeholder Football Pun Name,14,Saquon Barkley,RB,63
+2024,Placeholder Football Pun Name,20,Jared Goff,QB,2
+2024,Placeholder Football Pun Name,41,Deebo Samuel Sr.,WR,29
+2024,Placeholder Football Pun Name,42,Alvin Kamara,RB,38
+2024,Placeholder Football Pun Name,43,49ers D/ST,DST,2
+2024,Placeholder Football Pun Name,54,Travis Kelce,TE,28
+2024,Placeholder Football Pun Name,79,DeVonta Smith,WR,16
+2024,Placeholder Football Pun Name,82,David Montgomery,RB,4
+2024,Placeholder Football Pun Name,98,Chris Godwin,WR,4
+2024,Placeholder Football Pun Name,102,Christian Watson,WR,4
+2024,Placeholder Football Pun Name,110,Aaron Jones,RB,4
+2024,Placeholder Football Pun Name,126,Nick Chubb,RB,1
+2024,Placeholder Football Pun Name,157,Tyler Allgeier,RB,1
+2024,Team Robinson,26,Chris Olave,WR,42
+2024,Team Robinson,35,Drake London,WR,39
+2024,Team Robinson,47,Malik Nabers,WR,31
+2024,Team Robinson,52,DK Metcalf,WR,27
+2024,Team Robinson,60,DJ Moore,WR,18
+2024,Team Robinson,63,Brandon Aiyuk,WR,28
+2024,Team Robinson,83,Evan Engram,TE,8
+2024,Team Robinson,143,Gus Edwards,RB,1
+2024,Team Robinson,153,Chuba Hubbard,RB,1
+2024,Team Robinson,160,Deshaun Watson,QB,1
+2024,Team Robinson,164,Rashid Shaheed,WR,1
+2024,Team Robinson,166,Tyler Conklin,TE,1
+2024,Team Robinson,167,Jaguars D/ST,DST,1
+2024,Team Robinson,168,Greg Zuerlein,K,1
+2024,Oh Bijan Kenobi,2,Bijan Robinson,RB,71
+2024,Oh Bijan Kenobi,16,Garrett Wilson,WR,46
+2024,Oh Bijan Kenobi,36,Nico Collins,WR,38
+2024,Oh Bijan Kenobi,61,Texans D/ST,DST,1
+2024,Oh Bijan Kenobi,65,Jaylen Waddle,WR,14
+2024,Oh Bijan Kenobi,73,Jake Moody,K,1
+2024,Oh Bijan Kenobi,74,Kyle Pitts,TE,6
+2024,Oh Bijan Kenobi,97,Javonte Williams,RB,3
+2024,Oh Bijan Kenobi,103,Rashee Rice,WR,5
+2024,Oh Bijan Kenobi,105,Jordan Love,QB,5
+2024,Oh Bijan Kenobi,111,Terry McLaurin,WR,4
+2024,Oh Bijan Kenobi,115,Xavier Worthy,WR,2
+2024,Oh Bijan Kenobi,116,Tyjae Spears,RB,2
+2024,Oh Bijan Kenobi,133,Raheem Mostert,RB,1
+2024,Team Webb,10,Justin Jefferson,WR,72
+2024,Team Webb,11,Jonathan Taylor,RB,69
+2024,Team Webb,17,Aaron Rodgers,QB,6
+2024,Team Webb,21,Brandon Aubrey,K,2
+2024,Team Webb,45,Ravens D/ST,DST,2
+2024,Team Webb,48,James Cook,RB,32
+2024,Team Webb,88,Calvin Ridley,WR,8
+2024,Team Webb,92,Taysom Hill,TE,2
+2024,Team Webb,113,Caleb Williams,QB,1
+2024,Team Webb,123,Jordan Addison,WR,2
+2024,Team Webb,125,Keon Coleman,WR,1
+2024,Team Webb,137,Jonathon Brooks,RB,1
+2024,Team Webb,147,Darnell Mooney,WR,1
+2024,Team Webb,156,Dalton Schultz,TE,1
+2024,Sippin' Charbonnet,4,CeeDee Lamb,WR,78
+2024,Sippin' Charbonnet,22,Kyren Williams,RB,64
+2024,Sippin' Charbonnet,50,Browns D/ST,DST,4
+2024,Sippin' Charbonnet,76,Mark Andrews,TE,15
+2024,Sippin' Charbonnet,84,Amari Cooper,WR,6
+2024,Sippin' Charbonnet,85,Anthony Richardson,QB,11
+2024,Sippin' Charbonnet,91,Zamir White,RB,4
+2024,Sippin' Charbonnet,93,Tee Higgins,WR,11
+2024,Sippin' Charbonnet,100,Dustin Hopkins,K,1
+2024,Sippin' Charbonnet,124,Zach Charbonnet,RB,1
+2024,Sippin' Charbonnet,136,Jerome Ford,RB,1
+2024,Sippin' Charbonnet,138,Ladd McConkey,WR,2
+2024,Sippin' Charbonnet,146,Hayden Hurst,TE,1
+2024,Sippin' Charbonnet,155,Justin Herbert,QB,1
+2024,Denton Elderberries,18,Jahmyr Gibbs,RB,57
+2024,Denton Elderberries,23,Isiah Pacheco,RB,61
+2024,Denton Elderberries,30,Marvin Harrison Jr.,WR,42
+2024,Denton Elderberries,39,Matt Gay,K,1
+2024,Denton Elderberries,46,Cowboys D/ST,DST,4
+2024,Denton Elderberries,77,George Pickens,WR,9
+2024,Denton Elderberries,80,Christian Kirk,WR,6
+2024,Denton Elderberries,89,Joe Burrow,QB,4
+2024,Denton Elderberries,95,Dak Prescott,QB,3
+2024,Denton Elderberries,99,Jake Ferguson,TE,5
+2024,Denton Elderberries,106,Keenan Allen,WR,2
+2024,Denton Elderberries,112,Courtland Sutton,WR,2
+2024,Denton Elderberries,114,Jaxon Smith-Njigba,WR,3
+2024,Denton Elderberries,135,Brock Purdy,QB,1
+2024,Team ZapWorth,6,Amon-Ra St. Brown,WR,71
+2024,Team ZapWorth,19,Ka'imi Fairbairn,K,2
+2024,Team ZapWorth,29,Kirk Cousins,QB,4
+2024,Team ZapWorth,40,Rachaad White,RB,41
+2024,Team ZapWorth,53,Stefon Diggs,WR,28
+2024,Team ZapWorth,56,Dolphins D/ST,DST,2
+2024,Team ZapWorth,66,Kenneth Walker III,RB,22
+2024,Team ZapWorth,87,C.J. Stroud,QB,16
+2024,Team ZapWorth,107,Rhamondre Stevenson,RB,4
+2024,Team ZapWorth,120,Jayden Reed,WR,1
+2024,Team ZapWorth,131,Austin Ekeler,RB,2
+2024,Team ZapWorth,132,Dallas Goedert,TE,1
+2024,Team ZapWorth,144,Pat Freiermuth,TE,1
+2024,Team ZapWorth,148,Hollywood Brown,WR,2
+2024,Team Zapata,12,A.J. Brown,WR,52
+2024,Team Zapata,13,Patrick Mahomes,QB,20
+2024,Team Zapata,34,Jake Elliott,K,1
+2024,Team Zapata,38,Derrick Henry,RB,43
+2024,Team Zapata,58,Saints D/ST,DST,3
+2024,Team Zapata,59,Sam LaPorta,TE,28
+2024,Team Zapata,70,Tank Dell,WR,17
+2024,Team Zapata,81,Lamar Jackson,QB,15
+2024,Team Zapata,90,Najee Harris,RB,8
+2024,Team Zapata,94,George Kittle,TE,8
+2024,Team Zapata,118,Tony Pollard,RB,1
+2024,Team Zapata,130,Jakobi Meyers,WR,1
+2024,Team Zapata,142,Chase Brown,RB,1
+2024,Team Zapata,152,Gabe Davis,WR,1
+2023,Preacher Man,19,CeeDee Lamb,WR,57
+2023,Preacher Man,43,Najee Harris,RB,34
+2023,Preacher Man,48,DeVonta Smith,WR,21
+2023,Preacher Man,50,Rhamondre Stevenson,RB,22
+2023,Preacher Man,60,Mark Andrews,TE,21
+2023,Preacher Man,62,Tyler Bass,K,1
+2023,Preacher Man,66,Deshaun Watson,QB,11
+2023,Preacher Man,79,DeAndre Hopkins,WR,20
+2023,Preacher Man,87,DJ Moore,WR,4
+2023,Preacher Man,99,Drake London,WR,4
+2023,Preacher Man,110,J.K. Dobbins,RB,2
+2023,Preacher Man,122,D'Andre Swift,RB,1
+2023,Preacher Man,133,Gabe Davis,WR,1
+2023,Preacher Man,143,Jets D/ST,DST,1
+2023,You About To Hurt N' Waller,13,Saquon Barkley,RB,58
+2023,You About To Hurt N' Waller,18,Tony Pollard,RB,57
+2023,You About To Hurt N' Waller,21,Josh Allen,QB,40
+2023,You About To Hurt N' Waller,74,Alexander Mattison,RB,18
+2023,You About To Hurt N' Waller,80,Terry McLaurin,WR,8
+2023,You About To Hurt N' Waller,83,Pat Freiermuth,TE,4
+2023,You About To Hurt N' Waller,91,Tyler Lockett,WR,5
+2023,You About To Hurt N' Waller,94,Mike Evans,WR,3
+2023,You About To Hurt N' Waller,95,Dustin Hopkins,K,1
+2023,You About To Hurt N' Waller,104,Christian Kirk,WR,2
+2023,You About To Hurt N' Waller,119,Dolphins D/ST,DST,1
+2023,You About To Hurt N' Waller,130,Tyler Higbee,TE,1
+2023,You About To Hurt N' Waller,140,Jakobi Meyers,WR,1
+2023,You About To Hurt N' Waller,149,Zay Jones,WR,1
+2023,Oh Hamburgers,2,Patrick Mahomes,QB,38
+2023,Oh Hamburgers,16,49ers D/ST,DST,3
+2023,Oh Hamburgers,28,Aaron Jones,RB,37
+2023,Oh Hamburgers,33,Josh Jacobs,RB,55
+2023,Oh Hamburgers,36,Chris Olave,WR,39
+2023,Oh Hamburgers,52,Younghoe Koo,K,1
+2023,Oh Hamburgers,64,Chris Godwin,WR,8
+2023,Oh Hamburgers,76,Dalvin Cook,RB,7
+2023,Oh Hamburgers,88,David Njoku,TE,5
+2023,Oh Hamburgers,112,JuJu Smith-Schuster,WR,1
+2023,Oh Hamburgers,114,Jaxon Smith-Njigba,WR,2
+2023,Oh Hamburgers,116,Jamaal Williams,RB,2
+2023,Oh Hamburgers,124,Michael Thomas,WR,1
+2023,Oh Hamburgers,135,Tank Dell,WR,1
+2023,Trash Pandas,20,Jaylen Waddle,WR,42
+2023,Trash Pandas,31,Tee Higgins,WR,40
+2023,Trash Pandas,38,Harrison Butker,K,2
+2023,Trash Pandas,39,Dameon Pierce,RB,35
+2023,Trash Pandas,45,Jahmyr Gibbs,RB,16
+2023,Trash Pandas,51,Deebo Samuel,WR,23
+2023,Trash Pandas,54,Justin Herbert,QB,18
+2023,Trash Pandas,68,Rachaad White,RB,6
+2023,Trash Pandas,73,Kyle Pitts,TE,6
+2023,Trash Pandas,77,Trevor Lawrence,QB,5
+2023,Trash Pandas,98,Bills D/ST,DST,2
+2023,Trash Pandas,102,Dalton Kincaid,TE,2
+2023,Trash Pandas,107,Michael Pittman Jr.,WR,2
+2023,Trash Pandas,127,Jerick McKinnon,RB,1
+2023,Two Sticks,4,Austin Ekeler,RB,72
+2023,Two Sticks,6,Davante Adams,WR,62
+2023,Two Sticks,23,Jason Myers,K,2
+2023,Two Sticks,35,Jake Elliott,K,2
+2023,Two Sticks,40,Alvin Kamara,RB,20
+2023,Two Sticks,47,Daniel Carlson,K,2
+2023,Two Sticks,55,Calvin Ridley,WR,21
+2023,Two Sticks,75,Jonathan Taylor,RB,13
+2023,Two Sticks,123,Kirk Cousins,QB,1
+2023,Two Sticks,134,Treylon Burks,WR,1
+2023,Two Sticks,144,Samaje Perine,RB,1
+2023,Two Sticks,151,Chigoziem Okonkwo,TE,1
+2023,Two Sticks,156,Zach Charbonnet,RB,1
+2023,Two Sticks,160,Packers D/ST,DST,1
+2023,Team Robinson,1,Justin Jefferson,WR,76
+2023,Team Robinson,10,Tyreek Hill,WR,77
+2023,Team Robinson,42,Joe Burrow,QB,21
+2023,Team Robinson,57,Christian Watson,WR,13
+2023,Team Robinson,61,Dallas Goedert,TE,4
+2023,Team Robinson,120,Khalil Herbert,RB,1
+2023,Team Robinson,131,Brian Robinson Jr.,RB,1
+2023,Team Robinson,141,Quentin Johnston,WR,1
+2023,Team Robinson,150,DJ Chark Jr.,WR,1
+2023,Team Robinson,155,Anthony Richardson,QB,1
+2023,Team Robinson,159,Devin Singletary,RB,1
+2023,Team Robinson,163,Elijah Mitchell,RB,1
+2023,Team Robinson,166,Panthers D/ST,DST,1
+2023,Team Robinson,168,Eddy Pineiro,K,1
+2023,Bijan's Big Spenders,12,Bijan Robinson,RB,86
+2023,Bijan's Big Spenders,29,A.J. Brown,WR,57
+2023,Bijan's Big Spenders,53,Keenan Allen,WR,23
+2023,Bijan's Big Spenders,65,Diontae Johnson,WR,6
+2023,Bijan's Big Spenders,67,Cam Akers,RB,11
+2023,Bijan's Big Spenders,78,Daniel Jones,QB,3
+2023,Bijan's Big Spenders,84,James Conner,RB,5
+2023,Bijan's Big Spenders,90,Patriots D/ST,DST,1
+2023,Bijan's Big Spenders,106,Brandon Aiyuk,WR,2
+2023,Bijan's Big Spenders,118,Jahan Dotson,WR,2
+2023,Bijan's Big Spenders,126,Zay Flowers,WR,1
+2023,Bijan's Big Spenders,137,Jake Ferguson,TE,1
+2023,Bijan's Big Spenders,146,Cameron Dicker,K,1
+2023,Bijan's Big Spenders,152,Elijah Moore,WR,1
+2023,Team Webb,7,Stefon Diggs,WR,62
+2023,Team Webb,14,Nick Chubb,RB,49
+2023,Team Webb,22,Cooper Kupp,WR,67
+2023,Team Webb,25,Evan McPherson,K,1
+2023,Team Webb,37,Steelers D/ST,DST,1
+2023,Team Webb,69,Miles Sanders,RB,5
+2023,Team Webb,70,Aaron Rodgers,QB,5
+2023,Team Webb,85,Cole Kmet,TE,2
+2023,Team Webb,100,Brandin Cooks,WR,2
+2023,Team Webb,105,David Montgomery,RB,2
+2023,Team Webb,109,Geno Smith,QB,1
+2023,Team Webb,121,Skyy Moore,WR,1
+2023,Team Webb,132,Jordan Addison,WR,1
+2023,Team Webb,142,Rondale Moore,WR,1
+2023,Deflate Kate,9,Jalen Hurts,QB,48
+2023,Deflate Kate,15,Derrick Henry,RB,62
+2023,Deflate Kate,24,Garrett Wilson,WR,59
+2023,Deflate Kate,71,T.J. Hockenson,TE,18
+2023,Deflate Kate,89,Saints D/ST,DST,3
+2023,Deflate Kate,108,Isiah Pacheco,RB,2
+2023,Deflate Kate,117,Courtland Sutton,WR,1
+2023,Deflate Kate,128,AJ Dillon,RB,1
+2023,Deflate Kate,138,Jared Goff,QB,1
+2023,Deflate Kate,147,Darnell Mooney,WR,1
+2023,Deflate Kate,153,Tyler Boyd,WR,1
+2023,Deflate Kate,157,Allen Lazard,WR,1
+2023,Deflate Kate,161,Cairo Santos,K,1
+2023,Deflate Kate,164,Hunter Renfrow,WR,1
+2023,Denton Elderberries,3,Ja'Marr Chase,WR,78
+2023,Denton Elderberries,5,Christian McCaffrey,RB,73
+2023,Denton Elderberries,41,Travis Etienne Jr.,RB,35
+2023,Denton Elderberries,58,Matt Gay,K,1
+2023,Denton Elderberries,82,Cowboys D/ST,DST,1
+2023,Denton Elderberries,93,Mike Williams,WR,4
+2023,Denton Elderberries,129,Antonio Gibson,RB,1
+2023,Denton Elderberries,139,Tua Tagovailoa,QB,1
+2023,Denton Elderberries,148,Adam Thielen,WR,1
+2023,Denton Elderberries,154,Nico Collins,WR,1
+2023,Denton Elderberries,158,Ezekiel Elliott,RB,1
+2023,Denton Elderberries,162,Michael Mayer,TE,1
+2023,Denton Elderberries,165,Brock Purdy,QB,1
+2023,Denton Elderberries,167,Kadarius Toney,WR,1
+2023,Team ZapWorth,8,Travis Kelce,TE,73
+2023,Team ZapWorth,27,Amon-Ra St. Brown,WR,51
+2023,Team ZapWorth,34,Joe Mixon,RB,44
+2023,Team ZapWorth,56,Justin Fields,QB,14
+2023,Team ZapWorth,59,Graham Gano,K,2
+2023,Team ZapWorth,96,Javonte Williams,RB,4
+2023,Team ZapWorth,97,Marquise Brown,WR,3
+2023,Team ZapWorth,101,Dalton Schultz,TE,1
+2023,Team ZapWorth,103,Odell Beckham Jr.,WR,2
+2023,Team ZapWorth,111,George Pickens,WR,2
+2023,Team ZapWorth,113,Browns D/ST,DST,1
+2023,Team ZapWorth,125,Russell Wilson,QB,1
+2023,Team ZapWorth,136,Raheem Mostert,RB,1
+2023,Team ZapWorth,145,Rashaad Penny,RB,1
+2023,Team Zapata,11,Dak Prescott,QB,9
+2023,Team Zapata,17,Darren Waller,TE,21
+2023,Team Zapata,26,Justin Tucker,K,2
+2023,Team Zapata,30,Lamar Jackson,QB,27
+2023,Team Zapata,32,DK Metcalf,WR,46
+2023,Team Zapata,44,James Cook,RB,20
+2023,Team Zapata,46,Amari Cooper,WR,22
+2023,Team Zapata,49,Evan Engram,TE,10
+2023,Team Zapata,63,Kenneth Walker III,RB,14
+2023,Team Zapata,72,Breece Hall,RB,6
+2023,Team Zapata,81,George Kittle,TE,11
+2023,Team Zapata,86,Eagles D/ST,DST,5
+2023,Team Zapata,92,Jerry Jeudy,WR,5
+2023,Team Zapata,115,Michael Gallup,WR,1

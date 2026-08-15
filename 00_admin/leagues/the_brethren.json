@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.0",
+  "league_id": "the_brethren",
+  "league_name": "The Brethren",
+  "platform": "ESPN",
+  "season": 2026,
+  "league_type": "redraft",
+  "teams": 12,
+  "user_fantasy_team": "",
+  "scoring_format": "full_ppr",
+  "roster_tracking": false,
+  "roster": {
+    "size": 16,
+    "starters": {
+      "QB": 1,
+      "RB": 2,
+      "WR": 2,
+      "TE": 1,
+      "FLEX": 1,
+      "SUPERFLEX": 1,
+      "DST": 1,
+      "K": 1
+    },
+    "flex_eligibility": [
+      "RB",
+      "WR",
+      "TE"
+    ],
+    "superflex_eligibility": [
+      "QB",
+      "RB",
+      "WR",
+      "TE"
+    ],
+    "superflex_espn_slot": "OP",
+    "bench": 6,
+    "ir": 0,
+    "dual_position_eligibility": false,
+    "position_maximums": {
+      "QB": 3,
+      "RB": 8,
+      "WR": 8,
+      "TE": 3,
+      "DST": 3,
+      "K": 3
+    }
+  },
+  "salary_cap": {
+    "cap": 200,
+    "minimum_salary": 1,
+    "holdback": 0,
+    "maximum_rollover": 0
+  },
+  "auction": {
+    "draft_type": "salary_cap",
+    "draft_date": "2026-09-05T15:00:00-05:00",
+    "annual_veteran_auction": false,
+    "player_pool": "all_players",
+    "minimum_bid": 1,
+    "minimum_bid_increment": 1,
+    "winning_bid_becomes_annual_salary": false,
+    "team_may_spend_full_remaining_cap": true,
+    "pricing_model": "historical_cost_tiers",
+    "cost_tiers": [
+      { "tier": 1, "from_rank": 1, "to_rank": 5 },
+      { "tier": 2, "from_rank": 6, "to_rank": 12 },
+      { "tier": 3, "from_rank": 13, "to_rank": 18 },
+      { "tier": 4, "from_rank": 19, "to_rank": 24 },
+      { "tier": 5, "from_rank": 25, "to_rank": 40 },
+      { "tier": 6, "from_rank": 41, "to_rank": 55 },
+      { "tier": 7, "from_rank": 56, "to_rank": 70 },
+      { "tier": 8, "from_rank": 71, "to_rank": 85 },
+      { "tier": 9, "from_rank": 86, "to_rank": 100 },
+      { "tier": 10, "from_rank": 101, "to_rank": 115 }
+    ]
+  },
+  "free_agency": {
+    "budget_source": "waiver_order",
+    "minimum_salary": 0
+  },
+  "season_structure": {
+    "start_week": 1,
+    "weekly_matchup": true,
+    "weeks_per_matchup": 1,
+    "regular_season_matchups": 14,
+    "matchup_tie_breaker": "most_bench_points",
+    "home_field_advantage": "none",
+    "bonus_wins_and_losses": false,
+    "lineup_protection": false,
+    "playoffs": {
+      "teams": 6,
+      "start_week": 15,
+      "rounds": 3,
+      "weeks_per_round": 1,
+      "first_round_byes": 2,
+      "championship_week": 17,
+      "seeding_tie_breaker": "total_points_for",
+      "reseeding": false,
+      "home_field_advantage": "none",
+      "consolation_ladder": true
+    }
+  },
+  "scoring": {
+    "passing": {
+      "yards_per_point": 25,
+      "touchdown": 4,
+      "interception": -2,
+      "two_point_conversion": 2,
+      "completions_per_point": 0,
+      "bonus_300_to_399_yards": 1,
+      "bonus_400_plus_yards": 0
+    },
+    "rushing": {
+      "yards_per_point": 10,
+      "attempt": 0.5,
+      "touchdown": 6,
+      "two_point_conversion": 2,
+      "bonus_100_to_199_yards": 2,
+      "bonus_200_plus_yards": 0
+    },
+    "receiving": {
+      "reception": 1,
+      "yards_per_point": 10,
+      "touchdown": 6,
+      "touchdown_50_plus_yards_bonus": 2,
+      "two_point_conversion": 2,
+      "bonus_100_to_199_yards": 0,
+      "bonus_200_plus_yards": 1
+    },
+    "misc": {
+      "fumble_lost": -2,
+      "kick_return_touchdown": 6,
+      "punt_return_touchdown": 6,
+      "fumble_return_touchdown": 6,
+      "fumble_recovered_for_touchdown": 6,
+      "two_point_return": 0
+    },
+    "kicking": {
+      "extra_point_made": 1,
+      "extra_point_missed": 0,
+      "field_goal_0_to_19": 3,
+      "field_goal_20_to_29": 3,
+      "field_goal_30_to_39": 3,
+      "field_goal_40_to_49": 4,
+      "field_goal_50_to_59": 5,
+      "field_goal_60_plus": 5,
+      "field_goal_miss_0_to_19": -1,
+      "field_goal_miss_20_to_29": -1,
+      "field_goal_miss_30_to_39": -1,
+      "field_goal_miss_40_to_49": -1,
+      "field_goal_miss_50_to_59": -1,
+      "field_goal_miss_60_plus": -1
+    },
+    "dst": {
+      "points_allowed_0": 10,
+      "points_allowed_1_to_6": 7,
+      "points_allowed_7_to_13": 4,
+      "points_allowed_14_to_17": 1,
+      "points_allowed_18_to_27": 0,
+      "points_allowed_28_to_34": -4,
+      "points_allowed_35_to_45": -7,
+      "points_allowed_46_plus": -10,
+      "sack": 1,
+      "fumble_recovery": 2,
+      "interception": 2,
+      "safety": 2,
+      "blocked_kick": 2,
+      "projected_defensive_touchdown_points": 6,
+      "fumble_return_touchdown": 6,
+      "interception_return_touchdown": 6,
+      "punt_return_touchdown": 6,
+      "kick_return_touchdown": 6,
+      "blocked_punt_or_field_goal_touchdown": 6
+    }
+  }
+}

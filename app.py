@@ -5,7 +5,7 @@ exceptions, all persisted to per-league files under
 `02_system/database/<league_id>/` that no pipeline script ever writes to,
 so they survive projection refreshes and hosted redeploys:
 
-- "Hot/Cold": a user-editable manual flag (`player_flags.csv`).
+- "Flag": a user-editable manual green/yellow/red bucket (`player_flags.csv`).
 - "Estimated Auction Value": editable for QB/RB/WR/TE. A hand-entered value
   overrides `build_eav.py`'s computed value for that player on every
   render, including after a recompute (`eav_overrides.csv`). Clearing the
@@ -50,9 +50,20 @@ SOURCE_PROCESSOR_PATH = (
 # Lives under 02_system/database/<league_id>/ deliberately: that directory
 # is the one backed by the Railway persistent volume (see start.sh), and
 # nothing in the pipeline ever writes to player_flags.csv, so a user's
-# Hot/Cold calls survive both local projection refreshes and hosted
-# redeploys.
-PLAYER_FLAG_VALUES = ("Hot", "Cold")
+# flag calls survive both local projection refreshes and hosted redeploys.
+#
+# The file stores readable names while the grid shows a colored dot: a CSV
+# of "Green"/"Red" stays greppable and diffable, but scanning 500 rows on
+# draft night is much faster against an icon than a word.
+PLAYER_FLAG_VALUES = ("Green", "Yellow", "Red")
+PLAYER_FLAG_ICONS = {"Green": "🟢", "Yellow": "🟡", "Red": "🔴"}
+PLAYER_FLAG_BY_ICON = {icon: flag for flag, icon in PLAYER_FLAG_ICONS.items()}
+
+# Flags saved before the three-bucket change used Hot/Cold. The hosted
+# volume outlives any deploy, so those are translated on read rather than
+# silently dropped: Hot was the buy signal, Cold the avoid, and neither had
+# a middle state to map onto Yellow.
+LEGACY_PLAYER_FLAGS = {"Hot": "Green", "Cold": "Red"}
 
 # eav_overrides.csv lives alongside player_flags.csv for the same reason:
 # build_eav.py recomputes estimated_auction_value on every pipeline rebuild,
@@ -107,7 +118,7 @@ DISPLAY_COLUMN_MAP = {
     "name": "Name",
     "position": "Position",
     "nfl_team": "NFL Team",
-    "hot_cold": "Hot/Cold",
+    "hot_cold": "Flag",
     "estimated_auction_value": "Estimated Auction Value",
     "overall_rank": "Overall Rank",
     "position_rank": "Position Rank",
@@ -146,6 +157,13 @@ NUMERIC_COLUMNS = {
     "age",
     "experience",
 }
+
+# Dynasty market columns describe multi-year asset value. In a redraft
+# league they invert the read you actually want: a 31-year-old with a strong
+# projection is a fine buy for one season and a bad dynasty asset, so a poor
+# Dynasty ECR next to a good Our Score reads as a warning it isn't. Dropped
+# from the board rather than shown and mentally discounted every time.
+DYNASTY_MARKET_COLUMNS = ("Dynasty ECR", "Boone Rank", "Our Rank vs Dynasty ECR")
 
 POSITION_ORDER = ["QB", "RB", "WR", "TE", "K", "DST"]
 DEFAULT_POSITION_FILTER = ["QB", "RB", "WR", "TE"]
@@ -191,23 +209,24 @@ def load_scored_projections(path_string: str, modified_at: float) -> pd.DataFram
 
 @st.cache_data(show_spinner=False)
 def load_player_flags(path_string: str, modified_at: float) -> pd.DataFrame:
-    """Load the user's manual Hot/Cold flags, keyed by player_id.
+    """Load the user's manual green/yellow/red flags, keyed by player_id.
 
-    Only rows with a non-empty flag are kept; the file itself is never
-    written by any pipeline script, so this survives projection refreshes
-    and (via the Railway volume mount on 02_system/database) hosted
-    redeploys.
+    Legacy Hot/Cold values are translated forward. Only rows with a
+    recognized flag are kept; the file itself is never written by any
+    pipeline script, so this survives projection refreshes and (via the
+    Railway volume mount on 02_system/database) hosted redeploys.
     """
     del modified_at
     path = Path(path_string)
     if not path.exists():
         return pd.DataFrame(columns=["player_id", "flag"])
     frame = pd.read_csv(path, dtype=str).fillna("")
+    frame["flag"] = frame["flag"].str.strip().replace(LEGACY_PLAYER_FLAGS)
     return frame[frame["flag"].isin(PLAYER_FLAG_VALUES)][["player_id", "flag"]]
 
 
 def save_player_flags(flags: pd.DataFrame, flags_path: Path) -> None:
-    """Atomically overwrite one league's Hot/Cold flags file with the given rows."""
+    """Atomically overwrite one league's player flags file with the given rows."""
     flags_path.parent.mkdir(parents=True, exist_ok=True)
     handle = tempfile.NamedTemporaryFile(
         mode="w",
@@ -1284,6 +1303,27 @@ def render_my_team(league_config: dict[str, Any]) -> None:
         )
 
 
+def uses_tier_pricing(league_config: dict[str, Any]) -> bool:
+    return (
+        str(league_config.get("auction", {}).get("pricing_model", ""))
+        == "historical_cost_tiers"
+    )
+
+
+def board_columns(
+    default_columns: list[str],
+    league_config: dict[str, Any],
+) -> list[str]:
+    """Trim the global default column set to what this league can support."""
+    if str(league_config.get("league_type", "")) != "redraft":
+        return list(default_columns)
+    return [
+        column
+        for column in default_columns
+        if column not in DYNASTY_MARKET_COLUMNS
+    ]
+
+
 def build_grid(
     frame: pd.DataFrame,
     default_columns: list[str],
@@ -1331,17 +1371,17 @@ def build_grid(
     builder.configure_column("Name", pinned="left", minWidth=190)
     builder.configure_column("Position", pinned="left", width=105)
     builder.configure_column("NFL Team", width=110)
-    if "Hot/Cold" in grid_frame.columns:
+    if "Flag" in grid_frame.columns:
         builder.configure_column(
-            "Hot/Cold",
+            "Flag",
             editable=True,
             cellEditor="agSelectCellEditor",
-            cellEditorParams={"values": ["", *PLAYER_FLAG_VALUES]},
-            cellClassRules={
-                "flag-hot-cell": "value == 'Hot'",
-                "flag-cold-cell": "value == 'Cold'",
-            },
-            width=110,
+            # The dropdown offers the icons themselves rather than the
+            # names: allow_unsafe_jscode is off, so a custom cell renderer
+            # isn't available and the value has to be what's displayed.
+            cellEditorParams={"values": ["", *PLAYER_FLAG_ICONS.values()]},
+            cellClass="flag-cell",
+            width=85,
         )
     builder.configure_column(
         "Estimated Auction Value",
@@ -1397,8 +1437,7 @@ def build_grid(
         enable_enterprise_modules=False,
         key=f"rankings_grid_{eav_overrides_path.parent.name}",
         custom_css={
-            ".flag-hot-cell": {"color": "#3ddc84", "font-weight": "700"},
-            ".flag-cold-cell": {"color": "#ff6b6b", "font-weight": "700"},
+            ".flag-cell": {"text-align": "center", "font-size": "15px"},
             ".eav-override-cell": {"color": "#f0b429", "font-weight": "700"},
         },
     )
@@ -1407,11 +1446,12 @@ def build_grid(
     if returned is None or "player_id" not in returned.columns:
         return
 
-    if "Hot/Cold" in grid_frame.columns:
+    if "Flag" in grid_frame.columns:
         current_flags = dict(zip(existing_flags["player_id"], existing_flags["flag"]))
         updated_flags = dict(current_flags)
-        for player_id, flag_value in zip(returned["player_id"], returned["Hot/Cold"]):
-            flag_value = str(flag_value).strip()
+        for player_id, icon in zip(returned["player_id"], returned["Flag"]):
+            # Translate the displayed icon back to the name the file stores.
+            flag_value = PLAYER_FLAG_BY_ICON.get(str(icon).strip(), "")
             if flag_value in PLAYER_FLAG_VALUES:
                 updated_flags[player_id] = flag_value
             elif player_id in updated_flags:
@@ -1894,18 +1934,32 @@ def main() -> None:
     # dead page.
     has_league_data = data_path.exists() and scored_projections_path.exists()
 
-    rankings_tab, my_team_tab, league_analysis_tab = st.tabs(
-        ["Free Agent Rankings", "My Team", "League Analysis"]
-    )
+    # My Team and League Analysis both answer "who owns what, at what
+    # salary". A league without roster tracking has no answer to give, so
+    # those tabs are omitted rather than rendered empty.
+    tracks_rosters = league_paths.roster_tracking_enabled(league_config)
+    if tracks_rosters:
+        rankings_tab, my_team_tab, league_analysis_tab = st.tabs(
+            ["Free Agent Rankings", "My Team", "League Analysis"]
+        )
+    else:
+        (rankings_tab,) = st.tabs(["Free Agent Rankings"])
+        my_team_tab = None
+        league_analysis_tab = None
 
     with rankings_tab:
         render_source_status(source_status, league["league_id"])
-        render_roster_management(league)
+        if tracks_rosters:
+            render_roster_management(league)
         if not has_league_data:
             st.info(
                 f"No rankings have been built yet for {league['league_id']}. "
-                "Upload a roster above (if you haven't yet) and click "
-                "Update All to populate this league's data."
+                + (
+                    "Upload a roster above (if you haven't yet) and click "
+                    "Update All to populate this league's data."
+                    if tracks_rosters
+                    else "Click Update All to populate this league's data."
+                )
             )
         else:
             rankings = load_rankings(str(data_path), data_path.stat().st_mtime)
@@ -1923,7 +1977,10 @@ def main() -> None:
             )
             flag_by_player_id = player_flags.set_index("player_id")["flag"]
             rankings["hot_cold"] = (
-                rankings["player_id"].map(flag_by_player_id).fillna("")
+                rankings["player_id"]
+                .map(flag_by_player_id)
+                .map(PLAYER_FLAG_ICONS)
+                .fillna("")
             )
 
             eav_overrides_path = league_paths.league_db_path(
@@ -2012,7 +2069,7 @@ def main() -> None:
             else:
                 build_grid(
                     visible_rankings,
-                    fart_config["default_columns"],
+                    board_columns(fart_config["default_columns"], league_config),
                     player_flags,
                     player_flags_path,
                     eav_overrides_path,
@@ -2032,25 +2089,42 @@ def main() -> None:
                 fart_config,
             )
             render_methodology(source_status, fart_status)
-            st.caption(
-                "Estimated Auction Value predicts what a free agent would fetch in "
-                "the upcoming auction, using only current-season data (Our Score, "
-                "Dynasty ECR, and current rostered salaries). Free agents are ranked "
-                "against each other, not the full rostered pool, then priced by "
-                "decay from a ceiling anchored to the top of the real rostered "
-                "salary market. Historical draft salaries aren't used since a past "
-                "cap change makes them incomparable across years. Hot/Cold is editable "
-                "directly in the ranking grid. Use Edit EAV Overrides to change any "
-                "number of QB/RB/WR/TE values, then save the batch once. Overrides "
-                "appear in amber and persist across projection updates; clear an "
-                "override to return to the computed value."
+            eav_editing_note = (
+                " Flag is a green/yellow/red bucket you set directly in the ranking "
+                "grid. Use Edit EAV "
+                "Overrides to change any number of QB/RB/WR/TE values, then save "
+                "the batch once. Overrides appear in amber and persist across "
+                "projection updates; clear an override to return to the computed "
+                "value."
             )
+            if uses_tier_pricing(league_config):
+                st.caption(
+                    "Estimated Auction Value prices each free agent from this "
+                    "league's own draft history. Players are ranked by Our Score, "
+                    "bucketed into cost tiers, and charged what that tier has "
+                    "actually gone for. Because scoring rules have shifted between "
+                    "seasons, each draft's dollar figures are ranked only against "
+                    "the other picks in that same draft, and the per-season tier "
+                    "averages are then averaged together." + eav_editing_note
+                )
+            else:
+                st.caption(
+                    "Estimated Auction Value predicts what a free agent would fetch in "
+                    "the upcoming auction, using only current-season data (Our Score, "
+                    "Dynasty ECR, and current rostered salaries). Free agents are ranked "
+                    "against each other, not the full rostered pool, then priced by "
+                    "decay from a ceiling anchored to the top of the real rostered "
+                    "salary market. Historical draft salaries aren't used since a past "
+                    "cap change makes them incomparable across years." + eav_editing_note
+                )
 
-    with my_team_tab:
-        render_my_team(league_config)
+    if my_team_tab is not None:
+        with my_team_tab:
+            render_my_team(league_config)
 
-    with league_analysis_tab:
-        render_league_analysis(league_config)
+    if league_analysis_tab is not None:
+        with league_analysis_tab:
+            render_league_analysis(league_config)
 
 
 if __name__ == "__main__":
